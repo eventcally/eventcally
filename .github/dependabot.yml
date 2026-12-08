@@ -1,3 +1,7 @@
+# Automatic PRs are switched off: every ecosystem has open-pull-requests-limit: 0 and
+# Dependabot security updates are disabled in the repository settings (alerts stay on).
+# The rules below are kept so updates can be re-enabled by raising the limit.
+#
 # Version updates. Several versions are pinned in lockstep in places Dependabot cannot
 # update (setup-node `node-version`, setup-uv `version`, the uv
 # `COPY --from` tag, .pre-commit-config.yaml); those are ignored here and bumped by hand.
@@ -11,6 +15,7 @@ version: 2
 updates:
   - package-ecosystem: github-actions
     directory: /
+    open-pull-requests-limit: 0  # no automatic PRs; raise to re-enable
     schedule:
       interval: monthly
       time: "06:00"
@@ -28,6 +33,7 @@ updates:
 
   - package-ecosystem: docker
     directory: /                 # Dockerfile and Dockerfile.e2e
+    open-pull-requests-limit: 0  # no automatic PRs; raise to re-enable
     schedule:
       interval: monthly
       time: "06:00"
@@ -54,6 +60,7 @@ updates:
 
   - package-ecosystem: docker-compose
     directory: /                 # docker-compose.yml, .debug.yml, .test.yml
+    open-pull-requests-limit: 0  # no automatic PRs; raise to re-enable
     schedule:
       interval: monthly
       time: "06:00"
@@ -75,6 +82,7 @@ updates:
 
   - package-ecosystem: uv
     directory: /                 # pyproject.toml + uv.lock
+    open-pull-requests-limit: 0  # no automatic PRs; raise to re-enable
     schedule:
       interval: monthly
       time: "06:00"
@@ -110,13 +118,13 @@ updates:
 
   - package-ecosystem: npm
     directory: /frontend
+    open-pull-requests-limit: 0  # no automatic PRs; raise to re-enable
     schedule:
       interval: monthly
       time: "06:00"
       timezone: Europe/Berlin
     cooldown:
       default-days: 7
-    open-pull-requests-limit: 10
     labels: [dependencies, javascript]
     ignore:
       # Major updates are bumped by hand (security updates still come).
@@ -132,6 +140,7 @@ updates:
 
   - package-ecosystem: npm
     directory: /                 # @playwright/test only
+    open-pull-requests-limit: 0  # no automatic PRs; raise to re-enable
     schedule:
       interval: monthly
       time: "06:00"
