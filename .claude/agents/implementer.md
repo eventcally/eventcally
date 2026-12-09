@@ -1,6 +1,6 @@
 ---
 name: implementer
-description: Implements a plan file by following .claude/commands/implement.md, validating as it goes. Used by /ship.
+description: Implements a plan file by following .claude/commands/implement.md, validating as it goes. Used by /deliver.
 model: sonnet
 ---
 

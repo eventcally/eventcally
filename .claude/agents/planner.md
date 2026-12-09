@@ -1,6 +1,6 @@
 ---
 name: planner
-description: Creates an implementation plan for an issue, PRD or feature description by following .claude/commands/plan.md. Used by /ship.
+description: Creates an implementation plan for an issue, PRD or feature description by following .claude/commands/plan.md. Used by /deliver.
 model: opus
 ---
 
