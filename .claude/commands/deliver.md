@@ -3,7 +3,7 @@ description: Plan (Opus), implement (Sonnet), open the PR and merge — with a r
 argument-hint: <issue number(s) | issue URL | free text | path/to/prd.md> [--issue]
 ---
 
-# Ship: Plan → Implement → PR → Merge
+# Deliver: Plan → Implement → PR → Merge
 
 **Input**: $ARGUMENTS
 
@@ -29,7 +29,7 @@ only chains them. Don't repeat their instructions here — change the commands i
 | Issue reference followed by text (`#123 also handle mobile`) | Issue(s) plus extra notes |
 | Path to a `.md` / `.prd.md` file | Plan input file |
 | Anything else | Free-text feature description |
-| Blank | Stop: "Usage: /ship <issue | text | prd.md> [--issue]" |
+| Blank | Stop: "Usage: /deliver <issue | text | prd.md> [--issue]" |
 
 `--issue` (free text only): create an issue first with
 `gh issue create --title "<short title>" --body "<the text>"` and continue with its number,
