@@ -1,0 +1,3 @@
+{{ _('Your event was added to the calendar %(calendar)s of %(organization)s.', calendar=calendar_entry.calendar_name, organization=calendar_organization_name) }}
+{{ _('Click the link below to view the calendar') }}
+{{ url_for('main.calendar', id=calendar_entry.calendar_id, _external=True) }}

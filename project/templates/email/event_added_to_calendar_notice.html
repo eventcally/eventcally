@@ -1,0 +1,7 @@
+{% extends "email/layout.html" %}
+{% from "_macros.html" import render_event_in_email, render_email_button %}
+{% block content %}
+<p>{{ _('Your event was added to the calendar %(calendar)s of %(organization)s.', calendar=calendar_entry.calendar_name, organization=calendar_organization_name) }}</p>
+{{ render_event_in_email(event) }}
+{{ render_email_button(url_for('main.calendar', id=calendar_entry.calendar_id, _external=True), _('Click here to view the calendar')) }}
+{% endblock %}

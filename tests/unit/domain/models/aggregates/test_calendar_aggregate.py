@@ -1,6 +1,7 @@
 import pytest
 from pydantic import ValidationError
 
+from project.domain import events
 from project.domain.models.aggregates.calendar_aggregate import CalendarAggregate
 from project.domain.models.aggregates.calendar_entry_aggregate import (
     CalendarEntryAggregate,
@@ -60,8 +61,47 @@ def test_delete_is_allowed():
     _calendar().delete(ACTOR)
 
 
-def test_entry_create_and_delete():
-    entry = CalendarEntryAggregate.create(ACTOR, calendar_id=1, event_id=2)
+def test_entry_create_and_delete_public_calendar():
+    calendar = _calendar(name="Public")
+    calendar.id = 1
+
+    entry = CalendarEntryAggregate.create(
+        ACTOR, calendar, event_admin_unit_id=5, event_id=2
+    )
 
     assert (entry.id, entry.calendar_id, entry.event_id) == (-1, 1, 2)
-    entry.delete(ACTOR)
+    (added,) = entry.domain_events
+    assert isinstance(added, events.EventAddedToCalendar)
+    assert (added.id, added.calendar_id, added.calendar_name) == (-1, 1, "Public")
+    assert (added.calendar_admin_unit_id, added.event_id, added.admin_unit_id) == (
+        1,
+        2,
+        5,
+    )
+
+    entry.domain_events.clear()
+    entry.id = 7
+    entry.delete(ACTOR, calendar, 5)
+
+    (removed,) = entry.domain_events
+    assert isinstance(removed, events.EventRemovedFromCalendar)
+    assert (removed.id, removed.calendar_id, removed.calendar_name) == (7, 1, "Public")
+    assert (
+        removed.calendar_admin_unit_id,
+        removed.event_id,
+        removed.admin_unit_id,
+    ) == (
+        1,
+        2,
+        5,
+    )
+
+
+def test_entry_create_and_delete_private_calendar():
+    calendar = _calendar(private=True)
+    calendar.id = 1
+
+    entry = CalendarEntryAggregate.create(ACTOR, calendar, 5, 2)
+    entry.delete(ACTOR, calendar, 5)
+
+    assert entry.domain_events == []

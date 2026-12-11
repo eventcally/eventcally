@@ -16,16 +16,24 @@ from project.domain.models.entities.actor import Actor
 
 from .abstract_event_handler import AbstractEventHandler
 
-_EVENT_WEBHOOK_EVENT_TYPE: dict[type, str] = {
-    events.EventCreated: "event.created",
-    events.EventUpdated: "event.updated",
-    events.EventDeleted: "event.deleted",
-    events.EventOrganizerCreated: "event_organizer.created",
-    events.EventOrganizerUpdated: "event_organizer.updated",
-    events.EventOrganizerDeleted: "event_organizer.deleted",
-    events.EventPlaceCreated: "event_place.created",
-    events.EventPlaceUpdated: "event_place.updated",
-    events.EventPlaceDeleted: "event_place.deleted",
+_EVENT_WEBHOOKS: dict[type, list[tuple[str, str]]] = {
+    events.EventCreated: [("event.created", "admin_unit_id")],
+    events.EventUpdated: [("event.updated", "admin_unit_id")],
+    events.EventDeleted: [("event.deleted", "admin_unit_id")],
+    events.EventOrganizerCreated: [("event_organizer.created", "admin_unit_id")],
+    events.EventOrganizerUpdated: [("event_organizer.updated", "admin_unit_id")],
+    events.EventOrganizerDeleted: [("event_organizer.deleted", "admin_unit_id")],
+    events.EventPlaceCreated: [("event_place.created", "admin_unit_id")],
+    events.EventPlaceUpdated: [("event_place.updated", "admin_unit_id")],
+    events.EventPlaceDeleted: [("event_place.deleted", "admin_unit_id")],
+    events.EventAddedToCalendar: [
+        ("event.added_to_calendar", "admin_unit_id"),
+        ("calendar_entry.created", "calendar_admin_unit_id"),
+    ],
+    events.EventRemovedFromCalendar: [
+        ("event.removed_from_calendar", "admin_unit_id"),
+        ("calendar_entry.deleted", "calendar_admin_unit_id"),
+    ],
 }
 
 
@@ -35,13 +43,19 @@ class AppInstallationWebhookEventHandler(AbstractEventHandler):
         self.mapper_context = mapper_context
 
     def handle(self, event: events.Event, uow: AbstractUnitOfWork):
-        event_type = _EVENT_WEBHOOK_EVENT_TYPE.get(type(event))
-        webhook_info = get_app_installation_webhook_info_by_event_type(event_type)
-        required_permissions = webhook_info.permissions
-        admin_unit_id = getattr(event, "admin_unit_id", None)
+        for event_type, organization_attr in _EVENT_WEBHOOKS.get(type(event), []):
+            self._send(event, event_type, getattr(event, organization_attr), uow)
 
+    def _send(
+        self,
+        event: events.Event,
+        event_type: str,
+        admin_unit_id: int,
+        uow: AbstractUnitOfWork,
+    ):
+        webhook_info = get_app_installation_webhook_info_by_event_type(event_type)
         installations = uow.organization_app_installations.get_all_with_webhook(
-            admin_unit_id, required_permissions, webhook_info.event_type
+            admin_unit_id, webhook_info.permissions, webhook_info.event_type
         )
 
         if not installations:

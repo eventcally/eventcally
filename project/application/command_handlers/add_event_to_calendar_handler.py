@@ -27,7 +27,10 @@ class AddEventToCalendarHandler(AbstractCommandHandler):
             raise DuplicateError(dummy_gettext("The event is already in this calendar"))
 
         entry = CalendarEntryAggregate.create(
-            actor=cmd.actor, calendar_id=calendar.id, event_id=event.id
+            actor=cmd.actor,
+            calendar=calendar,
+            event_admin_unit_id=event.admin_unit_id,
+            event_id=event.id,
         )
         uow.calendar_entries.add(entry)
 

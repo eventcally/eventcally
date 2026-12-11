@@ -4,6 +4,12 @@ from unittest.mock import MagicMock
 
 import pytest
 
+from project.application.webhooks.payloads import (
+    CalendarEntryCreatedPayload,
+    CalendarEntryDeletedPayload,
+    EventAddedToCalendarPayload,
+    EventRemovedFromCalendarPayload,
+)
 from project.application.webhooks.payloads.app_installation_created_payload import (
     AppInstallationCreatedPayload,
 )
@@ -238,3 +244,55 @@ class TestAppInstallationPayloads:
         assert payload.organization_id == 4
         assert payload.permissions.old == set()
         assert payload.permissions.new == {"events:read"}
+
+
+# ---------------------------------------------------------------------------
+# Calendar entry payloads
+# ---------------------------------------------------------------------------
+
+
+def _calendar_event(event_cls):
+    return event_cls(
+        actor=Actor(),
+        id=4,
+        calendar_id=7,
+        calendar_name="Cal",
+        calendar_admin_unit_id=1,
+        event_id=3,
+        admin_unit_id=2,
+    )
+
+
+class TestCalendarEntryPayloads:
+    @pytest.mark.parametrize(
+        "payload_cls, event_cls",
+        [
+            (EventAddedToCalendarPayload, events.EventAddedToCalendar),
+            (EventRemovedFromCalendarPayload, events.EventRemovedFromCalendar),
+        ],
+    )
+    def test_event_centric_payloads(self, ctx, payload_cls, event_cls):
+        payload = payload_cls.from_event(_calendar_event(event_cls), ctx)
+
+        assert payload.id == 3
+        assert payload.organization_id == 2
+        assert payload.calendar_id == 7
+        assert payload.calendar_name == "Cal"
+        assert payload.calendar_organization_id == 1
+
+    @pytest.mark.parametrize(
+        "payload_cls, event_cls",
+        [
+            (CalendarEntryCreatedPayload, events.EventAddedToCalendar),
+            (CalendarEntryDeletedPayload, events.EventRemovedFromCalendar),
+        ],
+    )
+    def test_calendar_centric_payloads(self, ctx, payload_cls, event_cls):
+        payload = payload_cls.from_event(_calendar_event(event_cls), ctx)
+
+        assert payload.id == 4
+        assert payload.calendar_id == 7
+        assert payload.calendar_name == "Cal"
+        assert payload.organization_id == 1
+        assert payload.event_id == 3
+        assert payload.event_organization_id == 2

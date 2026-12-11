@@ -250,3 +250,115 @@ def test_choices_collect_every_page(client, seeder, utils):
 
     assert len(choices) == 101
     assert choices[-1]["name"] == "Kalender 100"
+
+
+# notifications
+
+
+def _install_webhook_app(app, seeder, admin_unit_id, event_types):
+    from project.infrastructure.extensions import db
+    from project.infrastructure.models import OAuth2Client
+    from project.infrastructure.models.webhook import Webhook
+
+    app_id = seeder.insert_default_oauth2_client_app(admin_unit_id=admin_unit_id)
+    with app.app_context():
+        client = db.session.get(OAuth2Client, app_id)
+        client.webhook = Webhook(
+            url="https://example.com/hook",
+            secret="secret",
+            disabled=False,
+            event_types=event_types,
+        )
+        db.session.commit()
+    seeder.install_app(app_id, admin_unit_id)
+
+
+def _webhook_event_types(app):
+    from project.infrastructure.models.webhook_event import WebhookEvent
+
+    with app.app_context():
+        return sorted(e.event_type for e in WebhookEvent.query.all())
+
+
+def _notified(app):
+    with app.app_context():
+        app.test_event_dispatcher.handle_pending_events()
+    return [e["recipient"] for e in app.test_email_service.sent_emails]
+
+
+def _notification_setup(app, seeder, utils, requests_mock, private=False):
+    requests_mock.post("https://example.com/hook")
+    admin_unit_id = _setup(seeder, utils)
+    owner_id = seeder.create_user(email="other@test.de")
+    other_id = seeder.create_admin_unit(owner_id, name="Andere Crew", verified=True)
+    event_id = seeder.create_event(other_id, name="Fremdes Event")
+    calendar_id = seeder.create_calendar(admin_unit_id, "Sport", private=private)
+    _install_webhook_app(
+        app,
+        seeder,
+        other_id,
+        ["event.added_to_calendar", "event.removed_from_calendar"],
+    )
+    _install_webhook_app(
+        app, seeder, admin_unit_id, ["calendar_entry.created", "calendar_entry.deleted"]
+    )
+    url = f"/bff/manage/organizations/{admin_unit_id}/events/{event_id}/calendars"
+    return admin_unit_id, other_id, calendar_id, url
+
+
+def test_adding_and_removing_foreign_event_notifies(
+    client, app, seeder, utils, requests_mock
+):
+    _, _, calendar_id, url = _notification_setup(app, seeder, utils, requests_mock)
+
+    assert utils.put_json(url, {"calendar_ids": [calendar_id]}).status_code == 200
+    assert _notified(app) == ["other@test.de"]
+    assert _webhook_event_types(app) == [
+        "calendar_entry.created",
+        "event.added_to_calendar",
+    ]
+
+    assert utils.put_json(url, {"calendar_ids": []}).status_code == 200
+    assert _notified(app) == ["other@test.de", "other@test.de"]
+    assert _webhook_event_types(app) == [
+        "calendar_entry.created",
+        "calendar_entry.deleted",
+        "event.added_to_calendar",
+        "event.removed_from_calendar",
+    ]
+
+
+def test_private_calendar_notifies_nobody(client, app, seeder, utils, requests_mock):
+    _, _, calendar_id, url = _notification_setup(
+        app, seeder, utils, requests_mock, private=True
+    )
+
+    assert utils.put_json(url, {"calendar_ids": [calendar_id]}).status_code == 200
+    assert utils.put_json(url, {"calendar_ids": []}).status_code == 200
+
+    assert _notified(app) == []
+    assert _webhook_event_types(app) == []
+
+
+def test_own_event_in_own_calendar_sends_webhooks_but_no_mail(
+    client, app, seeder, utils, requests_mock
+):
+    requests_mock.post("https://example.com/hook")
+    admin_unit_id = _setup(seeder, utils)
+    event_id = seeder.create_event(admin_unit_id)
+    calendar_id = seeder.create_calendar(admin_unit_id, "Sport")
+    _install_webhook_app(
+        app,
+        seeder,
+        admin_unit_id,
+        ["event.added_to_calendar", "calendar_entry.created"],
+    )
+    url = f"/bff/manage/organizations/{admin_unit_id}/events/{event_id}/calendars"
+
+    assert utils.put_json(url, {"calendar_ids": [calendar_id]}).status_code == 200
+
+    assert _notified(app) == []
+    assert _webhook_event_types(app) == [
+        "calendar_entry.created",
+        "event.added_to_calendar",
+    ]
