@@ -84,6 +84,7 @@ project.domain.events.app_installation_created.AppInstallationCreated
 project.domain.events.app_installation_deleted.AppInstallationDeleted
 project.domain.events.app_installation_permissions_updated.AppInstallationPermissionsUpdated
 project.domain.events.app_updated.AppUpdated
+project.domain.events.event_added_to_calendar.EventAddedToCalendar
 project.domain.events.event_created.EventCreated
 project.domain.events.event_deleted.EventDeleted
 project.domain.events.event_organizer_created.EventOrganizerCreated
@@ -95,6 +96,7 @@ project.domain.events.event_place_updated.EventPlaceUpdated
 project.domain.events.event_reference_request_auto_verified.EventReferenceRequestAutoVerified
 project.domain.events.event_reference_request_created.EventReferenceRequestCreated
 project.domain.events.event_reference_request_reviewed.EventReferenceRequestReviewed
+project.domain.events.event_removed_from_calendar.EventRemovedFromCalendar
 project.domain.events.event_updated.EventUpdated
 project.domain.events.member_invitation_created.MemberInvitationCreated
 project.domain.events.organization_deletion_cancelled.OrganizationDeletionCancelled

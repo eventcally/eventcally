@@ -1,5 +1,6 @@
 from typing import Optional
 
+from project.domain import events
 from project.domain.models.aggregates.calendar_entry_aggregate import (
     CalendarEntryAggregate,
 )
@@ -22,6 +23,10 @@ class SqlAlchemyCalendarEntryRepository(AbstractCalendarEntryRepository):
         flush(self.session)
 
         entry.id = model.id
+
+        domain_event = entry.get_first_domain_event_by_type(events.EventAddedToCalendar)
+        if domain_event:
+            domain_event.id = model.id
 
     def _get_model(self, object_id: int) -> Optional[CalendarEntry]:
         return self.session.query(CalendarEntry).filter_by(id=object_id).first()

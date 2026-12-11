@@ -255,3 +255,64 @@ class TestAppInstallationWebhookEventHandler:
         self._handler().handle(ev, uow)
 
         assert len(uow.webhook_events._store) == 1
+
+
+class TestCalendarEntryWebhooks:
+    def _handler(self):
+        return AppInstallationWebhookEventHandler(mapper_context=MagicMock())
+
+    def _spy(self, uow, installations):
+        repo = uow.organization_app_installations
+        repo._webhook_installations = installations
+        original = repo.get_all_with_webhook
+        repo.get_all_with_webhook = MagicMock(side_effect=original)
+        return repo.get_all_with_webhook
+
+    def _kwargs(self):
+        return dict(
+            actor=Actor(),
+            id=4,
+            calendar_id=7,
+            calendar_name="Cal",
+            calendar_admin_unit_id=1,
+            event_id=3,
+            admin_unit_id=2,
+        )
+
+    def test_added_sends_event_and_calendar_entry_webhooks(self, uow):
+        spy = self._spy(uow, [_FakeInstallation()])
+
+        self._handler().handle(events.EventAddedToCalendar(**self._kwargs()), uow)
+
+        types = [e.event_type for e in uow.webhook_events._store.values()]
+        assert types == ["event.added_to_calendar", "calendar_entry.created"]
+        assert len(uow.webhook_deliveries._store) == 2
+        calls = [(c.args[0], c.args[1], c.args[2]) for c in spy.call_args_list]
+        assert calls == [
+            (2, ["events:read"], "event.added_to_calendar"),
+            (1, ["calendars:read"], "calendar_entry.created"),
+        ]
+
+    def test_removed_sends_event_and_calendar_entry_webhooks(self, uow):
+        spy = self._spy(uow, [_FakeInstallation()])
+
+        self._handler().handle(events.EventRemovedFromCalendar(**self._kwargs()), uow)
+
+        types = [e.event_type for e in uow.webhook_events._store.values()]
+        assert types == ["event.removed_from_calendar", "calendar_entry.deleted"]
+        assert [c.args[0] for c in spy.call_args_list] == [2, 1]
+
+    def test_same_organization_still_sends_both(self, uow):
+        self._spy(uow, [_FakeInstallation()])
+        kwargs = self._kwargs() | {"admin_unit_id": 1}
+
+        self._handler().handle(events.EventAddedToCalendar(**kwargs), uow)
+
+        assert len(uow.webhook_events._store) == 2
+
+    def test_no_installations_sends_nothing(self, uow):
+        self._spy(uow, [])
+
+        self._handler().handle(events.EventAddedToCalendar(**self._kwargs()), uow)
+
+        assert len(uow.webhook_events._store) == 0

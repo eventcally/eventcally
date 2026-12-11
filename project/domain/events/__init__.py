@@ -5,6 +5,7 @@ from .app_installation_deleted import AppInstallationDeleted
 from .app_installation_permissions_updated import AppInstallationPermissionsUpdated
 from .app_updated import AppUpdated
 from .base import Event
+from .event_added_to_calendar import EventAddedToCalendar
 from .event_created import EventCreated
 from .event_deleted import EventDeleted
 from .event_organizer_created import EventOrganizerCreated
@@ -16,6 +17,7 @@ from .event_place_updated import EventPlaceUpdated
 from .event_reference_request_auto_verified import EventReferenceRequestAutoVerified
 from .event_reference_request_created import EventReferenceRequestCreated
 from .event_reference_request_reviewed import EventReferenceRequestReviewed
+from .event_removed_from_calendar import EventRemovedFromCalendar
 from .event_updated import EventUpdated
 from .member_invitation_created import MemberInvitationCreated
 from .organization_deletion_cancelled import OrganizationDeletionCancelled
@@ -62,4 +64,6 @@ __all__ = [
     "EventReferenceRequestReviewed",
     "UserDeletionRequested",
     "UserDeletionCancelled",
+    "EventAddedToCalendar",
+    "EventRemovedFromCalendar",
 ]

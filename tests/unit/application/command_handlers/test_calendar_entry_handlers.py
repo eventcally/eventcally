@@ -12,6 +12,7 @@ from project.application.command_handlers.remove_event_from_calendar_handler imp
 from project.application.command_handlers.set_event_calendars_handler import (
     SetEventCalendarsHandler,
 )
+from project.domain import events
 from project.domain.errors import (
     ConstraintError,
     DuplicateError,
@@ -42,6 +43,11 @@ def _event(uow, admin_unit_id=1, public_status=EventPublicStatus.published):
     )
     uow.events.add(event)
     return event
+
+
+def _pending(uow, event_type):
+    uow.commit()
+    return [e for e in uow.collect_pending_events() if isinstance(e, event_type)]
 
 
 def _entries(uow):
@@ -75,6 +81,31 @@ class TestAddEventToCalendarHandler:
         AddEventToCalendarHandler().handle(self._cmd(calendar, event), uow)
 
         assert _entries(uow) == {(calendar.id, event.id)}
+
+    def test_public_calendar_raises_event_added_to_calendar(self, uow):
+        grant_permission(uow, 1, "calendars:write")
+        calendar = _calendar(uow, name="Public")
+        event = _event(uow, admin_unit_id=2)
+
+        result = AddEventToCalendarHandler().handle(self._cmd(calendar, event), uow)
+
+        (added,) = _pending(uow, events.EventAddedToCalendar)
+        assert added.id == result.id
+        assert added.calendar_id == calendar.id
+        assert added.calendar_name == "Public"
+        assert added.calendar_admin_unit_id == 1
+        assert added.event_id == event.id
+        assert added.admin_unit_id == 2
+
+    def test_private_calendar_raises_no_event(self, uow):
+        grant_permission(uow, 1, "calendars:write")
+        calendar = _calendar(uow)
+        calendar.private = True
+        event = _event(uow)
+
+        AddEventToCalendarHandler().handle(self._cmd(calendar, event), uow)
+
+        assert _pending(uow, events.EventAddedToCalendar) == []
 
     def test_foreign_draft_event_raises_constraint_error(self, uow):
         grant_permission(uow, 1, "calendars:write")
@@ -126,7 +157,9 @@ class TestRemoveEventFromCalendarHandler:
         calendar = _calendar(uow)
         event = _event(uow)
         uow.calendar_entries.add(
-            CalendarEntryAggregate.create(Actor(), calendar.id, event.id)
+            CalendarEntryAggregate.create(
+                Actor(), calendar, event.admin_unit_id, event.id
+            )
         )
         cmd = commands.RemoveEventFromCalendarCommand.model_construct(
             actor=ACTOR, calendar_id=calendar.id, event_id=event.id
@@ -135,6 +168,46 @@ class TestRemoveEventFromCalendarHandler:
         RemoveEventFromCalendarHandler().handle(cmd, uow)
 
         assert _entries(uow) == set()
+
+    def test_raises_event_removed_from_calendar(self, uow):
+        grant_permission(uow, 1, "calendars:write")
+        calendar = _calendar(uow, name="Public")
+        event = _event(uow, admin_unit_id=2)
+        entry = CalendarEntryAggregate.create(
+            Actor(), calendar, event.admin_unit_id, event.id
+        )
+        uow.calendar_entries.add(entry)
+        entry.domain_events.clear()
+        cmd = commands.RemoveEventFromCalendarCommand.model_construct(
+            actor=ACTOR, calendar_id=calendar.id, event_id=event.id
+        )
+
+        RemoveEventFromCalendarHandler().handle(cmd, uow)
+
+        (removed,) = _pending(uow, events.EventRemovedFromCalendar)
+        assert removed.id == entry.id
+        assert removed.calendar_id == calendar.id
+        assert removed.calendar_admin_unit_id == 1
+        assert removed.admin_unit_id == 2
+        assert removed.event_id == event.id
+
+    def test_private_calendar_raises_no_event(self, uow):
+        grant_permission(uow, 1, "calendars:write")
+        calendar = _calendar(uow)
+        calendar.private = True
+        event = _event(uow)
+        uow.calendar_entries.add(
+            CalendarEntryAggregate.create(
+                Actor(), calendar, event.admin_unit_id, event.id
+            )
+        )
+        cmd = commands.RemoveEventFromCalendarCommand.model_construct(
+            actor=ACTOR, calendar_id=calendar.id, event_id=event.id
+        )
+
+        RemoveEventFromCalendarHandler().handle(cmd, uow)
+
+        assert _pending(uow, events.EventRemovedFromCalendar) == []
 
     def test_missing_entry_raises_not_found_error(self, uow):
         grant_permission(uow, 1, "calendars:write")
@@ -180,7 +253,9 @@ class TestSetEventCalendarsHandler:
         event = _event(uow)
         for calendar in (keep, drop, foreign):
             uow.calendar_entries.add(
-                CalendarEntryAggregate.create(Actor(), calendar.id, event.id)
+                CalendarEntryAggregate.create(
+                    Actor(), calendar, event.admin_unit_id, event.id
+                )
             )
 
         SetEventCalendarsHandler().handle(self._cmd(event, [keep.id, add.id]), uow)
@@ -190,6 +265,26 @@ class TestSetEventCalendarsHandler:
             (add.id, event.id),
             (foreign.id, event.id),
         }
+
+    def test_raises_events_only_for_changed_entries(self, uow):
+        grant_permission(uow, 1, "calendars:write")
+        keep, drop, add = (_calendar(uow, name=n) for n in ("keep", "drop", "add"))
+        event = _event(uow, admin_unit_id=1)
+        for calendar in (keep, drop):
+            entry = CalendarEntryAggregate.create(
+                Actor(), calendar, event.admin_unit_id, event.id
+            )
+            uow.calendar_entries.add(entry)
+            entry.domain_events.clear()
+
+        SetEventCalendarsHandler().handle(self._cmd(event, [keep.id, add.id]), uow)
+
+        uow.commit()
+        pending = uow.collect_pending_events()
+        added = [e for e in pending if isinstance(e, events.EventAddedToCalendar)]
+        removed = [e for e in pending if isinstance(e, events.EventRemovedFromCalendar)]
+        assert [e.calendar_id for e in added] == [add.id]
+        assert [e.calendar_id for e in removed] == [drop.id]
 
     def test_is_idempotent(self, uow):
         grant_permission(uow, 1, "calendars:write")
@@ -226,7 +321,9 @@ class TestSetEventCalendarsHandler:
             SetEventCalendarsHandler().handle(self._cmd(event, [calendar.id]), uow)
 
         uow.calendar_entries.add(
-            CalendarEntryAggregate.create(Actor(), calendar.id, event.id)
+            CalendarEntryAggregate.create(
+                Actor(), calendar, event.admin_unit_id, event.id
+            )
         )
         SetEventCalendarsHandler().handle(self._cmd(event, []), uow)
         assert _entries(uow) == set()

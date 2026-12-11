@@ -1,6 +1,7 @@
 from .abstract_event_handler import AbstractEventHandler
 from .app_installation_webhook_event_handler import AppInstallationWebhookEventHandler
 from .app_webhook_event_handler import AppWebhookEventHandler
+from .calendar_entry_email_event_handler import CalendarEntryEmailEventHandler
 from .event_reference_request_auto_verified_email_event_handler import (
     EventReferenceRequestAutoVerifiedEmailEventHandler,
 )
@@ -52,6 +53,7 @@ __all__ = [
     "OrganizationInvitationAcceptedEmailEventHandler",
     "EventReferenceRequestCreatedEmailEventHandler",
     "EventReferenceRequestAutoVerifiedEmailEventHandler",
+    "CalendarEntryEmailEventHandler",
     "EventReferenceRequestReviewedEmailEventHandler",
     "UserDeletionRequestedEmailEventHandler",
 ]

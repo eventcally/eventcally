@@ -1,4 +1,5 @@
 from project.application import commands
+from project.application.command_handlers.event_utils import ensure_event_exists
 from project.domain.abstract_unit_of_work import AbstractUnitOfWork
 from project.domain.errors import NotFoundError
 from project.domain.translation import dummy_gettext
@@ -24,5 +25,6 @@ class RemoveEventFromCalendarHandler(AbstractCommandHandler):
         if not entry:
             raise NotFoundError(dummy_gettext("The event is not in this calendar"))
 
-        entry.delete(cmd.actor)
+        event = ensure_event_exists(cmd.event_id, uow)
+        entry.delete(cmd.actor, calendar, event.admin_unit_id)
         uow.calendar_entries.remove(entry)

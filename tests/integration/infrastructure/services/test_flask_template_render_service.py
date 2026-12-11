@@ -1,5 +1,7 @@
 from datetime import datetime, timezone
 
+import pytest
+
 
 def test_render_template(app):
     with app.app_context():
@@ -133,3 +135,42 @@ def test_render_referenced_event_changed_notice_without_changes(app):
     for result in (body, html):
         assert "A referenced event was changed." in result
         assert "What changed" not in result
+
+
+@pytest.mark.parametrize(
+    "name, sentence",
+    [
+        ("event_added_to_calendar_notice", "was added to the calendar"),
+        ("event_removed_from_calendar_notice", "was removed from the calendar"),
+    ],
+)
+def test_render_calendar_entry_notices(app, name, sentence):
+    with app.app_context():
+        from project.domain import events
+        from project.domain.models.entities.actor import Actor
+        from project.infrastructure.services.flask_template_render_service import (
+            FlaskTemplateRenderService,
+        )
+
+        service = FlaskTemplateRenderService()
+        context = _referenced_event_changed_context()
+        context["calendar_entry"] = events.EventAddedToCalendar(
+            actor=Actor(),
+            id=4,
+            calendar_id=7,
+            calendar_name="Sport",
+            calendar_admin_unit_id=1,
+            event_id=1,
+            admin_unit_id=2,
+        )
+        context["calendar_organization_name"] = "Sportverein"
+
+        for extension in ("txt", "html"):
+            result = service.render_template_with_locale(
+                "en", f"email/{name}.{extension}", **context
+            )
+
+            assert sentence in result
+            assert "Sport" in result
+            assert "Sportverein" in result
+            assert "/calendars/7" in result
