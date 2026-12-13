@@ -4,6 +4,9 @@ from typing import Optional
 
 from pydantic import field_validator
 
+from project.domain.events.calendar_created import CalendarCreated
+from project.domain.events.calendar_deleted import CalendarDeleted
+from project.domain.events.calendar_updated import CalendarUpdated
 from project.domain.models.aggregates.base_aggregate import BaseAggregate
 from project.domain.models.entities.actor import Actor
 from project.domain.types import unset
@@ -35,13 +38,25 @@ class CalendarAggregate(BaseAggregate):
         description: Optional[str] = None,
         private: bool = False,
     ) -> CalendarAggregate:
-        return cls(
+        instance = cls(
             id=-1,
             admin_unit_id=admin_unit_id,
             name=name,
             description=description,
             private=private,
         )
+
+        instance.domain_events.append(
+            CalendarCreated(
+                actor=actor,
+                id=-1,
+                admin_unit_id=instance.admin_unit_id,
+                name=instance.name,
+                description=instance.description,
+                private=instance.private,
+            )
+        )
+        return instance
 
     def update(
         self,
@@ -50,11 +65,20 @@ class CalendarAggregate(BaseAggregate):
         description: NullableUnsetable[str] = unset,
         private: Unsetable[bool] = unset,
     ):
-        self._update_field_with_value("name", name)
-        self._update_field_with_value("description", description)
-        self._update_field_with_value("private", private)
+        event = CalendarUpdated(
+            actor=actor, id=self.id, admin_unit_id=self.admin_unit_id
+        )
+
+        self._update_field_with_value("name", name, event)
+        self._update_field_with_value("description", description, event)
+        self._update_field_with_value("private", private, event)
 
         self.validate_self()
 
+        if event.has_changed_values():
+            self.domain_events.append(event)
+
     def delete(self, actor: Actor):
-        pass
+        self.domain_events.append(
+            CalendarDeleted(actor=actor, id=self.id, admin_unit_id=self.admin_unit_id)
+        )

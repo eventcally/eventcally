@@ -84,6 +84,9 @@ project.domain.events.app_installation_created.AppInstallationCreated
 project.domain.events.app_installation_deleted.AppInstallationDeleted
 project.domain.events.app_installation_permissions_updated.AppInstallationPermissionsUpdated
 project.domain.events.app_updated.AppUpdated
+project.domain.events.calendar_created.CalendarCreated
+project.domain.events.calendar_deleted.CalendarDeleted
+project.domain.events.calendar_updated.CalendarUpdated
 project.domain.events.event_added_to_calendar.EventAddedToCalendar
 project.domain.events.event_created.EventCreated
 project.domain.events.event_deleted.EventDeleted

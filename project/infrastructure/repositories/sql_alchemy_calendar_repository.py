@@ -2,6 +2,7 @@ from typing import Optional
 
 from sqlalchemy import func
 
+from project.domain import events
 from project.domain.models.aggregates.calendar_aggregate import CalendarAggregate
 from project.domain.repositories.abstract_calendar_repository import (
     AbstractCalendarRepository,
@@ -21,6 +22,10 @@ class SqlAlchemyCalendarRepository(AbstractCalendarRepository):
         flush(self.session)
 
         calendar.id = model.id
+
+        domain_event = calendar.get_first_domain_event_by_type(events.CalendarCreated)
+        if domain_event:
+            domain_event.id = model.id
 
     def _update(self, calendar: CalendarAggregate):
         model = self._get_model(calendar.id)

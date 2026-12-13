@@ -362,3 +362,77 @@ def test_own_event_in_own_calendar_sends_webhooks_but_no_mail(
         "calendar_entry.created",
         "event.added_to_calendar",
     ]
+
+
+CALENDAR_WEBHOOKS = ["calendar.created", "calendar.updated", "calendar.deleted"]
+
+
+def _sent(app):
+    with app.app_context():
+        app.test_event_dispatcher.handle_pending_events()
+    return _webhook_event_types(app)
+
+
+def test_calendar_crud_sends_webhooks(client, app, seeder, utils, requests_mock):
+    requests_mock.post("https://example.com/hook")
+    admin_unit_id = _setup(seeder, utils)
+    _install_webhook_app(app, seeder, admin_unit_id, CALENDAR_WEBHOOKS)
+    base = BASE.format(admin_unit_id)
+
+    response = utils.post_json(base, {"name": "Sport", "private": True})
+    assert response.status_code == 201
+    calendar_id = response.json["id"]
+    assert _sent(app) == ["calendar.created"]
+
+    # the payload carries the real id, not -1
+    from project.infrastructure.models.webhook_event import WebhookEvent
+
+    with app.app_context():
+        payload = WebhookEvent.query.one().payload
+    assert payload["id"] == calendar_id
+    assert payload["organization_id"] == admin_unit_id
+
+    # unchanged values send nothing
+    response = utils.put_json(
+        f"{base}/{calendar_id}", {"name": "Sport", "description": "", "private": True}
+    )
+    assert response.status_code == 200
+    assert _sent(app) == ["calendar.created"]
+
+    response = utils.put_json(
+        f"{base}/{calendar_id}", {"name": "Sport", "description": "", "private": False}
+    )
+    assert response.status_code == 200
+    assert _sent(app) == ["calendar.created", "calendar.updated"]
+
+    response = utils.post_json(f"{base}/{calendar_id}/delete", {"name": "Sport"})
+    assert response.status_code == 200
+    assert _sent(app) == [
+        "calendar.created",
+        "calendar.deleted",
+        "calendar.updated",
+    ]
+
+
+def test_deleting_a_calendar_with_entries_sends_only_calendar_deleted(
+    client, app, seeder, utils, requests_mock
+):
+    requests_mock.post("https://example.com/hook")
+    admin_unit_id = _setup(seeder, utils)
+    event_id = seeder.create_event(admin_unit_id)
+    calendar_id = seeder.create_calendar(admin_unit_id, "Sport")
+    _install_webhook_app(
+        app,
+        seeder,
+        admin_unit_id,
+        CALENDAR_WEBHOOKS + ["calendar_entry.deleted", "event.removed_from_calendar"],
+    )
+    url = f"/bff/manage/organizations/{admin_unit_id}/events/{event_id}/calendars"
+    assert utils.put_json(url, {"calendar_ids": [calendar_id]}).status_code == 200
+
+    response = utils.post_json(
+        f"{BASE.format(admin_unit_id)}/{calendar_id}/delete", {"name": "Sport"}
+    )
+
+    assert response.status_code == 200
+    assert _sent(app) == ["calendar.deleted"]

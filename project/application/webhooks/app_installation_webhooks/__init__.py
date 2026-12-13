@@ -96,6 +96,30 @@ app_installation_webhook_infos.append(
 )
 app_installation_webhook_infos.append(
     AppInstallationWebhookInfo(
+        entity="calendar",
+        action="created",
+        permissions=["calendars:read"],
+        payload_cls=payloads.CalendarCreatedPayload,
+    )
+)
+app_installation_webhook_infos.append(
+    AppInstallationWebhookInfo(
+        entity="calendar",
+        action="updated",
+        permissions=["calendars:read"],
+        payload_cls=payloads.CalendarUpdatedPayload,
+    )
+)
+app_installation_webhook_infos.append(
+    AppInstallationWebhookInfo(
+        entity="calendar",
+        action="deleted",
+        permissions=["calendars:read"],
+        payload_cls=payloads.CalendarDeletedPayload,
+    )
+)
+app_installation_webhook_infos.append(
+    AppInstallationWebhookInfo(
         entity="calendar_entry",
         action="created",
         permissions=["calendars:read"],

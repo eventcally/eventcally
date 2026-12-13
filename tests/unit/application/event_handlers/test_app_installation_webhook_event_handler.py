@@ -4,6 +4,8 @@ import datetime
 from unittest.mock import MagicMock
 from zoneinfo import ZoneInfo
 
+import pytest
+
 from project.application.event_handlers.app_installation_webhook_event_handler import (
     AppInstallationWebhookEventHandler,
 )
@@ -316,3 +318,39 @@ class TestCalendarEntryWebhooks:
         self._handler().handle(events.EventAddedToCalendar(**self._kwargs()), uow)
 
         assert len(uow.webhook_events._store) == 0
+
+
+class TestCalendarWebhooks:
+    def _handler(self):
+        return AppInstallationWebhookEventHandler(mapper_context=MagicMock())
+
+    @pytest.mark.parametrize(
+        "event, event_type",
+        [
+            (
+                events.CalendarCreated(actor=Actor(), id=7, admin_unit_id=3, name="C"),
+                "calendar.created",
+            ),
+            (
+                events.CalendarUpdated(actor=Actor(), id=7, admin_unit_id=3),
+                "calendar.updated",
+            ),
+            (
+                events.CalendarDeleted(actor=Actor(), id=7, admin_unit_id=3),
+                "calendar.deleted",
+            ),
+        ],
+    )
+    def test_sent_to_calendar_organization(self, uow, event, event_type):
+        repo = uow.organization_app_installations
+        repo._webhook_installations = [_FakeInstallation()]
+        original = repo.get_all_with_webhook
+        repo.get_all_with_webhook = MagicMock(side_effect=original)
+
+        self._handler().handle(event, uow)
+
+        assert [e.event_type for e in uow.webhook_events._store.values()] == [
+            event_type
+        ]
+        args = repo.get_all_with_webhook.call_args.args
+        assert args[:3] == (3, ["calendars:read"], event_type)

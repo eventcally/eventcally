@@ -738,6 +738,24 @@ class Cqrs(containers.DeclarativeContainer):
                         mapper_context=webhook_mapper_context,
                     ),
                 ),
+                events.CalendarCreated: providers.List(
+                    providers.Factory(
+                        event_handlers.AppInstallationWebhookEventHandler,
+                        mapper_context=webhook_mapper_context,
+                    ),
+                ),
+                events.CalendarUpdated: providers.List(
+                    providers.Factory(
+                        event_handlers.AppInstallationWebhookEventHandler,
+                        mapper_context=webhook_mapper_context,
+                    ),
+                ),
+                events.CalendarDeleted: providers.List(
+                    providers.Factory(
+                        event_handlers.AppInstallationWebhookEventHandler,
+                        mapper_context=webhook_mapper_context,
+                    ),
+                ),
                 events.EventOrganizerCreated: providers.List(
                     providers.Factory(
                         event_handlers.AppInstallationWebhookEventHandler,

@@ -144,6 +144,12 @@ class FakeEventReferenceRepo(FakeRepo):
 
 
 class FakeCalendarRepo(FakeRepo):
+    def add(self, obj):
+        super().add(obj)
+        for domain_event in obj.domain_events:
+            if isinstance(domain_event, events.CalendarCreated):
+                domain_event.id = obj.id
+
     def get_by_admin_unit_and_name(self, admin_unit_id, name):
         for obj in self._store.values():
             if obj.admin_unit_id == admin_unit_id and obj.name.lower() == name.lower():
