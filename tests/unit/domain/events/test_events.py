@@ -12,6 +12,9 @@ from project.domain.events.app_installation_permissions_updated import (
 )
 from project.domain.events.app_updated import AppUpdated
 from project.domain.events.base import Event
+from project.domain.events.calendar_created import CalendarCreated
+from project.domain.events.calendar_deleted import CalendarDeleted
+from project.domain.events.calendar_updated import CalendarUpdated
 from project.domain.events.event_created import EventCreated
 from project.domain.events.event_deleted import EventDeleted
 from project.domain.events.event_organizer_created import EventOrganizerCreated
@@ -113,6 +116,12 @@ class TestSimpleEvents:
     def test_event_deleted(self, actor):
         event = EventDeleted(actor=actor, id=5, admin_unit_id=6)
         assert event.id == 5
+
+    def test_calendar_events(self, actor):
+        created = CalendarCreated(actor=actor, id=1, admin_unit_id=2, name="Cal")
+        assert (created.description, created.private) == (None, False)
+        assert CalendarUpdated(actor=actor, id=1, admin_unit_id=2).id == 1
+        assert CalendarDeleted(actor=actor, id=1, admin_unit_id=2).admin_unit_id == 2
 
     def test_event_organizer_deleted(self, actor):
         event = EventOrganizerDeleted(actor=actor, id=7, admin_unit_id=8)

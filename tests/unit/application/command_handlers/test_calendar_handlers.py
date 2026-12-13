@@ -12,6 +12,7 @@ from project.application.command_handlers.delete_calendar_handler import (
 from project.application.command_handlers.update_calendar_handler import (
     UpdateCalendarHandler,
 )
+from project.domain import events
 from project.domain.errors import DuplicateError, NotFoundError, UnauthorizedError
 from project.domain.models.aggregates.calendar_aggregate import CalendarAggregate
 from project.domain.models.entities.actor import Actor
@@ -39,6 +40,9 @@ class TestCreateCalendarHandler:
         assert created.name == "Sports"
         assert created.description == "d"
         assert created.private is True
+        (event,) = created.domain_events
+        assert isinstance(event, events.CalendarCreated)
+        assert event.id == result.id > 0
 
     def test_actor_without_permission_raises_unauthorized_error(self, uow):
         cmd = commands.CreateCalendarCommand.model_construct(
@@ -85,6 +89,9 @@ class TestUpdateCalendarHandler:
         updated = uow.calendars.get(calendar.id)
         assert updated.name == "New"
         assert updated.private is True
+        event = updated.domain_events[-1]
+        assert isinstance(event, events.CalendarUpdated)
+        assert event.private.new is True
 
     def test_keeping_the_own_name_is_allowed(self, uow):
         calendar = _seed(uow, name="Same")
@@ -135,6 +142,7 @@ class TestDeleteCalendarHandler:
         DeleteCalendarHandler().handle(cmd, uow)
 
         assert uow.calendars.get(calendar.id) is None
+        assert isinstance(calendar.domain_events[-1], events.CalendarDeleted)
 
     def test_not_found_raises_not_found_error(self, uow):
         cmd = commands.DeleteCalendarCommand.model_construct(actor=ACTOR, id=9999)

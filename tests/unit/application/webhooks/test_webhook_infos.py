@@ -48,6 +48,9 @@ class TestAppInstallationWebhookInfos:
         expected = {
             "event.added_to_calendar": "events:read",
             "event.removed_from_calendar": "events:read",
+            "calendar.created": "calendars:read",
+            "calendar.updated": "calendars:read",
+            "calendar.deleted": "calendars:read",
             "calendar_entry.created": "calendars:read",
             "calendar_entry.deleted": "calendars:read",
         }

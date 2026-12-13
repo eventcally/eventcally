@@ -5,8 +5,11 @@ from unittest.mock import MagicMock
 import pytest
 
 from project.application.webhooks.payloads import (
+    CalendarCreatedPayload,
+    CalendarDeletedPayload,
     CalendarEntryCreatedPayload,
     CalendarEntryDeletedPayload,
+    CalendarUpdatedPayload,
     EventAddedToCalendarPayload,
     EventRemovedFromCalendarPayload,
 )
@@ -296,3 +299,44 @@ class TestCalendarEntryPayloads:
         assert payload.organization_id == 1
         assert payload.event_id == 3
         assert payload.event_organization_id == 2
+
+
+class TestCalendarPayloads:
+    def test_created(self, ctx):
+        e = events.CalendarCreated(
+            actor=Actor(),
+            id=7,
+            admin_unit_id=1,
+            name="Cal",
+            description="d",
+            private=True,
+        )
+        payload = CalendarCreatedPayload.from_event(e, ctx)
+
+        assert (payload.id, payload.organization_id) == (7, 1)
+        assert (payload.name, payload.description, payload.private) == (
+            "Cal",
+            "d",
+            True,
+        )
+
+    def test_updated_passes_changed_values_through(self, ctx):
+        e = events.CalendarUpdated(
+            actor=Actor(),
+            id=7,
+            admin_unit_id=1,
+            name=ChangedValue(old="A", new="B"),
+            private=ChangedValue(old=False, new=True),
+        )
+        payload = CalendarUpdatedPayload.from_event(e, ctx)
+
+        assert (payload.id, payload.organization_id) == (7, 1)
+        assert (payload.name.old, payload.name.new) == ("A", "B")
+        assert payload.private.new is True
+        assert "description" not in payload.model_dump(exclude_unset=True)
+
+    def test_deleted(self, ctx):
+        e = events.CalendarDeleted(actor=Actor(), id=7, admin_unit_id=1)
+        payload = CalendarDeletedPayload.from_event(e, ctx)
+
+        assert (payload.id, payload.organization_id) == (7, 1)

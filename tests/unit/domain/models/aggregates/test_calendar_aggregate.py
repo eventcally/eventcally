@@ -57,8 +57,50 @@ def test_update_without_values_keeps_fields():
     assert calendar.description == "Old"
 
 
-def test_delete_is_allowed():
-    _calendar().delete(ACTOR)
+def test_create_raises_created_event():
+    calendar = _calendar(name="  Sports ", description="d", private=True)
+
+    (created,) = calendar.domain_events
+    assert isinstance(created, events.CalendarCreated)
+    assert (created.id, created.admin_unit_id, created.name) == (-1, 1, "Sports")
+    assert (created.description, created.private) == ("d", True)
+
+
+def test_update_raises_updated_event_with_changed_values():
+    calendar = _calendar(description="Old")
+    calendar.domain_events.clear()
+    calendar.id = 3
+
+    calendar.update(ACTOR, name="New", description=None, private=True)
+
+    (updated,) = calendar.domain_events
+    assert isinstance(updated, events.CalendarUpdated)
+    assert (updated.id, updated.admin_unit_id) == (3, 1)
+    assert (updated.name.old, updated.name.new) == ("Name", "New")
+    assert (updated.description.old, updated.description.new) == ("Old", None)
+    assert (updated.private.old, updated.private.new) == (False, True)
+
+
+def test_update_without_changes_raises_no_event():
+    calendar = _calendar(description="Old")
+    calendar.domain_events.clear()
+
+    calendar.update(ACTOR)
+    calendar.update(ACTOR, name="Name", description="Old", private=False)
+
+    assert calendar.domain_events == []
+
+
+def test_delete_raises_deleted_event():
+    calendar = _calendar()
+    calendar.domain_events.clear()
+    calendar.id = 4
+
+    calendar.delete(ACTOR)
+
+    (deleted,) = calendar.domain_events
+    assert isinstance(deleted, events.CalendarDeleted)
+    assert (deleted.id, deleted.admin_unit_id) == (4, 1)
 
 
 def test_entry_create_and_delete_public_calendar():

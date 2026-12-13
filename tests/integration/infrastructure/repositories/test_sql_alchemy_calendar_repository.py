@@ -31,6 +31,10 @@ def test_add_get_update_remove(app, db, seeder):
         repo.add(calendar)
         db.session.commit()
 
+        (created,) = calendar.domain_events
+        assert isinstance(created, events.CalendarCreated)
+        assert created.id == calendar.id > 0
+
         loaded = repo.get(calendar.id)
         assert loaded.admin_unit_id == admin_unit_id
         assert loaded.name == "Sports"

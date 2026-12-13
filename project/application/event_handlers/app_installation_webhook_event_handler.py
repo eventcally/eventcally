@@ -26,6 +26,9 @@ _EVENT_WEBHOOKS: dict[type, list[tuple[str, str]]] = {
     events.EventPlaceCreated: [("event_place.created", "admin_unit_id")],
     events.EventPlaceUpdated: [("event_place.updated", "admin_unit_id")],
     events.EventPlaceDeleted: [("event_place.deleted", "admin_unit_id")],
+    events.CalendarCreated: [("calendar.created", "admin_unit_id")],
+    events.CalendarUpdated: [("calendar.updated", "admin_unit_id")],
+    events.CalendarDeleted: [("calendar.deleted", "admin_unit_id")],
     events.EventAddedToCalendar: [
         ("event.added_to_calendar", "admin_unit_id"),
         ("calendar_entry.created", "calendar_admin_unit_id"),

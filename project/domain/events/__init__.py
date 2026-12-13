@@ -5,6 +5,9 @@ from .app_installation_deleted import AppInstallationDeleted
 from .app_installation_permissions_updated import AppInstallationPermissionsUpdated
 from .app_updated import AppUpdated
 from .base import Event
+from .calendar_created import CalendarCreated
+from .calendar_deleted import CalendarDeleted
+from .calendar_updated import CalendarUpdated
 from .event_added_to_calendar import EventAddedToCalendar
 from .event_created import EventCreated
 from .event_deleted import EventDeleted
@@ -34,6 +37,9 @@ from .user_deletion_requested import UserDeletionRequested
 from .webhook_delivery_created import WebhookDeliveryCreated
 
 __all__ = [
+    "CalendarCreated",
+    "CalendarDeleted",
+    "CalendarUpdated",
     "Event",
     "EventCreated",
     "EventDeleted",
