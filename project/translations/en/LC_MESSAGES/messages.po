@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-11-11 09:40+0100\n"
+"POT-Creation-Date: 2026-12-11 20:04+0100\n"
 "PO-Revision-Date: 2021-04-30 15:04+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: en\n"
@@ -300,7 +300,7 @@ msgid "Actions"
 msgstr ""
 
 #: frontend/src/apps/public/pages/EventActionsPage.vue:43
-#: project/presentation/web/views/event.py:55
+#: project/presentation/web/views/event.py:57
 msgid "Actions for event"
 msgstr ""
 
@@ -560,17 +560,17 @@ msgstr ""
 msgid "App installations"
 msgstr ""
 
-#: frontend/src/apps/manage/pages/AppPage.vue:101
-#: frontend/src/apps/manage/pages/AppPage.vue:188
-#: frontend/src/apps/manage/pages/AppPage.vue:223
-#: frontend/src/apps/manage/pages/AppPage.vue:227
+#: frontend/src/apps/manage/pages/AppPage.vue:102
+#: frontend/src/apps/manage/pages/AppPage.vue:193
+#: frontend/src/apps/manage/pages/AppPage.vue:228
+#: frontend/src/apps/manage/pages/AppPage.vue:232
 #: project/infrastructure/babel_extract.py:1
 #: project/presentation/bff/manage/apps.py:478
 #: project/presentation/bff/manage/apps.py:486
 msgid "App key"
 msgstr ""
 
-#: frontend/src/apps/manage/pages/AppPage.vue:176
+#: frontend/src/apps/manage/pages/AppPage.vue:178
 #: project/infrastructure/babel_extract.py:1
 #: project/presentation/shared/permissions.py:137
 msgid "App keys"
@@ -593,7 +593,7 @@ msgid "Applications"
 msgstr ""
 
 #: frontend/src/apps/manage/pages/AppEditPage.vue:152
-#: frontend/src/apps/manage/pages/AppPage.vue:133
+#: frontend/src/apps/manage/pages/AppPage.vue:135
 #: frontend/src/apps/manage/pages/AppsPage.vue:71
 #: frontend/src/apps/manage/pages/WebhookDeliveriesPage.vue:57
 #: frontend/src/apps/manage/pages/WebhookDeliveryPage.vue:100
@@ -685,7 +685,7 @@ msgid "Calendar entry"
 msgstr ""
 
 #: project/application/command_handlers/calendar_utils.py:16
-#: project/application/command_handlers/set_event_calendars_handler.py:25
+#: project/application/command_handlers/set_event_calendars_handler.py:28
 #: project/application/services/calendar_filter_service.py:41
 #: project/presentation/bff/manage/calendars.py:424
 #: project/presentation/bff/manage/request_reviews.py:269
@@ -779,7 +779,7 @@ msgstr ""
 msgid "Change password"
 msgstr ""
 
-#: frontend/src/apps/manage/pages/AppPage.vue:120
+#: frontend/src/apps/manage/pages/AppPage.vue:122
 msgid "Checksum"
 msgstr ""
 
@@ -837,6 +837,11 @@ msgstr ""
 msgid "Click here to review the request"
 msgstr ""
 
+#: project/templates/email/event_added_to_calendar_notice.html:6
+#: project/templates/email/event_removed_from_calendar_notice.html:6
+msgid "Click here to view the calendar"
+msgstr ""
+
 #: project/templates/email/event_report_notice.html:8
 msgid "Click here to view the event"
 msgstr ""
@@ -875,6 +880,11 @@ msgstr ""
 msgid "Click the link below to review the request"
 msgstr ""
 
+#: project/templates/email/event_added_to_calendar_notice.txt:2
+#: project/templates/email/event_removed_from_calendar_notice.txt:2
+msgid "Click the link below to view the calendar"
+msgstr ""
+
 #: project/templates/email/event_report_notice.txt:9
 msgid "Click the link below to view the event"
 msgstr ""
@@ -898,7 +908,7 @@ msgstr ""
 msgid "Click the link below to view the status"
 msgstr ""
 
-#: frontend/src/apps/manage/pages/AppPage.vue:146
+#: frontend/src/apps/manage/pages/AppPage.vue:148
 #: frontend/src/shared/OAuth2ClientDetails.vue:23
 msgid "Client ID"
 msgstr ""
@@ -917,7 +927,7 @@ msgstr ""
 msgid "Client name"
 msgstr ""
 
-#: frontend/src/apps/manage/pages/AppPage.vue:147
+#: frontend/src/apps/manage/pages/AppPage.vue:149
 #: frontend/src/shared/OAuth2ClientDetails.vue:25
 msgid "Client secret"
 msgstr ""
@@ -1006,7 +1016,7 @@ msgid "Create"
 msgstr ""
 
 #: frontend/src/apps/manage/pages/AppInstallPage.vue:37
-#: frontend/src/apps/manage/pages/AppPage.vue:188
+#: frontend/src/apps/manage/pages/AppPage.vue:193
 #: frontend/src/apps/manage/pages/AppsPage.vue:79
 #: frontend/src/apps/manage/pages/CalendarsPage.vue:137
 #: frontend/src/apps/manage/pages/EventOrganizersPage.vue:141
@@ -1205,10 +1215,10 @@ msgstr ""
 #: frontend/src/apps/manage/pages/AppInstallationPage.vue:133
 #: frontend/src/apps/manage/pages/AppInstallationsPage.vue:69
 #: frontend/src/apps/manage/pages/AppInstallationsPage.vue:116
-#: frontend/src/apps/manage/pages/AppPage.vue:114
-#: frontend/src/apps/manage/pages/AppPage.vue:124
-#: frontend/src/apps/manage/pages/AppPage.vue:213
-#: frontend/src/apps/manage/pages/AppPage.vue:224
+#: frontend/src/apps/manage/pages/AppPage.vue:116
+#: frontend/src/apps/manage/pages/AppPage.vue:126
+#: frontend/src/apps/manage/pages/AppPage.vue:218
+#: frontend/src/apps/manage/pages/AppPage.vue:229
 #: frontend/src/apps/manage/pages/AppsPage.vue:61
 #: frontend/src/apps/manage/pages/AppsPage.vue:113
 #: frontend/src/apps/manage/pages/CalendarsPage.vue:119
@@ -1245,8 +1255,8 @@ msgstr ""
 #: frontend/src/apps/manage/components/EventDeleteModal.vue:20
 #: frontend/src/apps/manage/pages/AppInstallationPage.vue:132
 #: frontend/src/apps/manage/pages/AppInstallationsPage.vue:115
-#: frontend/src/apps/manage/pages/AppPage.vue:212
-#: frontend/src/apps/manage/pages/AppPage.vue:223
+#: frontend/src/apps/manage/pages/AppPage.vue:217
+#: frontend/src/apps/manage/pages/AppPage.vue:228
 #: frontend/src/apps/manage/pages/AppsPage.vue:112
 #: frontend/src/apps/manage/pages/CalendarsPage.vue:191
 #: frontend/src/apps/manage/pages/EventDeletePage.vue:13
@@ -1346,7 +1356,7 @@ msgstr ""
 #: frontend/src/apps/manage/components/OrganizationFormFields.vue:146
 #: frontend/src/apps/manage/pages/AppEditPage.vue:192
 #: frontend/src/apps/manage/pages/AppInstallPage.vue:85
-#: frontend/src/apps/manage/pages/AppPage.vue:160
+#: frontend/src/apps/manage/pages/AppPage.vue:162
 #: frontend/src/apps/manage/pages/CalendarEditPage.vue:151
 #: frontend/src/apps/manage/pages/EventEditPage.vue:243
 msgid "Description"
@@ -1388,8 +1398,8 @@ msgstr ""
 #: frontend/src/apps/manage/components/EventDeleteForm.vue:25
 #: frontend/src/apps/manage/pages/AppInstallationPage.vue:134
 #: frontend/src/apps/manage/pages/AppInstallationsPage.vue:118
-#: frontend/src/apps/manage/pages/AppPage.vue:214
-#: frontend/src/apps/manage/pages/AppPage.vue:226
+#: frontend/src/apps/manage/pages/AppPage.vue:219
+#: frontend/src/apps/manage/pages/AppPage.vue:231
 #: frontend/src/apps/manage/pages/AppsPage.vue:115
 #: frontend/src/apps/manage/pages/CalendarsPage.vue:194
 #: frontend/src/apps/manage/pages/EventOrganizersPage.vue:198
@@ -1439,7 +1449,7 @@ msgstr ""
 msgid "Docs"
 msgstr ""
 
-#: frontend/src/apps/manage/pages/AppPage.vue:181
+#: frontend/src/apps/manage/pages/AppPage.vue:186
 #: frontend/src/apps/manage/pages/OrganizationExportPage.vue:52
 #: frontend/src/shared/IcalExportModal.vue:39
 #: project/presentation/web/templates/developer/read.html:25
@@ -1472,7 +1482,7 @@ msgstr ""
 #: frontend/src/apps/admin/pages/OrganizationsPage.vue:141
 #: frontend/src/apps/admin/pages/UsersPage.vue:90
 #: frontend/src/apps/manage/components/ManageEventDateModal.vue:111
-#: frontend/src/apps/manage/pages/AppPage.vue:111
+#: frontend/src/apps/manage/pages/AppPage.vue:113
 #: frontend/src/apps/manage/pages/AppsPage.vue:60
 #: frontend/src/apps/manage/pages/CalendarsPage.vue:113
 #: frontend/src/apps/manage/pages/CustomWidgetsPage.vue:117
@@ -1845,7 +1855,7 @@ msgstr ""
 #: frontend/src/apps/manage/components/ReviewEventCards.vue:231
 #: frontend/src/apps/public/components/EventDetailView.vue:371
 #: frontend/src/apps/public/pages/EventDatesPage.vue:198
-#: project/presentation/web/views/event_date.py:23
+#: project/presentation/web/views/event_date.py:24
 msgid "Event Dates"
 msgstr ""
 
@@ -1857,6 +1867,10 @@ msgstr ""
 #: frontend/src/apps/manage/pages/WebhookDeliveriesPage.vue:34
 #: frontend/src/apps/manage/pages/WebhookDeliveryPage.vue:119
 msgid "Event Type"
+msgstr ""
+
+#: project/application/services/abstract_email_service.py:84
+msgid "Event added to calendar"
 msgstr ""
 
 #: project/infrastructure/babel_extract.py:1
@@ -1968,8 +1982,12 @@ msgstr ""
 msgid "Event references"
 msgstr ""
 
-#: project/application/services/abstract_email_service.py:100
+#: project/application/services/abstract_email_service.py:87
+msgid "Event removed from calendar"
+msgstr ""
+
 #: project/application/services/abstract_email_service.py:106
+#: project/application/services/abstract_email_service.py:112
 msgid "Event review status updated"
 msgstr ""
 
@@ -2372,7 +2390,7 @@ msgstr ""
 msgid "Google calendar"
 msgstr ""
 
-#: frontend/src/apps/manage/pages/AppPage.vue:148
+#: frontend/src/apps/manage/pages/AppPage.vue:150
 #: frontend/src/shared/OAuth2ClientDetails.vue:29
 msgid "Grant types"
 msgstr ""
@@ -2425,7 +2443,7 @@ msgid "Hi there"
 msgstr ""
 
 #: frontend/src/apps/manage/pages/AppInstallPage.vue:84
-#: frontend/src/apps/manage/pages/AppPage.vue:157
+#: frontend/src/apps/manage/pages/AppPage.vue:159
 msgid "Homepage"
 msgstr ""
 
@@ -2661,8 +2679,9 @@ msgstr ""
 msgid "Issued"
 msgstr ""
 
-#: frontend/src/apps/manage/pages/AppPage.vue:119
-#: frontend/src/apps/manage/pages/AppPage.vue:230
+#: frontend/src/apps/manage/pages/AppPage.vue:121
+#: frontend/src/apps/manage/pages/AppPage.vue:182
+#: frontend/src/apps/manage/pages/AppPage.vue:235
 #: project/presentation/bff/manage/apps.py:479
 msgid "KID"
 msgstr ""
@@ -2924,7 +2943,7 @@ msgstr ""
 #: frontend/src/apps/admin/pages/OrganizationsPage.vue:55
 #: frontend/src/apps/manage/components/EventOrganizerFormFields.vue:100
 #: frontend/src/apps/manage/components/EventPlaceFormFields.vue:104
-#: frontend/src/apps/manage/pages/AppPage.vue:215
+#: frontend/src/apps/manage/pages/AppPage.vue:220
 #: frontend/src/apps/manage/pages/AppsPage.vue:119
 #: frontend/src/apps/manage/pages/CalendarEditPage.vue:139
 #: frontend/src/apps/manage/pages/CalendarsPage.vue:90
@@ -2984,11 +3003,11 @@ msgstr ""
 msgid "New"
 msgstr ""
 
-#: project/application/services/abstract_email_service.py:83
+#: project/application/services/abstract_email_service.py:89
 msgid "New event report"
 msgstr ""
 
-#: project/application/services/abstract_email_service.py:105
+#: project/application/services/abstract_email_service.py:111
 msgid "New event review"
 msgstr ""
 
@@ -3000,15 +3019,15 @@ msgstr ""
 msgid "New permissions"
 msgstr ""
 
-#: project/application/services/abstract_email_service.py:96
+#: project/application/services/abstract_email_service.py:102
 msgid "New reference automatically verified"
 msgstr ""
 
-#: project/application/services/abstract_email_service.py:98
+#: project/application/services/abstract_email_service.py:104
 msgid "New reference request"
 msgstr ""
 
-#: project/application/services/abstract_email_service.py:112
+#: project/application/services/abstract_email_service.py:118
 msgid "New verification request"
 msgstr ""
 
@@ -3022,7 +3041,7 @@ msgstr ""
 msgid "Newsletter"
 msgstr ""
 
-#: project/application/services/abstract_email_service.py:85
+#: project/application/services/abstract_email_service.py:91
 #, python-format
 msgid "Newsletter from %(site_name)s"
 msgstr ""
@@ -3233,7 +3252,7 @@ msgstr ""
 #: project/infrastructure/babel_extract.py:1
 #: project/presentation/shared/permissions.py:56
 #: project/presentation/web/forms/reference.py:13
-#: project/presentation/web/ical.py:41
+#: project/presentation/web/ical.py:65
 #: project/presentation/web/templates/_macros.html:137
 #: project/presentation/web/templates/_managebar.html:51
 #: project/presentation/web/views/manage_admin_unit/admin_unit/shells.py:41
@@ -3241,7 +3260,7 @@ msgstr ""
 msgid "Organization"
 msgstr ""
 
-#: project/application/services/abstract_email_service.py:87
+#: project/application/services/abstract_email_service.py:93
 msgid "Organization deletion requested"
 msgstr ""
 
@@ -3255,7 +3274,7 @@ msgstr ""
 msgid "Organization invitation"
 msgstr ""
 
-#: project/application/services/abstract_email_service.py:90
+#: project/application/services/abstract_email_service.py:96
 msgid "Organization invitation accepted"
 msgstr ""
 
@@ -3398,7 +3417,7 @@ msgstr ""
 #: frontend/src/apps/manage/pages/ManageEventsPage.vue:101
 #: frontend/src/apps/public/components/EventDateSearchForm.vue:163
 #: frontend/src/apps/public/components/EventDetailView.vue:231
-#: project/presentation/web/ical.py:37
+#: project/presentation/web/ical.py:60
 #: project/presentation/web/templates/_macros.html:138
 #: project/presentation/web/templates/_macros.html:183
 #: project/templates/email/referenced_event_changed_notice.txt:7
@@ -3515,7 +3534,7 @@ msgstr ""
 #: frontend/src/apps/manage/pages/AppEditPage.vue:168
 #: frontend/src/apps/manage/pages/AppInstallPage.vue:89
 #: frontend/src/apps/manage/pages/AppInstallationPage.vue:107
-#: frontend/src/apps/manage/pages/AppPage.vue:156
+#: frontend/src/apps/manage/pages/AppPage.vue:158
 msgid "Permissions"
 msgstr ""
 
@@ -3582,7 +3601,7 @@ msgstr ""
 msgid "Please choose an image file."
 msgstr ""
 
-#: frontend/src/apps/manage/pages/AppPage.vue:179
+#: frontend/src/apps/manage/pages/AppPage.vue:184
 msgid "Please download the private key. It will only be available once."
 msgstr ""
 
@@ -3744,7 +3763,7 @@ msgstr ""
 msgid "Recurring event"
 msgstr ""
 
-#: frontend/src/apps/manage/pages/AppPage.vue:149
+#: frontend/src/apps/manage/pages/AppPage.vue:151
 #: frontend/src/shared/OAuth2ClientDetails.vue:31
 #: frontend/src/shared/OAuth2ClientFormFields.vue:38
 msgid "Redirect URIs"
@@ -3813,7 +3832,7 @@ msgstr ""
 msgid "Referenced by"
 msgstr ""
 
-#: project/application/services/abstract_email_service.py:103
+#: project/application/services/abstract_email_service.py:109
 msgid "Referenced event changed"
 msgstr ""
 
@@ -3910,7 +3929,7 @@ msgstr ""
 #: frontend/src/apps/manage/components/ReviewEventCards.vue:146
 #: frontend/src/apps/public/components/EventDetailView.vue:184
 #: frontend/src/apps/public/pages/EventReportPage.vue:80
-#: project/presentation/web/views/event.py:68
+#: project/presentation/web/views/event.py:70
 msgid "Report event"
 msgstr ""
 
@@ -3967,7 +3986,7 @@ msgstr ""
 msgid "Reset acceptance of terms of service and privacy"
 msgstr ""
 
-#: frontend/src/apps/manage/pages/AppPage.vue:150
+#: frontend/src/apps/manage/pages/AppPage.vue:152
 #: frontend/src/shared/OAuth2ClientDetails.vue:33
 msgid "Response types"
 msgstr ""
@@ -4057,7 +4076,7 @@ msgstr ""
 msgid "Save reference"
 msgstr ""
 
-#: frontend/src/apps/manage/pages/AppPage.vue:151
+#: frontend/src/apps/manage/pages/AppPage.vue:153
 #: frontend/src/shared/OAuth2ClientDetails.vue:35
 msgid "Scope"
 msgstr ""
@@ -4159,7 +4178,7 @@ msgid "Setup"
 msgstr ""
 
 #: frontend/src/apps/manage/pages/AppEditPage.vue:182
-#: frontend/src/apps/manage/pages/AppPage.vue:158
+#: frontend/src/apps/manage/pages/AppPage.vue:160
 msgid "Setup URL"
 msgstr ""
 
@@ -4318,7 +4337,7 @@ msgstr ""
 msgid "Test mail"
 msgstr ""
 
-#: project/application/services/abstract_email_service.py:110
+#: project/application/services/abstract_email_service.py:116
 #, python-format
 msgid "Test mail from %(site_name)s"
 msgstr ""
@@ -4357,7 +4376,7 @@ msgstr ""
 msgid "The event is already in this calendar"
 msgstr ""
 
-#: project/application/command_handlers/remove_event_from_calendar_handler.py:25
+#: project/application/command_handlers/remove_event_from_calendar_handler.py:26
 msgid "The event is not in this calendar"
 msgstr ""
 
@@ -4568,7 +4587,7 @@ msgstr ""
 msgid "Today"
 msgstr ""
 
-#: frontend/src/apps/manage/pages/AppPage.vue:153
+#: frontend/src/apps/manage/pages/AppPage.vue:155
 #: frontend/src/shared/OAuth2ClientDetails.vue:37
 msgid "Token endpoint auth method"
 msgstr ""
@@ -4652,7 +4671,7 @@ msgstr ""
 msgid "User"
 msgstr ""
 
-#: project/application/services/abstract_email_service.py:108
+#: project/application/services/abstract_email_service.py:114
 msgid "User deletion requested"
 msgstr ""
 
@@ -4683,7 +4702,7 @@ msgstr ""
 msgid "Verification request already verified."
 msgstr ""
 
-#: project/application/services/abstract_email_service.py:115
+#: project/application/services/abstract_email_service.py:121
 msgid "Verification request review status updated"
 msgstr ""
 
@@ -4807,11 +4826,11 @@ msgstr ""
 msgid "Webhook"
 msgstr ""
 
-#: frontend/src/apps/manage/pages/AppPage.vue:159
+#: frontend/src/apps/manage/pages/AppPage.vue:161
 msgid "Webhook URL"
 msgstr ""
 
-#: frontend/src/apps/manage/pages/AppPage.vue:169
+#: frontend/src/apps/manage/pages/AppPage.vue:171
 #: frontend/src/apps/manage/pages/WebhookDeliveriesPage.vue:62
 #: frontend/src/apps/manage/pages/WebhookDeliveryPage.vue:106
 #: project/infrastructure/babel_extract.py:1
@@ -4959,8 +4978,8 @@ msgstr ""
 msgid "You have been invited to join %(admin_unit_name)s."
 msgstr ""
 
-#: project/application/services/abstract_email_service.py:84
-#: project/application/services/abstract_email_service.py:93
+#: project/application/services/abstract_email_service.py:90
+#: project/application/services/abstract_email_service.py:99
 msgid "You have received an invitation"
 msgstr ""
 
@@ -4973,6 +4992,18 @@ msgstr ""
 #: project/presentation/bff/user/profile.py:138
 #: project/presentation/web/views/manage_blueprint/views.py:34
 msgid "Your account is scheduled for deletion."
+msgstr ""
+
+#: project/templates/email/event_added_to_calendar_notice.html:4
+#: project/templates/email/event_added_to_calendar_notice.txt:1
+#, python-format
+msgid "Your event was added to the calendar %(calendar)s of %(organization)s."
+msgstr ""
+
+#: project/templates/email/event_removed_from_calendar_notice.html:4
+#: project/templates/email/event_removed_from_calendar_notice.txt:1
+#, python-format
+msgid "Your event was removed from the calendar %(calendar)s of %(organization)s."
 msgstr ""
 
 #: frontend/src/apps/manage/components/RecurrenceRuleModal.vue:67

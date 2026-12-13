@@ -834,6 +834,28 @@ class Cqrs(containers.DeclarativeContainer):
                         email_service=services.email_service,
                     )
                 ),
+                events.EventAddedToCalendar: providers.List(
+                    providers.Factory(
+                        event_handlers.AppInstallationWebhookEventHandler,
+                        mapper_context=webhook_mapper_context,
+                    ),
+                    providers.Factory(
+                        event_handlers.CalendarEntryEmailEventHandler,
+                        organization_service=services.organization_application_service,
+                        event_read_repo=read_repos.event_read_repo,
+                    ),
+                ),
+                events.EventRemovedFromCalendar: providers.List(
+                    providers.Factory(
+                        event_handlers.AppInstallationWebhookEventHandler,
+                        mapper_context=webhook_mapper_context,
+                    ),
+                    providers.Factory(
+                        event_handlers.CalendarEntryEmailEventHandler,
+                        organization_service=services.organization_application_service,
+                        event_read_repo=read_repos.event_read_repo,
+                    ),
+                ),
                 events.EventReferenceRequestCreated: providers.List(
                     providers.Factory(
                         event_handlers.EventReferenceRequestCreatedEmailEventHandler,

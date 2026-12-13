@@ -1,5 +1,6 @@
 import pytest
 
+from project.domain import events
 from project.domain.errors import DuplicateError
 from project.domain.models.aggregates.calendar_aggregate import CalendarAggregate
 from project.domain.models.aggregates.calendar_entry_aggregate import (
@@ -91,10 +92,17 @@ def test_entries_are_added_and_removed(app, db, seeder):
     event_id = seeder.create_event(admin_unit_id)
     with app.app_context():
         repo = SqlAlchemyCalendarEntryRepository(db.session)
-        entry = CalendarEntryAggregate.create(actor, calendar_id, event_id)
+        calendar = CalendarAggregate.create(
+            actor=actor, admin_unit_id=admin_unit_id, name="Sports"
+        )
+        calendar.id = calendar_id
+        entry = CalendarEntryAggregate.create(actor, calendar, admin_unit_id, event_id)
 
         repo.add(entry)
         db.session.commit()
+
+        added = entry.get_first_domain_event_by_type(events.EventAddedToCalendar)
+        assert added.id == entry.id
 
         loaded = repo.get(entry.id)
         assert (loaded.calendar_id, loaded.event_id) == (calendar_id, event_id)

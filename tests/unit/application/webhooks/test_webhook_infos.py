@@ -44,6 +44,18 @@ class TestAppInstallationWebhookInfos:
         info = get_app_installation_webhook_info_by_event_type("event_place.deleted")
         assert info is not None
 
+    def test_calendar_entry_infos_and_permissions(self):
+        expected = {
+            "event.added_to_calendar": "events:read",
+            "event.removed_from_calendar": "events:read",
+            "calendar_entry.created": "calendars:read",
+            "calendar_entry.deleted": "calendars:read",
+        }
+        for event_type, permission in expected.items():
+            info = get_app_installation_webhook_info_by_event_type(event_type)
+            assert info is not None
+            assert info.permissions == [permission]
+
     def test_get_by_event_type_nonexistent_returns_none(self):
         result = get_app_installation_webhook_info_by_event_type("nonexistent.type")
         assert result is None

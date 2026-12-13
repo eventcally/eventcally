@@ -6,6 +6,7 @@ All tests in tests/unit/application/ run without a real database.
 import pytest
 
 from project.application.read_models.mail_job_read_models import MailJob
+from project.domain import events
 from project.domain.abstract_unit_of_work import AbstractUnitOfWork
 from project.domain.models.aggregates.organization_member_aggregate import (
     OrganisationMemberAggregate,
@@ -155,6 +156,12 @@ class FakeCalendarEntryRepo(FakeRepo):
     def __init__(self, calendars):
         super().__init__()
         self.calendars = calendars
+
+    def add(self, obj):
+        super().add(obj)
+        for domain_event in obj.domain_events:
+            if isinstance(domain_event, events.EventAddedToCalendar):
+                domain_event.id = obj.id
 
     def get_by_calendar_and_event(self, calendar_id, event_id):
         for obj in self._store.values():

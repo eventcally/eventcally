@@ -14,6 +14,15 @@ from project.application.webhooks.payloads.app_installation_deleted_payload impo
 from project.application.webhooks.payloads.app_installation_permissions_updated_payload import (
     AppInstallationPermissionsUpdatedPayload,
 )
+from project.application.webhooks.payloads.calendar_entry_created_payload import (
+    CalendarEntryCreatedPayload,
+)
+from project.application.webhooks.payloads.calendar_entry_deleted_payload import (
+    CalendarEntryDeletedPayload,
+)
+from project.application.webhooks.payloads.event_added_to_calendar_payload import (
+    EventAddedToCalendarPayload,
+)
 from project.application.webhooks.payloads.event_created_payload import (
     EventCreatedPayload,
 )
@@ -37,6 +46,9 @@ from project.application.webhooks.payloads.event_place_deleted_payload import (
 )
 from project.application.webhooks.payloads.event_place_updated_payload import (
     EventPlaceUpdatedPayload,
+)
+from project.application.webhooks.payloads.event_removed_from_calendar_payload import (
+    EventRemovedFromCalendarPayload,
 )
 from project.application.webhooks.payloads.event_updated_payload import (
     EventUpdatedPayload,
@@ -67,4 +79,8 @@ __all__ = [
     "AppInstallationCreatedPayload",
     "AppInstallationPermissionsUpdatedPayload",
     "AppInstallationDeletedPayload",
+    "EventAddedToCalendarPayload",
+    "EventRemovedFromCalendarPayload",
+    "CalendarEntryCreatedPayload",
+    "CalendarEntryDeletedPayload",
 ]
