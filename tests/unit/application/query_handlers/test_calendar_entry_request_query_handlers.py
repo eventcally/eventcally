@@ -125,6 +125,38 @@ def test_review_of_unknown_request_is_none():
     assert handler.handle(query) is None
 
 
+def test_review_authorizes_on_the_calendar_organization_and_adds_the_event(mocker):
+    request = _request(event_org=OTHER, calendar_org=MINE)
+    event_repo, visibility = MagicMock(), MagicMock()
+    model = mocker.patch(
+        "project.application.query_handlers."
+        "get_incoming_calendar_entry_request_review_handler."
+        "CalendarEntryRequestReviewReadModel"
+    )
+    query = queries.GetIncomingCalendarEntryRequestReviewQuery(actor=ACTOR, id=1)
+    handler = GetIncomingCalendarEntryRequestReviewHandler(
+        _repo(request),
+        event_repo,
+        authz("incoming_calendar_entry_requests:read"),
+        visibility,
+    )
+
+    assert handler.handle(query) is model.return_value
+    visibility.redact_detail.assert_called_once_with(
+        ACTOR, event_repo.get_detail.return_value
+    )
+    assert model.call_args.kwargs["event"] is visibility.redact_detail.return_value
+    assert (
+        model.call_args.kwargs["upcoming_dates"]
+        is event_repo.list_upcoming_dates.return_value
+    )
+
+    with pytest.raises(UnauthorizedError):
+        GetIncomingCalendarEntryRequestReviewHandler(
+            _repo(request), event_repo, authz(), visibility
+        ).handle(query)
+
+
 class TestLookupRequestableCalendars:
     PERMISSION = "outgoing_calendar_entry_requests:write"
 
