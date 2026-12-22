@@ -1664,6 +1664,259 @@
         "title": "CalendarChoices",
         "type": "object"
       },
+      "CalendarEntryRequestCreate": {
+        "properties": {
+          "calendar_id": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Calendar Id"
+          },
+          "inline": {
+            "default": false,
+            "title": "Inline",
+            "type": "boolean"
+          }
+        },
+        "title": "CalendarEntryRequestCreate",
+        "type": "object"
+      },
+      "CalendarEntryRequestForm": {
+        "properties": {
+          "event": {
+            "$ref": "#/components/schemas/ManageRef"
+          },
+          "list_url": {
+            "title": "List Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "event",
+          "list_url"
+        ],
+        "title": "CalendarEntryRequestForm",
+        "type": "object"
+      },
+      "CalendarEntryRequestListItem": {
+        "properties": {
+          "calendar_id": {
+            "title": "Calendar Id",
+            "type": "integer"
+          },
+          "calendar_name": {
+            "title": "Calendar Name",
+            "type": "string"
+          },
+          "can_review": {
+            "default": false,
+            "title": "Can Review",
+            "type": "boolean"
+          },
+          "can_withdraw": {
+            "default": false,
+            "title": "Can Withdraw",
+            "type": "boolean"
+          },
+          "created_at": {
+            "anyOf": [
+              {
+                "format": "date-time",
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Created At"
+          },
+          "event_id": {
+            "title": "Event Id",
+            "type": "integer"
+          },
+          "event_name": {
+            "title": "Event Name",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "organization_id": {
+            "title": "Organization Id",
+            "type": "integer"
+          },
+          "organization_name": {
+            "title": "Organization Name",
+            "type": "string"
+          },
+          "review_status": {
+            "title": "Review Status",
+            "type": "integer"
+          },
+          "review_status_label": {
+            "title": "Review Status Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "event_id",
+          "event_name",
+          "calendar_id",
+          "calendar_name",
+          "organization_id",
+          "organization_name",
+          "review_status",
+          "review_status_label"
+        ],
+        "title": "CalendarEntryRequestListItem",
+        "type": "object"
+      },
+      "CalendarEntryRequestListPage": {
+        "properties": {
+          "can_write": {
+            "title": "Can Write",
+            "type": "boolean"
+          },
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/CalendarEntryRequestListItem"
+            },
+            "title": "Items",
+            "type": "array"
+          },
+          "page": {
+            "title": "Page",
+            "type": "integer"
+          },
+          "pages": {
+            "title": "Pages",
+            "type": "integer"
+          },
+          "per_page": {
+            "title": "Per Page",
+            "type": "integer"
+          },
+          "review_status_choices": {
+            "items": {
+              "$ref": "#/components/schemas/ManageIntChoice"
+            },
+            "title": "Review Status Choices",
+            "type": "array"
+          },
+          "total": {
+            "title": "Total",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "page",
+          "per_page",
+          "total",
+          "pages",
+          "can_write",
+          "items",
+          "review_status_choices"
+        ],
+        "title": "CalendarEntryRequestListPage",
+        "type": "object"
+      },
+      "CalendarEntryRequestReject": {
+        "properties": {
+          "rejection_reason": {
+            "anyOf": [
+              {
+                "type": "integer"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Rejection Reason"
+          }
+        },
+        "title": "CalendarEntryRequestReject",
+        "type": "object"
+      },
+      "CalendarEntryRequestReview": {
+        "properties": {
+          "calendar": {
+            "$ref": "#/components/schemas/ManageRef"
+          },
+          "dates": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/ReviewEventDate"
+            },
+            "title": "Dates",
+            "type": "array"
+          },
+          "event": {
+            "$ref": "#/components/schemas/ReviewEvent"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "list_url": {
+            "title": "List Url",
+            "type": "string"
+          },
+          "rejection_reasons": {
+            "items": {
+              "$ref": "#/components/schemas/ReviewChoice"
+            },
+            "title": "Rejection Reasons",
+            "type": "array"
+          },
+          "review_status": {
+            "title": "Review Status",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "review_status",
+          "calendar",
+          "event",
+          "rejection_reasons",
+          "list_url"
+        ],
+        "title": "CalendarEntryRequestReview",
+        "type": "object"
+      },
+      "CalendarEntryRequestSaved": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "message": {
+            "title": "Message",
+            "type": "string"
+          },
+          "redirect_url": {
+            "title": "Redirect Url",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "message",
+          "redirect_url"
+        ],
+        "title": "CalendarEntryRequestSaved",
+        "type": "object"
+      },
       "CalendarForm": {
         "properties": {
           "description": {
@@ -1689,6 +1942,11 @@
             ],
             "default": null,
             "title": "Id"
+          },
+          "incoming_reference_requests_allowed": {
+            "default": false,
+            "title": "Incoming Reference Requests Allowed",
+            "type": "boolean"
           },
           "name": {
             "default": "",
@@ -1841,6 +2099,11 @@
             ],
             "default": null,
             "title": "Description"
+          },
+          "incoming_reference_requests_allowed": {
+            "default": false,
+            "title": "Incoming Reference Requests Allowed",
+            "type": "boolean"
           },
           "inline": {
             "default": false,
@@ -2172,6 +2435,14 @@
             ],
             "default": null,
             "title": "Calendar Ids"
+          },
+          "calendar_request_ids": {
+            "default": [],
+            "items": {
+              "type": "integer"
+            },
+            "title": "Calendar Request Ids",
+            "type": "array"
           },
           "category_ids": {
             "default": [],
@@ -2614,6 +2885,14 @@
             "title": "Calendar Ids",
             "type": "array"
           },
+          "calendar_request_choices": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/RequestableCalendar"
+            },
+            "title": "Calendar Request Choices",
+            "type": "array"
+          },
           "calendars": {
             "default": [],
             "items": {
@@ -2630,6 +2909,11 @@
           "can_create_place": {
             "default": false,
             "title": "Can Create Place",
+            "type": "boolean"
+          },
+          "can_request_calendar_entry": {
+            "default": false,
+            "title": "Can Request Calendar Entry",
             "type": "boolean"
           },
           "category_choices": {
@@ -5256,6 +5540,11 @@
             "title": "Can Read References",
             "type": "boolean"
           },
+          "can_request_calendar_entry": {
+            "default": false,
+            "title": "Can Request Calendar Entry",
+            "type": "boolean"
+          },
           "can_request_reference": {
             "title": "Can Request Reference",
             "type": "boolean"
@@ -7367,6 +7656,92 @@
         "title": "OrganizationsOverviewLink",
         "type": "object"
       },
+      "OutgoingCalendarEntryRequestRead": {
+        "properties": {
+          "audit": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/ManageAudit"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
+          },
+          "calendar_id": {
+            "title": "Calendar Id",
+            "type": "integer"
+          },
+          "calendar_name": {
+            "title": "Calendar Name",
+            "type": "string"
+          },
+          "can_withdraw": {
+            "default": false,
+            "title": "Can Withdraw",
+            "type": "boolean"
+          },
+          "event_id": {
+            "title": "Event Id",
+            "type": "integer"
+          },
+          "event_name": {
+            "title": "Event Name",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "list_url": {
+            "title": "List Url",
+            "type": "string"
+          },
+          "organization_id": {
+            "title": "Organization Id",
+            "type": "integer"
+          },
+          "organization_name": {
+            "title": "Organization Name",
+            "type": "string"
+          },
+          "rejection_reason_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Rejection Reason Label"
+          },
+          "review_status": {
+            "title": "Review Status",
+            "type": "integer"
+          },
+          "review_status_label": {
+            "title": "Review Status Label",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "event_id",
+          "event_name",
+          "calendar_id",
+          "calendar_name",
+          "organization_id",
+          "organization_name",
+          "review_status",
+          "review_status_label",
+          "list_url"
+        ],
+        "title": "OutgoingCalendarEntryRequestRead",
+        "type": "object"
+      },
       "OutgoingEventReferenceListPage": {
         "properties": {
           "can_write": {
@@ -7990,6 +8365,17 @@
             "default": false,
             "title": "Private",
             "type": "boolean"
+          },
+          "request_organization": {
+            "anyOf": [
+              {
+                "$ref": "#/components/schemas/PublicOrganizationRef"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null
           }
         },
         "required": [
@@ -8155,6 +8541,52 @@
           }
         },
         "title": "PublicEventAudit",
+        "type": "object"
+      },
+      "PublicEventCalendarEntryRequest": {
+        "properties": {
+          "calendar_name": {
+            "title": "Calendar Name",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "organization": {
+            "$ref": "#/components/schemas/PublicOrganizationBadge"
+          },
+          "review_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Review Status"
+          },
+          "review_status_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Review Status Label"
+          }
+        },
+        "required": [
+          "id",
+          "calendar_name",
+          "organization"
+        ],
+        "title": "PublicEventCalendarEntryRequest",
         "type": "object"
       },
       "PublicEventCategoryGroup": {
@@ -8571,6 +9003,14 @@
             ],
             "default": null,
             "title": "Booked Up"
+          },
+          "calendar_entry_requests": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/PublicEventCalendarEntryRequest"
+            },
+            "title": "Calendar Entry Requests",
+            "type": "array"
           },
           "calendar_links": {
             "$ref": "#/components/schemas/PublicCalendarLinks"
@@ -9230,6 +9670,10 @@
       },
       "PublicEventRights": {
         "properties": {
+          "can_create_calendar_entry_request": {
+            "title": "Can Create Calendar Entry Request",
+            "type": "boolean"
+          },
           "can_create_event": {
             "title": "Can Create Event",
             "type": "boolean"
@@ -9264,6 +9708,7 @@
           "can_verify_event",
           "can_reference_event",
           "can_create_reference_request",
+          "can_create_calendar_entry_request",
           "can_create_event",
           "can_view_actions",
           "can_update_event"
@@ -9858,6 +10303,50 @@
           "redirect_url"
         ],
         "title": "RequestReviewed",
+        "type": "object"
+      },
+      "RequestableCalendar": {
+        "properties": {
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "name": {
+            "title": "Name",
+            "type": "string"
+          },
+          "organization_id": {
+            "title": "Organization Id",
+            "type": "integer"
+          },
+          "organization_name": {
+            "title": "Organization Name",
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "name",
+          "organization_id",
+          "organization_name"
+        ],
+        "title": "RequestableCalendar",
+        "type": "object"
+      },
+      "RequestableCalendarList": {
+        "properties": {
+          "items": {
+            "items": {
+              "$ref": "#/components/schemas/RequestableCalendar"
+            },
+            "title": "Items",
+            "type": "array"
+          }
+        },
+        "required": [
+          "items"
+        ],
+        "title": "RequestableCalendarList",
         "type": "object"
       },
       "ReviewChoice": {
@@ -16318,6 +16807,91 @@
         "summary": "Deliver a webhook again"
       }
     },
+    "/bff/manage/organizations/{id}/calendar-entry-request-events": {
+      "get": {
+        "operationId": "bff_manage_lookup_calendar_entry_request_events",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "keyword",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 255,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManageRefList"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Look up the published upcoming events that can be suggested"
+      }
+    },
     "/bff/manage/organizations/{id}/calendars": {
       "post": {
         "operationId": "bff_manage_create_calendar",
@@ -20234,6 +20808,178 @@
         "summary": "Update an event"
       }
     },
+    "/bff/manage/organizations/{id}/events/{event_id}/calendar-entry-request-form": {
+      "get": {
+        "operationId": "bff_manage_get_calendar_entry_request_form",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "event_id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarEntryRequestForm"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Get the form to request a calendar entry of an event"
+      }
+    },
+    "/bff/manage/organizations/{id}/events/{event_id}/calendar-entry-requests": {
+      "post": {
+        "operationId": "bff_manage_create_calendar_entry_request",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "event_id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalendarEntryRequestCreate"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "201": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarEntryRequestSaved"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Request a calendar entry of an event"
+      }
+    },
     "/bff/manage/organizations/{id}/events/{event_id}/calendars": {
       "get": {
         "operationId": "bff_manage_get_event_calendars",
@@ -20917,6 +21663,99 @@
         "summary": "Request a reference of an event from another organization"
       }
     },
+    "/bff/manage/organizations/{id}/events/{event_id}/requestable-calendars": {
+      "get": {
+        "operationId": "bff_manage_lookup_requestable_calendars_of_event",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "event_id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "keyword",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 255,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestableCalendarList"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Look up the calendars an event can be requested for"
+      }
+    },
     "/bff/manage/organizations/{id}/export": {
       "get": {
         "operationId": "bff_manage_get_organization_export",
@@ -21135,6 +21974,369 @@
           }
         },
         "summary": "Get the status of an export job"
+      }
+    },
+    "/bff/manage/organizations/{id}/incoming-calendar-entry-requests": {
+      "get": {
+        "operationId": "bff_manage_list_incoming_calendar_entry_requests",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "per_page",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "review_status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarEntryRequestListPage"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "List the calendar entry requests to an organization"
+      }
+    },
+    "/bff/manage/organizations/{id}/incoming-calendar-entry-requests/{request_id}/reject": {
+      "post": {
+        "operationId": "bff_manage_reject_incoming_calendar_entry_request",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CalendarEntryRequestReject"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestReviewed"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Reject an incoming calendar entry request"
+      }
+    },
+    "/bff/manage/organizations/{id}/incoming-calendar-entry-requests/{request_id}/review": {
+      "get": {
+        "operationId": "bff_manage_get_incoming_calendar_entry_request_review",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarEntryRequestReview"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Get an incoming calendar entry request to review"
+      }
+    },
+    "/bff/manage/organizations/{id}/incoming-calendar-entry-requests/{request_id}/verify": {
+      "post": {
+        "operationId": "bff_manage_verify_incoming_calendar_entry_request",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestReviewed"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Accept an incoming calendar entry request"
       }
     },
     "/bff/manage/organizations/{id}/incoming-event-reference-requests": {
@@ -24018,6 +25220,283 @@
         "summary": "Revoke an organization invitation"
       }
     },
+    "/bff/manage/organizations/{id}/outgoing-calendar-entry-requests": {
+      "get": {
+        "operationId": "bff_manage_list_outgoing_calendar_entry_requests",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "page",
+            "required": false,
+            "schema": {
+              "default": 1,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "per_page",
+            "required": false,
+            "schema": {
+              "default": 50,
+              "maximum": 100,
+              "minimum": 1,
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "review_status",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "type": "integer"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/CalendarEntryRequestListPage"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "List the calendar entry requests of an organization's events"
+      }
+    },
+    "/bff/manage/organizations/{id}/outgoing-calendar-entry-requests/{request_id}": {
+      "get": {
+        "operationId": "bff_manage_get_outgoing_calendar_entry_request",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OutgoingCalendarEntryRequestRead"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Get an outgoing calendar entry request"
+      }
+    },
+    "/bff/manage/organizations/{id}/outgoing-calendar-entry-requests/{request_id}/withdraw": {
+      "post": {
+        "operationId": "bff_manage_withdraw_calendar_entry_request",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "path",
+            "name": "request_id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          }
+        ],
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/ManageDeleteSave"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ManageDeleted"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "400": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Bad Request"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Withdraw a calendar entry request"
+      }
+    },
     "/bff/manage/organizations/{id}/outgoing-event-reference-requests": {
       "get": {
         "operationId": "bff_manage_list_outgoing_event_reference_requests",
@@ -25318,6 +26797,91 @@
           }
         },
         "summary": "Withdraw a verification request"
+      }
+    },
+    "/bff/manage/organizations/{id}/requestable-calendars": {
+      "get": {
+        "operationId": "bff_manage_lookup_requestable_calendars",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "in": "query",
+            "name": "keyword",
+            "required": false,
+            "schema": {
+              "anyOf": [
+                {
+                  "maxLength": 255,
+                  "type": "string"
+                },
+                {
+                  "type": "null"
+                }
+              ],
+              "default": null
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/RequestableCalendarList"
+                }
+              }
+            },
+            "description": "OK"
+          },
+          "401": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Unauthorized"
+          },
+          "403": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Forbidden"
+          },
+          "404": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            },
+            "description": "Not Found"
+          },
+          "422": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ValidationErrorResponse"
+                }
+              }
+            },
+            "description": "Unprocessable Entity"
+          }
+        },
+        "summary": "Look up the calendars a new event can be requested for"
       }
     },
     "/bff/manage/organizations/{id}/settings": {

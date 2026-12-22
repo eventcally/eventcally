@@ -341,6 +341,10 @@
           "readOnly": true,
           "type": "integer"
         },
+        "incoming_reference_requests_allowed": {
+          "description": "Other organizations may request to add their events to this calendar. Only effective for public calendars.",
+          "type": "boolean"
+        },
         "name": {
           "maxLength": 255,
           "minLength": 1,
@@ -371,6 +375,10 @@
           "type": "string",
           "x-nullable": true
         },
+        "incoming_reference_requests_allowed": {
+          "default": false,
+          "type": "boolean"
+        },
         "name": {
           "maxLength": 255,
           "minLength": 1,
@@ -384,6 +392,169 @@
       "required": [
         "name"
       ],
+      "type": "object"
+    },
+    "CalendarEntryRequest": {
+      "properties": {
+        "calendar": {
+          "$ref": "#/definitions/CalendarEntryRequestCalendar"
+        },
+        "created_at": {
+          "format": "date-time",
+          "readOnly": true,
+          "type": "string"
+        },
+        "event": {
+          "$ref": "#/definitions/EventRef"
+        },
+        "id": {
+          "readOnly": true,
+          "type": "integer"
+        },
+        "rejection_reason": {
+          "enum": [
+            "duplicate",
+            "untrustworthy",
+            "illegal",
+            "irrelevant"
+          ],
+          "type": "string"
+        },
+        "review_status": {
+          "enum": [
+            "inbox",
+            "verified",
+            "rejected"
+          ],
+          "type": "string"
+        },
+        "updated_at": {
+          "format": "date-time",
+          "readOnly": true,
+          "type": "string"
+        }
+      },
+      "type": "object"
+    },
+    "CalendarEntryRequestCalendar": {
+      "properties": {
+        "id": {
+          "readOnly": true,
+          "type": "integer"
+        },
+        "name": {
+          "maxLength": 255,
+          "type": "string"
+        },
+        "organization": {
+          "$ref": "#/definitions/OrganizationRef"
+        }
+      },
+      "required": [
+        "name"
+      ],
+      "type": "object"
+    },
+    "CalendarEntryRequestId": {
+      "properties": {
+        "id": {
+          "readOnly": true,
+          "type": "integer"
+        }
+      },
+      "type": "object"
+    },
+    "CalendarEntryRequestListResponse": {
+      "properties": {
+        "has_next": {
+          "description": "True if a next page exists.",
+          "type": "boolean"
+        },
+        "has_prev": {
+          "description": "True if a previous page exists.",
+          "type": "boolean"
+        },
+        "items": {
+          "description": "Calendar entry requests",
+          "items": {
+            "$ref": "#/definitions/CalendarEntryRequest"
+          },
+          "type": "array"
+        },
+        "next_num": {
+          "description": "Number of the next page.",
+          "type": "integer"
+        },
+        "page": {
+          "description": "The current page number (1 indexed).",
+          "type": "integer"
+        },
+        "pages": {
+          "description": "The total number of pages.",
+          "type": "integer"
+        },
+        "per_page": {
+          "description": "Items per page",
+          "type": "integer"
+        },
+        "prev_num": {
+          "description": "Number of the previous page.",
+          "type": "integer"
+        },
+        "total": {
+          "description": "The total number of items matching the query",
+          "type": "integer"
+        }
+      },
+      "required": [
+        "has_next",
+        "has_prev",
+        "page",
+        "pages",
+        "per_page",
+        "total"
+      ],
+      "type": "object"
+    },
+    "CalendarEntryRequestPostRequest": {
+      "properties": {
+        "calendar": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/WriteIdPlain"
+            }
+          ],
+          "description": "Public calendar of another organization that accepts requests."
+        },
+        "event": {
+          "allOf": [
+            {
+              "$ref": "#/definitions/EventWriteId"
+            }
+          ],
+          "description": "Published event of your organization"
+        }
+      },
+      "required": [
+        "calendar",
+        "event"
+      ],
+      "type": "object"
+    },
+    "CalendarEntryRequestRejectRequest": {
+      "properties": {
+        "rejection_reason": {
+          "default": null,
+          "enum": [
+            "duplicate",
+            "untrustworthy",
+            "illegal",
+            "irrelevant"
+          ],
+          "type": "string",
+          "x-nullable": true
+        }
+      },
       "type": "object"
     },
     "CalendarEventAddRequestPlain": {
@@ -419,6 +590,9 @@
         "id": {
           "readOnly": true,
           "type": "integer"
+        },
+        "incoming_reference_requests_allowed": {
+          "type": "boolean"
         },
         "name": {
           "maxLength": 255,
@@ -499,6 +673,9 @@
           "type": "string",
           "x-nullable": true
         },
+        "incoming_reference_requests_allowed": {
+          "type": "boolean"
+        },
         "name": {
           "maxLength": 255,
           "minLength": 1,
@@ -516,6 +693,10 @@
           "default": null,
           "type": "string",
           "x-nullable": true
+        },
+        "incoming_reference_requests_allowed": {
+          "default": false,
+          "type": "boolean"
         },
         "name": {
           "maxLength": 255,
@@ -10430,6 +10611,324 @@
         ]
       }
     },
+    "/api/v1/organizations/{id}/incoming-calendar-entry-requests": {
+      "get": {
+        "parameters": [
+          {
+            "format": "int32",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "description": "Items created at or after this date time in GTM, e.g. 2020-12-31T00:00:00.",
+            "format": "date-time",
+            "in": "query",
+            "name": "created_at_from",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Items created before this date time in GTM, e.g. 2020-12-31T00:00:00.",
+            "format": "date-time",
+            "in": "query",
+            "name": "created_at_to",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Items last modified at or after this date time in GTM, e.g. 2020-12-31T00:00:00.",
+            "format": "date-time",
+            "in": "query",
+            "name": "last_modified_at_from",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Items last modified before this date time in GTM, e.g. 2020-12-31T00:00:00.",
+            "format": "date-time",
+            "in": "query",
+            "name": "last_modified_at_to",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "The page number (1 indexed).",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "description": "Items per page",
+            "in": "query",
+            "maximum": 50,
+            "minimum": 1,
+            "name": "per_page",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "description": "Sort result items.",
+            "enum": [
+              "-created_at",
+              "-updated_at",
+              "-last_modified_at"
+            ],
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Items updated at or after this date time in GTM, e.g. 2020-12-31T00:00:00.",
+            "format": "date-time",
+            "in": "query",
+            "name": "updated_at_from",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Items updated before this date time in GTM, e.g. 2020-12-31T00:00:00.",
+            "format": "date-time",
+            "in": "query",
+            "name": "updated_at_to",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "schema": {
+              "$ref": "#/definitions/UnprocessableEntityResponse"
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponse"
+            }
+          },
+          "default": {
+            "description": "",
+            "schema": {
+              "$ref": "#/definitions/CalendarEntryRequestListResponse"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2AuthCode": [
+              "organization.incoming_calendar_entry_requests:read"
+            ],
+            "oauth2ClientCredentials": [
+              "organization.incoming_calendar_entry_requests:read"
+            ]
+          }
+        ],
+        "summary": "List incoming calendar entry requests",
+        "tags": [
+          "Organizations",
+          "Calendar Entry Requests"
+        ]
+      }
+    },
+    "/api/v1/organizations/{id}/incoming-calendar-entry-requests/{calendar_entry_request_id}": {
+      "get": {
+        "parameters": [
+          {
+            "format": "int32",
+            "in": "path",
+            "name": "calendar_entry_request_id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "format": "int32",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "schema": {
+              "$ref": "#/definitions/UnprocessableEntityResponse"
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponse"
+            }
+          },
+          "default": {
+            "description": "",
+            "schema": {
+              "$ref": "#/definitions/CalendarEntryRequest"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2AuthCode": [
+              "organization.incoming_calendar_entry_requests:read"
+            ],
+            "oauth2ClientCredentials": [
+              "organization.incoming_calendar_entry_requests:read"
+            ]
+          }
+        ],
+        "summary": "Get incoming calendar entry request",
+        "tags": [
+          "Organizations",
+          "Calendar Entry Requests"
+        ]
+      }
+    },
+    "/api/v1/organizations/{id}/incoming-calendar-entry-requests/{calendar_entry_request_id}/reject": {
+      "post": {
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": false,
+            "schema": {
+              "$ref": "#/definitions/CalendarEntryRequestRejectRequest"
+            }
+          },
+          {
+            "format": "int32",
+            "in": "path",
+            "name": "calendar_entry_request_id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "format": "int32",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "",
+            "schema": {}
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "schema": {
+              "$ref": "#/definitions/UnprocessableEntityResponse"
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponse"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2AuthCode": [
+              "organization.incoming_calendar_entry_requests:write"
+            ],
+            "oauth2ClientCredentials": [
+              "organization.incoming_calendar_entry_requests:write"
+            ]
+          }
+        ],
+        "summary": "Reject calendar entry request",
+        "tags": [
+          "Organizations",
+          "Calendar Entry Requests"
+        ]
+      }
+    },
+    "/api/v1/organizations/{id}/incoming-calendar-entry-requests/{calendar_entry_request_id}/verify": {
+      "post": {
+        "parameters": [
+          {
+            "format": "int32",
+            "in": "path",
+            "name": "calendar_entry_request_id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "format": "int32",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "",
+            "schema": {}
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "schema": {
+              "$ref": "#/definitions/UnprocessableEntityResponse"
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponse"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2AuthCode": [
+              "organization.incoming_calendar_entry_requests:write"
+            ],
+            "oauth2ClientCredentials": [
+              "organization.incoming_calendar_entry_requests:write"
+            ]
+          }
+        ],
+        "summary": "Verify calendar entry request",
+        "tags": [
+          "Organizations",
+          "Calendar Entry Requests"
+        ]
+      }
+    },
     "/api/v1/organizations/{id}/incoming-event-reference-requests": {
       "get": {
         "parameters": [
@@ -12593,6 +13092,315 @@
         "tags": [
           "Organizations",
           "Organizers"
+        ]
+      }
+    },
+    "/api/v1/organizations/{id}/outgoing-calendar-entry-requests": {
+      "get": {
+        "parameters": [
+          {
+            "format": "int32",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "description": "Items created at or after this date time in GTM, e.g. 2020-12-31T00:00:00.",
+            "format": "date-time",
+            "in": "query",
+            "name": "created_at_from",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Items created before this date time in GTM, e.g. 2020-12-31T00:00:00.",
+            "format": "date-time",
+            "in": "query",
+            "name": "created_at_to",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Items last modified at or after this date time in GTM, e.g. 2020-12-31T00:00:00.",
+            "format": "date-time",
+            "in": "query",
+            "name": "last_modified_at_from",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Items last modified before this date time in GTM, e.g. 2020-12-31T00:00:00.",
+            "format": "date-time",
+            "in": "query",
+            "name": "last_modified_at_to",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "The page number (1 indexed).",
+            "in": "query",
+            "minimum": 1,
+            "name": "page",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "description": "Items per page",
+            "in": "query",
+            "maximum": 50,
+            "minimum": 1,
+            "name": "per_page",
+            "required": false,
+            "type": "integer"
+          },
+          {
+            "description": "Sort result items.",
+            "enum": [
+              "-created_at",
+              "-updated_at",
+              "-last_modified_at"
+            ],
+            "in": "query",
+            "name": "sort",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Items updated at or after this date time in GTM, e.g. 2020-12-31T00:00:00.",
+            "format": "date-time",
+            "in": "query",
+            "name": "updated_at_from",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "description": "Items updated before this date time in GTM, e.g. 2020-12-31T00:00:00.",
+            "format": "date-time",
+            "in": "query",
+            "name": "updated_at_to",
+            "required": false,
+            "type": "string"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "schema": {
+              "$ref": "#/definitions/UnprocessableEntityResponse"
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponse"
+            }
+          },
+          "default": {
+            "description": "",
+            "schema": {
+              "$ref": "#/definitions/CalendarEntryRequestListResponse"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2AuthCode": [
+              "organization.outgoing_calendar_entry_requests:read"
+            ],
+            "oauth2ClientCredentials": [
+              "organization.outgoing_calendar_entry_requests:read"
+            ]
+          }
+        ],
+        "summary": "List outgoing calendar entry requests",
+        "tags": [
+          "Organizations",
+          "Calendar Entry Requests"
+        ]
+      },
+      "post": {
+        "parameters": [
+          {
+            "in": "body",
+            "name": "body",
+            "required": false,
+            "schema": {
+              "$ref": "#/definitions/CalendarEntryRequestPostRequest"
+            }
+          },
+          {
+            "format": "int32",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": "",
+            "schema": {
+              "$ref": "#/definitions/CalendarEntryRequestId"
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "schema": {
+              "$ref": "#/definitions/UnprocessableEntityResponse"
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponse"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2AuthCode": [
+              "organization.outgoing_calendar_entry_requests:write"
+            ],
+            "oauth2ClientCredentials": [
+              "organization.outgoing_calendar_entry_requests:write"
+            ]
+          }
+        ],
+        "summary": "Add calendar entry request",
+        "tags": [
+          "Organizations",
+          "Calendar Entry Requests"
+        ]
+      }
+    },
+    "/api/v1/organizations/{id}/outgoing-calendar-entry-requests/{calendar_entry_request_id}": {
+      "delete": {
+        "parameters": [
+          {
+            "format": "int32",
+            "in": "path",
+            "name": "calendar_entry_request_id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "format": "int32",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "204": {
+            "description": "",
+            "schema": {}
+          },
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "schema": {
+              "$ref": "#/definitions/UnprocessableEntityResponse"
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponse"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2AuthCode": [
+              "organization.outgoing_calendar_entry_requests:write"
+            ],
+            "oauth2ClientCredentials": [
+              "organization.outgoing_calendar_entry_requests:write"
+            ]
+          }
+        ],
+        "summary": "Withdraw calendar entry request",
+        "tags": [
+          "Organizations",
+          "Calendar Entry Requests"
+        ]
+      },
+      "get": {
+        "parameters": [
+          {
+            "format": "int32",
+            "in": "path",
+            "name": "calendar_entry_request_id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "format": "int32",
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "integer"
+          }
+        ],
+        "responses": {
+          "400": {
+            "description": "Bad Request",
+            "schema": {
+              "$ref": "#/definitions/ErrorResponse"
+            }
+          },
+          "422": {
+            "description": "Unprocessable Entity",
+            "schema": {
+              "$ref": "#/definitions/UnprocessableEntityResponse"
+            }
+          },
+          "429": {
+            "description": "Too many requests",
+            "schema": {
+              "$ref": "#/definitions/TooManyRequestsResponse"
+            }
+          },
+          "default": {
+            "description": "",
+            "schema": {
+              "$ref": "#/definitions/CalendarEntryRequest"
+            }
+          }
+        },
+        "security": [
+          {
+            "oauth2AuthCode": [
+              "organization.outgoing_calendar_entry_requests:read"
+            ],
+            "oauth2ClientCredentials": [
+              "organization.outgoing_calendar_entry_requests:read"
+            ]
+          }
+        ],
+        "summary": "Get outgoing calendar entry request",
+        "tags": [
+          "Organizations",
+          "Calendar Entry Requests"
         ]
       }
     },
@@ -15308,6 +16116,8 @@
         "organization.events:read": "organization.events:read",
         "organization.events:write": "organization.events:write",
         "organization.export:read": "organization.export:read",
+        "organization.incoming_calendar_entry_requests:read": "organization.incoming_calendar_entry_requests:read",
+        "organization.incoming_calendar_entry_requests:write": "organization.incoming_calendar_entry_requests:write",
         "organization.incoming_event_reference_requests:read": "organization.incoming_event_reference_requests:read",
         "organization.incoming_event_reference_requests:write": "organization.incoming_event_reference_requests:write",
         "organization.incoming_event_references:read": "organization.incoming_event_references:read",
@@ -15320,6 +16130,8 @@
         "organization.organization_member_invitations:write": "organization.organization_member_invitations:write",
         "organization.organization_members:read": "organization.organization_members:read",
         "organization.organization_members:write": "organization.organization_members:write",
+        "organization.outgoing_calendar_entry_requests:read": "organization.outgoing_calendar_entry_requests:read",
+        "organization.outgoing_calendar_entry_requests:write": "organization.outgoing_calendar_entry_requests:write",
         "organization.outgoing_event_reference_requests:read": "organization.outgoing_event_reference_requests:read",
         "organization.outgoing_event_reference_requests:write": "organization.outgoing_event_reference_requests:write",
         "organization.outgoing_event_references:read": "organization.outgoing_event_references:read",
@@ -15356,6 +16168,8 @@
         "organization.events:read": "organization.events:read",
         "organization.events:write": "organization.events:write",
         "organization.export:read": "organization.export:read",
+        "organization.incoming_calendar_entry_requests:read": "organization.incoming_calendar_entry_requests:read",
+        "organization.incoming_calendar_entry_requests:write": "organization.incoming_calendar_entry_requests:write",
         "organization.incoming_event_reference_requests:read": "organization.incoming_event_reference_requests:read",
         "organization.incoming_event_reference_requests:write": "organization.incoming_event_reference_requests:write",
         "organization.incoming_event_references:read": "organization.incoming_event_references:read",
@@ -15368,6 +16182,8 @@
         "organization.organization_member_invitations:write": "organization.organization_member_invitations:write",
         "organization.organization_members:read": "organization.organization_members:read",
         "organization.organization_members:write": "organization.organization_members:write",
+        "organization.outgoing_calendar_entry_requests:read": "organization.outgoing_calendar_entry_requests:read",
+        "organization.outgoing_calendar_entry_requests:write": "organization.outgoing_calendar_entry_requests:write",
         "organization.outgoing_event_reference_requests:read": "organization.outgoing_event_reference_requests:read",
         "organization.outgoing_event_reference_requests:write": "organization.outgoing_event_reference_requests:write",
         "organization.outgoing_event_references:read": "organization.outgoing_event_references:read",

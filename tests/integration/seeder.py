@@ -289,7 +289,13 @@ class Seeder(object):
 
         return custom_widget_id
 
-    def create_calendar(self, admin_unit_id, name="Calendar", private=False):
+    def create_calendar(
+        self,
+        admin_unit_id,
+        name="Calendar",
+        private=False,
+        incoming_reference_requests_allowed=False,
+    ):
         from project.infrastructure.models import Calendar
 
         with self._app.app_context():
@@ -297,12 +303,33 @@ class Seeder(object):
             calendar.admin_unit_id = admin_unit_id
             calendar.name = name
             calendar.private = private
+            calendar.incoming_reference_requests_allowed = (
+                incoming_reference_requests_allowed
+            )
 
             self._db.session.add(calendar)
             self._db.session.commit()
             calendar_id = calendar.id
 
         return calendar_id
+
+    def create_calendar_entry_request(
+        self, calendar_id, event_id, review_status=None, rejection_reason=None
+    ):
+        from project.infrastructure.models import CalendarEntryRequest
+
+        with self._app.app_context():
+            request = CalendarEntryRequest()
+            request.calendar_id = calendar_id
+            request.event_id = event_id
+            request.review_status = review_status or 1
+            request.rejection_reason = rejection_reason
+
+            self._db.session.add(request)
+            self._db.session.commit()
+            request_id = request.id
+
+        return request_id
 
     def create_calendar_entry(self, calendar_id, event_id):
         from project.infrastructure.models import CalendarEntry

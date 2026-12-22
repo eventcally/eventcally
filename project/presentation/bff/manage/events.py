@@ -49,6 +49,7 @@ from project.presentation.bff.manage.schemas import (
 )
 from project.presentation.bff.routing import bff_route
 from project.presentation.shared.access import (
+    can_request_calendar_entry_from_admin_unit,
     can_request_event_reference_from_admin_unit,
     get_admin_unit_for_manage,
     has_access,
@@ -240,6 +241,9 @@ def get_event_list_options(
         can_write=has_access(SimpleNamespace(id=id), "events:write"),
         can_request_reference=bool(
             admin_unit and can_request_event_reference_from_admin_unit(admin_unit)
+        ),
+        can_request_calendar_entry=bool(
+            admin_unit and can_request_calendar_entry_from_admin_unit(admin_unit)
         ),
         can_read_references=has_access(
             SimpleNamespace(id=id), "incoming_event_references:read"

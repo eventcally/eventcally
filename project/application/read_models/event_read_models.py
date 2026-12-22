@@ -20,6 +20,9 @@ from project.application.read_models.reference_data_read_models import (
     CustomEventCategorySetRefReadModel,
     EventCategoryRefReadModel,
 )
+from project.domain.models.enums.calendar_entry_request_review_status import (
+    CalendarEntryRequestReviewStatus,
+)
 from project.domain.models.enums.event_attendance_mode import EventAttendanceMode
 from project.domain.models.enums.event_public_status import EventPublicStatus
 from project.domain.models.enums.event_reference_request_rejection_reason import (
@@ -144,6 +147,17 @@ class EventReferenceItemReadModel(BaseReadModel):
     admin_unit: OrganizationBadgeReadModel
 
 
+class EventCalendarEntryRequestItemReadModel(BaseReadModel):
+    """A calendar request the event's organization sent."""
+
+    model_config = ConfigDict(frozen=True)
+
+    id: ObjectId
+    review_status: Optional[CalendarEntryRequestReviewStatus] = None
+    calendar_name: str
+    organization: OrganizationBadgeReadModel
+
+
 class EventReferenceRequestItemReadModel(BaseReadModel):
     """A reference request the event's organization sent."""
 
@@ -250,6 +264,7 @@ class EventDetailReadModel(EventSearchItemReadModel):
     co_organizers: List[EventOrganizerEmbedReadModel] = []
     references: List[EventReferenceItemReadModel] = []
     reference_requests: List[EventReferenceRequestItemReadModel] = []
+    calendar_entry_requests: List[EventCalendarEntryRequestItemReadModel] = []
     created_by_label: Optional[str] = None
     updated_by_label: Optional[str] = None
 

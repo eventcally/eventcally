@@ -47,6 +47,9 @@ from project.domain.repositories.abstract_app_repository import AbstractAppRepos
 from project.domain.repositories.abstract_calendar_entry_repository import (
     AbstractCalendarEntryRepository,
 )
+from project.domain.repositories.abstract_calendar_entry_request_repository import (
+    AbstractCalendarEntryRequestRepository,
+)
 from project.domain.repositories.abstract_calendar_repository import (
     AbstractCalendarRepository,
 )
@@ -976,6 +979,7 @@ def _stub(repo_cls, **returns):
 _CRUD_REPOSITORIES = [
     pytest.param(AbstractApiKeyRepository, id="api_key"),
     pytest.param(AbstractCalendarRepository, id="calendar"),
+    pytest.param(AbstractCalendarEntryRequestRepository, id="calendar_entry_request"),
     pytest.param(AbstractCustomWidgetRepository, id="custom_widget"),
     pytest.param(AbstractEventReferenceRequestRepository, id="event_reference_request"),
     pytest.param(AbstractMemberInvitationRepository, id="member_invitation"),
@@ -1161,6 +1165,12 @@ class TestAbstractCalendarEntryRepositoryFinders:
         assert repo.get_by_calendar_and_event(1, 2) is None
         assert len(repo.seen) == 0
 
+    def test_by_event_id_adds_all_to_seen(self):
+        entries = [object(), object()]
+        repo = _stub(AbstractCalendarEntryRepository, _get_by_event_id=entries)
+        assert repo.get_by_event_id(1) == entries
+        assert repo.seen == set(entries)
+
     def test_by_event_and_admin_unit_adds_all_to_seen(self):
         entries = [object(), object()]
         repo = _stub(
@@ -1168,3 +1178,18 @@ class TestAbstractCalendarEntryRepositoryFinders:
         )
         assert repo.get_by_event_and_admin_unit(1, 2) == entries
         assert repo.seen == set(entries)
+
+
+class TestAbstractCalendarEntryRequestRepositoryByPair:
+    def test_with_result_adds_to_seen(self):
+        agg = object()
+        repo = _stub(
+            AbstractCalendarEntryRequestRepository, _get_by_calendar_and_event=agg
+        )
+        assert repo.get_by_calendar_and_event(1, 2) is agg
+        assert agg in repo.seen
+
+    def test_none_does_not_add_to_seen(self):
+        repo = _stub(AbstractCalendarEntryRequestRepository)
+        assert repo.get_by_calendar_and_event(1, 2) is None
+        assert len(repo.seen) == 0

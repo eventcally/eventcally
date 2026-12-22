@@ -126,7 +126,7 @@ onMounted(load);
     <BOverlay :show="loading">
       <form v-if="requestForm" data-test="request-form" @submit.prevent="save">
         <p>
-          {{ t("Ask another organization to reference your event on their calendar.") }}
+          {{ t("Ask another organization to recommend your event. It will then also appear among their events.") }}
         </p>
 
         <div class="mb-3">

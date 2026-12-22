@@ -51,6 +51,9 @@ from project.infrastructure.read_repositories.sql_alchemy_app_installation_read_
 from project.infrastructure.read_repositories.sql_alchemy_batch_read_repository import (
     SqlAlchemyBatchReadRepository,
 )
+from project.infrastructure.read_repositories.sql_alchemy_calendar_entry_request_read_repository import (
+    SqlAlchemyCalendarEntryRequestReadRepository,
+)
 from project.infrastructure.read_repositories.sql_alchemy_calendar_read_repository import (
     SqlAlchemyCalendarReadRepository,
 )
@@ -331,6 +334,11 @@ class ReadRepos(containers.DeclarativeContainer):
         session=infrastructure.read_session,
     )
 
+    calendar_entry_request_read_repo = providers.Factory(
+        SqlAlchemyCalendarEntryRequestReadRepository,
+        session=infrastructure.read_session,
+    )
+
     organization_verification_request_read_repo = providers.Factory(
         SqlAlchemyOrganizationVerificationRequestReadRepository,
         session=infrastructure.read_session,
@@ -470,6 +478,18 @@ class Cqrs(containers.DeclarativeContainer):
                 ),
                 commands.DeleteEventPlaceCommand: providers.Factory(
                     command_handlers.DeleteEventPlaceHandler
+                ),
+                commands.RequestCalendarEntryCommand: providers.Factory(
+                    command_handlers.RequestCalendarEntryHandler
+                ),
+                commands.VerifyCalendarEntryRequestCommand: providers.Factory(
+                    command_handlers.VerifyCalendarEntryRequestHandler
+                ),
+                commands.RejectCalendarEntryRequestCommand: providers.Factory(
+                    command_handlers.RejectCalendarEntryRequestHandler
+                ),
+                commands.WithdrawCalendarEntryRequestCommand: providers.Factory(
+                    command_handlers.WithdrawCalendarEntryRequestHandler
                 ),
                 commands.CreateEventReferenceCommand: providers.Factory(
                     command_handlers.CreateEventReferenceHandler
@@ -731,6 +751,12 @@ class Cqrs(containers.DeclarativeContainer):
                         event_read_repo=read_repos.event_read_repo,
                         change_summary_service=services.event_change_summary_service,
                     ),
+                    providers.Factory(
+                        event_handlers.CalendarEventChangedEmailEventHandler,
+                        organization_service=services.organization_application_service,
+                        event_read_repo=read_repos.event_read_repo,
+                        change_summary_service=services.event_change_summary_service,
+                    ),
                 ),
                 events.EventDeleted: providers.List(
                     providers.Factory(
@@ -872,6 +898,33 @@ class Cqrs(containers.DeclarativeContainer):
                         event_handlers.CalendarEntryEmailEventHandler,
                         organization_service=services.organization_application_service,
                         event_read_repo=read_repos.event_read_repo,
+                    ),
+                ),
+                events.CalendarEntryRequestCreated: providers.List(
+                    providers.Factory(
+                        event_handlers.AppInstallationWebhookEventHandler,
+                        mapper_context=webhook_mapper_context,
+                    ),
+                    providers.Factory(
+                        event_handlers.CalendarEntryRequestCreatedEmailEventHandler,
+                        organization_service=services.organization_application_service,
+                        event_read_repo=read_repos.event_read_repo,
+                    ),
+                ),
+                events.CalendarEntryRequestReviewed: providers.List(
+                    providers.Factory(
+                        event_handlers.AppInstallationWebhookEventHandler,
+                        mapper_context=webhook_mapper_context,
+                    ),
+                    providers.Factory(
+                        event_handlers.CalendarEntryRequestReviewedEmailEventHandler,
+                        organization_service=services.organization_application_service,
+                    ),
+                ),
+                events.CalendarEntryRequestDeleted: providers.List(
+                    providers.Factory(
+                        event_handlers.AppInstallationWebhookEventHandler,
+                        mapper_context=webhook_mapper_context,
                     ),
                 ),
                 events.EventReferenceRequestCreated: providers.List(
@@ -1382,6 +1435,47 @@ class Cqrs(containers.DeclarativeContainer):
                 queries.GetOutgoingOrganizationVerificationRequestQuery: providers.Factory(
                     query_handlers.GetOutgoingOrganizationVerificationRequestHandler,
                     repo=read_repos.organization_verification_request_read_repo,
+                    authz=actor_authorization_service,
+                ),
+                queries.ListIncomingCalendarEntryRequestsQuery: providers.Factory(
+                    query_handlers.ListIncomingCalendarEntryRequestsHandler,
+                    repo=read_repos.calendar_entry_request_read_repo,
+                    authz=actor_authorization_service,
+                ),
+                queries.ListOutgoingCalendarEntryRequestsQuery: providers.Factory(
+                    query_handlers.ListOutgoingCalendarEntryRequestsHandler,
+                    repo=read_repos.calendar_entry_request_read_repo,
+                    authz=actor_authorization_service,
+                ),
+                queries.GetIncomingCalendarEntryRequestQuery: providers.Factory(
+                    query_handlers.GetIncomingCalendarEntryRequestHandler,
+                    repo=read_repos.calendar_entry_request_read_repo,
+                    authz=actor_authorization_service,
+                ),
+                queries.GetOutgoingCalendarEntryRequestQuery: providers.Factory(
+                    query_handlers.GetOutgoingCalendarEntryRequestHandler,
+                    repo=read_repos.calendar_entry_request_read_repo,
+                    authz=actor_authorization_service,
+                ),
+                queries.LookupRequestableCalendarsQuery: providers.Factory(
+                    query_handlers.LookupRequestableCalendarsHandler,
+                    repo=read_repos.calendar_entry_request_read_repo,
+                    authz=actor_authorization_service,
+                ),
+                queries.ListCalendarEntryRequestSuggestionsQuery: providers.Factory(
+                    query_handlers.ListCalendarEntryRequestSuggestionsHandler,
+                    repo=read_repos.calendar_entry_request_read_repo,
+                    authz=actor_authorization_service,
+                ),
+                queries.AnyCalendarAcceptsRequestsQuery: providers.Factory(
+                    query_handlers.AnyCalendarAcceptsRequestsHandler,
+                    repo=read_repos.calendar_entry_request_read_repo,
+                ),
+                queries.GetIncomingCalendarEntryRequestReviewQuery: providers.Factory(
+                    query_handlers.GetIncomingCalendarEntryRequestReviewHandler,
+                    repo=read_repos.calendar_entry_request_read_repo,
+                    event_repo=read_repos.event_detail_read_repo,
+                    visibility=event_visibility_service,
                     authz=actor_authorization_service,
                 ),
                 queries.ListIncomingEventReferenceRequestsQuery: providers.Factory(

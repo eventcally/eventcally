@@ -10,3 +10,4 @@ class UpdateCalendarCommand(Command):
     name: Unsetable[str] = UnsetField()
     description: NullableUnsetable[str] = UnsetField()
     private: Unsetable[bool] = UnsetField()
+    incoming_reference_requests_allowed: Unsetable[bool] = UnsetField()

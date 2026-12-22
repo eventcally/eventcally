@@ -52,6 +52,10 @@ export const manage = {
     `/manage/admin_unit/${organizationId}/event_place/${id}/update`,
   eventOrganizerUpdate: (organizationId: number, id: number) =>
     `/manage/admin_unit/${organizationId}/event_organizer/${id}/update`,
+  outgoingCalendarEntryRequest: (organizationId: number, id: number) =>
+    `/manage/admin_unit/${organizationId}/outgoing_calendar_entry_request/${id}`,
+  calendarEntryRequestCreate: (organizationId: number, eventId: number) =>
+    `/manage/admin_unit/${organizationId}/outgoing_calendar_entry_request/create_for_event/${eventId}`,
   eventReferenceRequestCreate: (organizationId: number, eventId: number) =>
     `/manage/admin_unit/${organizationId}/outgoing_event_reference_request/create_for_event/${eventId}`,
   customWidgets: (organizationId: number) => `/manage/admin_unit/${organizationId}/custom-widgets`,

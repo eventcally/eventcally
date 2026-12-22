@@ -212,6 +212,14 @@ function createIncomingReferenceRequest(adminUnitId) {
     .reference_request_id;
 }
 
+function createCalendar(adminUnitId, name = "Mein Kalender") {
+  return runJson(["test", "calendar-create", String(adminUnitId), name]).calendar_id;
+}
+
+function createIncomingCalendarEntryRequest(adminUnitId) {
+  return runJson(["test", "calendar-entry-request-create-incoming", String(adminUnitId)]);
+}
+
 function createIncomingReference(adminUnitId) {
   return runJson(["test", "reference-create-incoming", String(adminUnitId)]).reference_id;
 }
@@ -244,6 +252,8 @@ module.exports = {
   createIncomingVerificationRequest,
   createIncomingReferenceRequest,
   createIncomingReference,
+  createCalendar,
+  createIncomingCalendarEntryRequest,
   createAdminUnitRelation,
   createAdminUnitOrganizationInvitation,
 };

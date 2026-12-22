@@ -17,6 +17,7 @@ from project.application.read_repositories.abstract_event_detail_read_repository
 from project.domain.types.object_id import ObjectId
 from project.infrastructure.models import Event, EventDate
 from project.infrastructure.read_repositories.event_read_model_mappers import (
+    event_calendar_entry_requests,
     event_edit_load_options,
     event_load_options,
     event_reference_requests,
@@ -90,6 +91,7 @@ class SqlAlchemyEventDetailReadRepository(AbstractEventDetailReadRepository):
             references.get(event.id),
             event_references(self.session, {event.id}).get(event.id),
             event_reference_requests(self.session, {event.id}).get(event.id),
+            event_calendar_entry_requests(self.session, {event.id}).get(event.id),
         )
 
     def get_for_edit(self, event_id: ObjectId) -> Optional[EventEditReadModel]:

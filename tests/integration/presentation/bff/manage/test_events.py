@@ -584,6 +584,7 @@ def test_options(client, seeder, utils):
     assert options["distances"]
     assert options["can_write"] is True
     assert options["can_request_reference"] is True
+    assert options["can_request_calendar_entry"] is True
     assert options["can_read_references"] is True
     assert options["can_write_references"] is True
     assert len(options["default_date_from"]) == 10
@@ -595,6 +596,7 @@ def test_options_unverified_cannot_request_reference(client, seeder, utils):
     options = utils.get_json_ok(OPTIONS_URL.format(admin_unit_id)).json
 
     assert options["can_request_reference"] is False
+    assert options["can_request_calendar_entry"] is False
 
 
 # lookups

@@ -52,6 +52,8 @@ function form(overrides: Partial<EventForm> = {}): EventForm {
     attendance_mode_choices: [],
     rating: 50,
     rating_choices: [],
+    can_request_calendar_entry: false,
+    calendar_request_choices: [],
     reference_request_choices: [],
     reference_request_ids: [],
     calendars: [],

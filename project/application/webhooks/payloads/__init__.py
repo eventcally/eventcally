@@ -26,6 +26,15 @@ from project.application.webhooks.payloads.calendar_entry_created_payload import
 from project.application.webhooks.payloads.calendar_entry_deleted_payload import (
     CalendarEntryDeletedPayload,
 )
+from project.application.webhooks.payloads.calendar_entry_request_created_payload import (
+    CalendarEntryRequestCreatedPayload,
+)
+from project.application.webhooks.payloads.calendar_entry_request_deleted_payload import (
+    CalendarEntryRequestDeletedPayload,
+)
+from project.application.webhooks.payloads.calendar_entry_request_reviewed_payload import (
+    CalendarEntryRequestReviewedPayload,
+)
 from project.application.webhooks.payloads.calendar_updated_payload import (
     CalendarUpdatedPayload,
 )
@@ -95,4 +104,7 @@ __all__ = [
     "CalendarDeletedPayload",
     "CalendarEntryCreatedPayload",
     "CalendarEntryDeletedPayload",
+    "CalendarEntryRequestCreatedPayload",
+    "CalendarEntryRequestReviewedPayload",
+    "CalendarEntryRequestDeletedPayload",
 ]

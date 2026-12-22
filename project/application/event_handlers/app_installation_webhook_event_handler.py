@@ -37,6 +37,15 @@ _EVENT_WEBHOOKS: dict[type, list[tuple[str, str]]] = {
         ("event.removed_from_calendar", "admin_unit_id"),
         ("calendar_entry.deleted", "calendar_admin_unit_id"),
     ],
+    events.CalendarEntryRequestCreated: [
+        ("calendar_entry_request.created", "calendar_admin_unit_id")
+    ],
+    events.CalendarEntryRequestReviewed: [
+        ("calendar_entry_request.reviewed", "admin_unit_id")
+    ],
+    events.CalendarEntryRequestDeleted: [
+        ("calendar_entry_request.deleted", "calendar_admin_unit_id")
+    ],
 }
 
 

@@ -320,6 +320,56 @@ class TestCalendarEntryWebhooks:
         assert len(uow.webhook_events._store) == 0
 
 
+class TestCalendarEntryRequestWebhooks:
+    @pytest.mark.parametrize(
+        "event_cls, event_type, organization_id, permission",
+        [
+            (
+                events.CalendarEntryRequestCreated,
+                "calendar_entry_request.created",
+                1,
+                "incoming_calendar_entry_requests:read",
+            ),
+            (
+                events.CalendarEntryRequestReviewed,
+                "calendar_entry_request.reviewed",
+                2,
+                "outgoing_calendar_entry_requests:read",
+            ),
+            (
+                events.CalendarEntryRequestDeleted,
+                "calendar_entry_request.deleted",
+                1,
+                "incoming_calendar_entry_requests:read",
+            ),
+        ],
+    )
+    def test_sent_to_organization(
+        self, uow, event_cls, event_type, organization_id, permission
+    ):
+        uow.organization_app_installations.get_all_with_webhook = MagicMock(
+            return_value=[]
+        )
+        event = event_cls(
+            actor=Actor(),
+            id=4,
+            calendar_id=7,
+            calendar_name="Cal",
+            calendar_admin_unit_id=1,
+            event_id=3,
+            admin_unit_id=2,
+            review_status=1,
+        )
+
+        AppInstallationWebhookEventHandler(mapper_context=MagicMock()).handle(
+            event, uow
+        )
+
+        uow.organization_app_installations.get_all_with_webhook.assert_called_once_with(
+            organization_id, [permission], event_type
+        )
+
+
 class TestCalendarWebhooks:
     def _handler(self):
         return AppInstallationWebhookEventHandler(mapper_context=MagicMock())

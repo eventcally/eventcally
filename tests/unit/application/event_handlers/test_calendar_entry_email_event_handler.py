@@ -90,3 +90,13 @@ class TestCalendarEntryEmailEventHandler:
 
         kwargs = org_service.send_template_mails_to_members_async.call_args.kwargs
         assert kwargs["calendar_organization_name"] is None
+
+    def test_added_via_request_sends_no_mail(self, uow):
+        org_service = MagicMock()
+        ev = _event(events.EventAddedToCalendar).model_copy(
+            update={"via_request": True}
+        )
+
+        self._handler(org_service, MagicMock()).handle(ev, uow)
+
+        org_service.send_template_mails_to_members_async.assert_not_called()

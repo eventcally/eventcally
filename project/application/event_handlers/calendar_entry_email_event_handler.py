@@ -33,6 +33,10 @@ class CalendarEntryEmailEventHandler(AbstractEventHandler):
         if event.calendar_admin_unit_id == event.admin_unit_id:
             return
 
+        # The review mail of the calendar request covers this.
+        if getattr(event, "via_request", False):
+            return
+
         event_read_model = self.event_read_repo.get(event.event_id)
         if not event_read_model:
             return

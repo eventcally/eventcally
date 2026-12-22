@@ -9,7 +9,7 @@ import {
   BOverlay,
   BSpinner,
 } from "bootstrap-vue-next";
-import { computed, nextTick, onMounted, ref } from "vue";
+import { computed, nextTick, onMounted, ref, watch } from "vue";
 import { useI18n } from "vue-i18n";
 import type { components } from "@/api/schema";
 import { api } from "@/shared/api";
@@ -152,6 +152,48 @@ function toggleReferenceRequest(id: number, checked: boolean) {
   form.value!.referenceRequestIds = checked ? [...rest, id] : rest;
 }
 
+function toggleCalendarRequest(id: number, checked: boolean) {
+  const rest = form.value!.calendarRequestIds.filter((item) => item !== id);
+  form.value!.calendarRequestIds = checked ? [...rest, id] : rest;
+}
+
+type Calendar = components["schemas"]["RequestableCalendar"];
+
+// Calendars picked in the search, shown as checkboxes below the suggestions.
+const searchedCalendars = ref<Calendar[]>([]);
+const found = ref<Calendar[]>([]);
+const calendarSearch = ref<{ id: number; name: string } | null>(null);
+
+const calendarRequestChoices = computed(() => [
+  ...(eventForm.value?.calendar_request_choices ?? []),
+  ...searchedCalendars.value,
+]);
+
+function calendarLabel(calendar: Calendar) {
+  return `${calendar.name} (${calendar.organization_name})`;
+}
+
+async function fetchCalendars(keyword: string) {
+  const { data } = await api.GET("/bff/manage/organizations/{id}/requestable-calendars", {
+    params: { path: { id: props.organizationId }, query: { keyword } },
+  });
+  found.value = data?.items ?? [];
+  return found.value.map((calendar) => ({ id: calendar.id, name: calendarLabel(calendar) }));
+}
+
+watch(calendarSearch, async (picked) => {
+  if (!picked) return;
+  const calendar = found.value.find((item) => item.id === picked.id);
+  if (!calendar) return;
+  if (!calendarRequestChoices.value.some((item) => item.id === calendar.id)) {
+    searchedCalendars.value = [...searchedCalendars.value, calendar];
+  }
+  toggleCalendarRequest(calendar.id, true);
+  // Empty the search again, after the typeahead has taken over the picked value.
+  await nextTick();
+  calendarSearch.value = null;
+});
+
 async function scrollToFirstInvalid() {
   await nextTick();
   document
@@ -187,6 +229,7 @@ async function save() {
           ...common,
           public_status: submitStatus.value,
           reference_request_ids: form.value.referenceRequestIds,
+          calendar_request_ids: form.value.calendarRequestIds,
         },
       });
 
@@ -691,7 +734,7 @@ onMounted(load);
           <div class="card-body pb-0">
             <p class="text-muted">
               {{ t("References are important for the visibility of your events.") }}
-              {{ t("Select organizations to display your event on their calendars.") }}
+              {{ t("Select organizations that should recommend your event.") }}
             </p>
             <div class="mb-3" data-test="reference-requests">
               <BFormCheckbox
@@ -706,6 +749,43 @@ onMounted(load);
               <div v-if="errors.reference_request_ids" class="invalid-feedback d-block">
                 {{ errors.reference_request_ids }}
               </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          v-if="!isUpdate && eventForm.can_request_calendar_entry"
+          class="card mb-4 border-info"
+          data-test="calendar-requests-card"
+        >
+          <div class="card-header border-info text-info">{{ t("Calendar requests") }}</div>
+          <div class="card-body pb-0">
+            <p class="text-muted">
+              {{ t("Ask other organizations to add your event to their calendars.") }}
+              {{ t("Requests are only sent for published events.") }}
+            </p>
+            <div class="mb-3" data-test="calendar-requests">
+              <BFormCheckbox
+                v-for="choice in calendarRequestChoices"
+                :id="`calendar_request_id-${choice.id}`"
+                :key="choice.id"
+                :model-value="form.calendarRequestIds.includes(choice.id)"
+                @update:model-value="toggleCalendarRequest(choice.id, Boolean($event))"
+              >
+                {{ calendarLabel(choice) }}
+              </BFormCheckbox>
+              <div v-if="errors.calendar_request_ids" class="invalid-feedback d-block">
+                {{ errors.calendar_request_ids }}
+              </div>
+            </div>
+            <div class="mb-3">
+              <label class="form-label" for="calendar_request_search">{{ t("Add calendar") }}</label>
+              <AppTypeahead
+                v-model="calendarSearch"
+                input-id="calendar_request_search"
+                :fetch="fetchCalendars"
+                :placeholder="t('Calendar')"
+              />
             </div>
           </div>
         </div>

@@ -17,6 +17,7 @@ const options = {
   distances: [{ value: 500, label: "500 m" }],
   can_write: true,
   can_request_reference: true,
+  can_request_calendar_entry: true,
   can_read_references: true,
   can_write_references: true,
   calendars: [] as { id: number; name: string; private: boolean }[],

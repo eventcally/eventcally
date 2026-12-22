@@ -301,3 +301,28 @@ def test_event_report_recipients_do_not_repeat_platform_admin_members(access, se
     recipients = access("event_report_recipients", admin_unit_id, "events:write")
 
     assert [r.id for r in recipients] == [owner_id]
+
+
+def test_calendar_entry_request_owners_and_badge(app, db, seeder, access):
+    _, admin_unit_id = seeder.setup_base()
+    other_id = seeder.create_admin_unit(
+        seeder.create_user("source@test.de"), "Source Crew"
+    )
+    calendar_id = seeder.create_calendar(admin_unit_id)
+    request_id = seeder.create_calendar_entry_request(
+        calendar_id, seeder.create_event(other_id)
+    )
+    seeder.create_calendar_entry_request(
+        calendar_id, seeder.create_event(other_id), review_status=2
+    )
+
+    def owner(kind, resource_id):
+        return access("get_resource_owner", kind, resource_id)
+
+    assert owner(ResourceKind.calendar_entry_request, request_id) == other_id
+    assert owner(ResourceKind.calendar_entry_request_target, request_id) == (
+        admin_unit_id
+    )
+    assert owner(ResourceKind.calendar_entry_request, 4711) is None
+    badges = access("count_incoming_badges", admin_unit_id)
+    assert badges.calendar_entry_requests_incoming_badge == 1

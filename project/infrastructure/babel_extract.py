@@ -52,12 +52,14 @@ def babel_extract(fileobj, keywords, comment_tags, options):
     from project.infrastructure.extensions import db
     from project.infrastructure.models import (
         AdminUnitVerificationRequestReviewStatus,
+        CalendarEntryRequestReviewStatus,
         EventReferenceRequestReviewStatus,
     )
 
     for mapper in db.Model.registry.mappers:
         _add_model(mapper.class_)
 
+    _add_enum(CalendarEntryRequestReviewStatus)
     _add_enum(EventReferenceRequestReviewStatus)
     _add_enum(AdminUnitVerificationRequestReviewStatus)
 

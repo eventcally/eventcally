@@ -1,0 +1,3 @@
+{{ _('There is a new request to add an event to the calendar %(calendar)s.', calendar=request.calendar_name) }}
+{{ _('Click the link below to review the request') }}
+{{ url_for('manage_admin_unit.incoming_calendar_entry_request_review', id=request.calendar_admin_unit_id, calendar_entry_request_id=request.id, _external=True) }}

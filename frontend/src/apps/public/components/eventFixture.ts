@@ -7,6 +7,7 @@ export const noRights = {
   can_verify_event: false,
   can_reference_event: false,
   can_create_reference_request: false,
+  can_create_calendar_entry_request: false,
   can_create_event: false,
   can_view_actions: false,
   can_update_event: false,
@@ -70,6 +71,7 @@ export function makeEvent(overrides: Partial<PublicEventDetail> = {}): PublicEve
     categories: [{ label: "Category", names: ["Music", "Art"] }],
     references: [],
     reference_requests: [],
+    calendar_entry_requests: [],
     dates: [{ id: 9, start: "2026-12-01T17:00:00Z", end: null, allday: false }],
     rights: { ...noRights },
     share_links: {

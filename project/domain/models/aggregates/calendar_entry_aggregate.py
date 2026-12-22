@@ -19,6 +19,7 @@ class CalendarEntryAggregate(BaseAggregate):
         calendar: CalendarAggregate,
         event_admin_unit_id: ObjectId,
         event_id: ObjectId,
+        via_request: bool = False,
     ) -> CalendarEntryAggregate:
         instance = cls(id=-1, calendar_id=calendar.id, event_id=event_id)
 
@@ -32,6 +33,7 @@ class CalendarEntryAggregate(BaseAggregate):
                     calendar_admin_unit_id=calendar.admin_unit_id,
                     event_id=event_id,
                     admin_unit_id=event_admin_unit_id,
+                    via_request=via_request,
                 )
             )
 

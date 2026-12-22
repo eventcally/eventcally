@@ -22,6 +22,11 @@ class AbstractCalendarEntryRepository(abc.ABC):
             self.seen.add(entry)
         return entry
 
+    def get_by_event_id(self, event_id: int) -> list[CalendarEntryAggregate]:
+        entries = self._get_by_event_id(event_id)
+        self.seen.update(entries)
+        return entries
+
     def get_by_event_and_admin_unit(
         self, event_id: int, admin_unit_id: int
     ) -> list[CalendarEntryAggregate]:
@@ -54,6 +59,12 @@ class AbstractCalendarEntryRepository(abc.ABC):
     def _get_by_calendar_and_event(
         self, calendar_id: int, event_id: int
     ) -> Optional[CalendarEntryAggregate]:  # pragma: no cover
+        raise NotImplementedError
+
+    @abc.abstractmethod
+    def _get_by_event_id(
+        self, event_id: int
+    ) -> list[CalendarEntryAggregate]:  # pragma: no cover
         raise NotImplementedError
 
     @abc.abstractmethod

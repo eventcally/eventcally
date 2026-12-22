@@ -6,6 +6,7 @@ from project.presentation.bff.public.schemas import (
     PublicCalendarLinks,
     PublicCalendarRef,
     PublicEventAudit,
+    PublicEventCalendarEntryRequest,
     PublicEventCategoryGroup,
     PublicEventDateRow,
     PublicEventDetail,
@@ -120,6 +121,18 @@ def _reference_request(reference_request):
     )
 
 
+def _calendar_entry_request(request):
+    status = request.review_status
+
+    return PublicEventCalendarEntryRequest(
+        id=request.id,
+        review_status=status.name if status else None,
+        review_status_label=_enum_label(status, default_value=None),
+        calendar_name=request.calendar_name,
+        organization=_badge(request.organization),
+    )
+
+
 def event_detail(
     event,
     dates,
@@ -133,7 +146,8 @@ def event_detail(
 ) -> PublicEventDetail:
     """The public payload of an event. What only editors may see is decided here:
     the rating (`show_rating`), the internal tags and the audit labels follow the
-    rights, the reference requests are empty without the right to create them."""
+    rights, the reference and calendar requests are empty without the right to create
+    them."""
     place = event.event_place
     organization = event.admin_unit
     definition = event.min_start_definition
@@ -203,6 +217,11 @@ def event_detail(
         reference_requests=(
             [_reference_request(r) for r in event.reference_requests]
             if rights["can_create_reference_request"]
+            else []
+        ),
+        calendar_entry_requests=(
+            [_calendar_entry_request(r) for r in event.calendar_entry_requests]
+            if rights["can_create_calendar_entry_request"]
             else []
         ),
         public_calendars=(

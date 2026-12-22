@@ -55,6 +55,10 @@ class CalendarGeneratedMixin(TrackableMixin):
         return Column(Boolean(), nullable=False, default=False, server_default="0")
 
     @declared_attr
+    def incoming_reference_requests_allowed(cls):
+        return Column(Boolean(), nullable=False, default=False, server_default="0")
+
+    @declared_attr
     def admin_unit_id(cls):
         return Column(
             Integer(), ForeignKey("adminunit.id", ondelete="CASCADE"), nullable=False
@@ -75,4 +79,13 @@ class CalendarGeneratedMixin(TrackableMixin):
             cascade="all, delete-orphan",
             back_populates="calendar",
             primaryjoin="CalendarEntry.calendar_id == Calendar.id",
+        )
+
+    @declared_attr
+    def entry_requests(cls):
+        return relationship(
+            "CalendarEntryRequest",
+            cascade="all, delete-orphan",
+            back_populates="calendar",
+            primaryjoin="CalendarEntryRequest.calendar_id == Calendar.id",
         )

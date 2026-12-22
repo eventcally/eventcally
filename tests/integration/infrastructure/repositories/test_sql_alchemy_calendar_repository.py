@@ -159,3 +159,19 @@ def test_entry_finders(app, db, seeder):
         own = repo.get_by_event_and_admin_unit(event_id, admin_unit_id)
         assert [entry.calendar_id for entry in own] == [own_calendar]
         assert repo.get_by_event_and_admin_unit(event_id, 4711) == []
+
+
+def test_entries_by_event(app, db, seeder):
+    user_id, admin_unit_id = seeder.setup_base(log_in=False)
+    first = seeder.create_calendar(admin_unit_id, "First")
+    second = seeder.create_calendar(admin_unit_id, "Second")
+    event_id = seeder.create_event(admin_unit_id)
+    seeder.create_calendar_entry(first, event_id)
+    seeder.create_calendar_entry(second, event_id)
+
+    with app.app_context():
+        repo = SqlAlchemyCalendarEntryRepository(db.session)
+
+        entries = repo.get_by_event_id(event_id)
+        assert sorted(entry.calendar_id for entry in entries) == [first, second]
+        assert repo.get_by_event_id(4711) == []

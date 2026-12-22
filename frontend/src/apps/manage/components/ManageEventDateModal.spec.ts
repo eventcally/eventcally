@@ -17,6 +17,7 @@ const options = {
   distances: [],
   can_write: true,
   can_request_reference: true,
+  can_request_calendar_entry: true,
   can_read_references: true,
   can_write_references: true,
   calendars: [] as { id: number; name: string; private: boolean }[],
@@ -114,6 +115,17 @@ describe("ManageEventDateModal", () => {
     await mountModal(row(), { can_request_reference: false });
 
     expect(find("request-reference")).toBeNull();
+  });
+
+  it("offers the calendar request only when it is allowed", async () => {
+    await mountModal(row());
+    expect(find("request-calendar-listing")!.getAttribute("href")).toContain(
+      "/outgoing_calendar_entry_request/create_for_event/11",
+    );
+
+    document.body.innerHTML = "";
+    await mountModal(row(), { can_request_calendar_entry: false });
+    expect(find("request-calendar-listing")).toBeNull();
   });
 
   it("closes and emits the event to delete", async () => {

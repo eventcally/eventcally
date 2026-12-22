@@ -330,6 +330,13 @@ onMounted(async () => {
                 >
                   {{ t("Request reference") }}
                 </BDropdownItem>
+                <BDropdownItem
+                  v-if="options?.can_request_calendar_entry"
+                  data-test="request-calendar-listing"
+                  :href="manage.calendarEntryRequestCreate(organizationId, item.id)"
+                >
+                  {{ t("Request calendar listing") }}
+                </BDropdownItem>
               </template>
               <BDropdownItem
                 v-if="options?.can_write_calendars"

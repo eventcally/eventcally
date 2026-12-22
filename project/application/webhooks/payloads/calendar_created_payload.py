@@ -18,6 +18,7 @@ class CalendarCreatedPayload(WebhookPayloadBase):
     name: str
     description: Optional[str] = None
     private: bool
+    incoming_reference_requests_allowed: bool
 
     @classmethod
     def from_event(cls, e: events.CalendarCreated, ctx: AbstractWebhookMapperContext):
@@ -28,4 +29,5 @@ class CalendarCreatedPayload(WebhookPayloadBase):
             name=e.name,
             description=e.description,
             private=e.private,
+            incoming_reference_requests_allowed=e.incoming_reference_requests_allowed,
         )

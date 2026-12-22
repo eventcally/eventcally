@@ -11,3 +11,4 @@ class CalendarCreated(Event):
     name: str
     description: Optional[str] = None
     private: bool = False
+    incoming_reference_requests_allowed: bool = False

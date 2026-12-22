@@ -268,6 +268,15 @@ class EventGeneratedMixin(TrackableMixin):
         )
 
     @declared_attr
+    def calendar_entry_requests(cls):
+        return relationship(
+            "CalendarEntryRequest",
+            cascade="all, delete-orphan",
+            back_populates="event",
+            primaryjoin="CalendarEntryRequest.event_id == Event.id",
+        )
+
+    @declared_attr
     def reference_requests(cls):
         return relationship(
             "EventReferenceRequest",

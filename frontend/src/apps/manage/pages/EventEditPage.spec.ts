@@ -91,6 +91,8 @@ function eventForm(overrides: Record<string, unknown> = {}) {
       { value: 0, label: "0" },
       { value: 50, label: "5" },
     ],
+    can_request_calendar_entry: false,
+    calendar_request_choices: [],
     reference_request_choices: [
       { id: 11, name: "Harzinfo" },
       { id: 12, name: "Kultur" },
@@ -388,5 +390,53 @@ describe("EventEditPage", () => {
     expect(wrapper.find("#event_place-new-btn").exists()).toBe(false);
     expect(wrapper.find("#organizer-new-btn").exists()).toBe(false);
     expect(wrapper.find('[data-test="reference-requests"]').exists()).toBe(false);
+  });
+});
+
+describe("EventEditPage calendar requests", () => {
+  beforeEach(() => {
+    vi.useFakeTimers();
+    GET.mockReset();
+    POST.mockReset();
+    document.body.innerHTML = "";
+  });
+  afterEach(() => vi.useRealTimers());
+
+  const calendar = (id: number, name: string) => ({
+    id,
+    name,
+    organization_id: 4,
+    organization_name: "Other Crew",
+  });
+
+  it("offers suggestions and a search, nothing preselected", async () => {
+    const data = eventForm({
+      can_request_calendar_entry: true,
+      calendar_request_choices: [calendar(31, "Sport")],
+    });
+    const wrapper = await mountPage({ organizationId: 5 }, data);
+    GET.mockResolvedValue({ data: { items: [calendar(32, "Kultur")] } });
+
+    const card = wrapper.find("[data-test=calendar-requests-card]");
+    expect(card.text()).toContain("Sport (Other Crew)");
+    const first = card.find<HTMLInputElement>("#calendar_request_id-31");
+    expect(first.element.checked).toBe(false);
+    await first.setValue(true);
+    await first.setValue(false);
+
+    await wrapper.find("#calendar_request_search").setValue("Ku");
+    vi.advanceTimersByTime(250);
+    await flushPromises();
+    await wrapper.find("[data-test=calendar-requests-card] [data-test=option]").trigger("click");
+    await flushPromises();
+
+    expect(wrapper.find<HTMLInputElement>("#calendar_request_id-32").element.checked).toBe(true);
+    expect(wrapper.find<HTMLInputElement>("#calendar_request_search").element.value).toBe("");
+  });
+
+  it("has no card without requestable calendars", async () => {
+    const wrapper = await mountPage();
+
+    expect(wrapper.find("[data-test=calendar-requests-card]").exists()).toBe(false);
   });
 });

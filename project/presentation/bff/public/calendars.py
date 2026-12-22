@@ -1,7 +1,11 @@
 from dependency_injector.wiring import Provide, inject
 from flask import url_for
 
-from project.application.queries import GetCalendarQuery, LookupPublicCalendarsQuery
+from project.application.queries import (
+    GetCalendarQuery,
+    LookupPublicCalendarsQuery,
+    LookupRequestableCalendarsQuery,
+)
 from project.application.query_bus import QueryBus
 from project.container import Application
 from project.presentation.bff.public import bff_public_bp
@@ -13,8 +17,12 @@ from project.presentation.bff.public.schemas import (
     PublicOrganizationRef,
 )
 from project.presentation.bff.routing import bff_route
-from project.presentation.shared.access import has_access
+from project.presentation.shared.access import (
+    can_request_calendar_entry_from_admin_unit,
+    has_access,
+)
 from project.presentation.shared.calendar_access import calendar_organization
+from project.presentation.shared.current_admin_unit import get_current_admin_unit
 from project.presentation.shared.query_results import result_or_404
 
 
@@ -48,7 +56,25 @@ def get_calendar(id, query_bus: QueryBus = Provide[Application.cqrs.query_bus]):
             else None
         ),
         calendar_organization=_organization_ref(calendar_organization()),
+        request_organization=_organization_ref(
+            _request_organization(calendar.id, query_bus)
+        ),
     )
+
+
+def _request_organization(calendar_id: int, query_bus: QueryBus):
+    admin_unit = get_current_admin_unit()
+
+    if not admin_unit or not can_request_calendar_entry_from_admin_unit(admin_unit):
+        return None
+
+    requestable = query_bus.handle(
+        LookupRequestableCalendarsQuery(
+            admin_unit_id=admin_unit.id, calendar_id=calendar_id, limit=1
+        )
+    )
+
+    return admin_unit if requestable else None
 
 
 def _organization_ref(admin_unit):

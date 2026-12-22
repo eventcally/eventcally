@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PROJECT VERSION\n"
 "Report-Msgid-Bugs-To: EMAIL@ADDRESS\n"
-"POT-Creation-Date: 2026-12-11 20:04+0100\n"
+"POT-Creation-Date: 2026-12-22 20:18+0100\n"
 "PO-Revision-Date: 2020-06-07 18:51+0200\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language: de\n"
@@ -63,7 +63,7 @@ msgstr ""
 #: frontend/src/apps/user/pages/ApiKeyPage.vue:45
 #: project/presentation/bff/manage/apps.py:245
 #: project/presentation/bff/manage/apps.py:656
-#: project/presentation/bff/manage/calendars.py:281
+#: project/presentation/bff/manage/calendars.py:287
 #: project/presentation/bff/manage/event_organizers.py:199
 #: project/presentation/bff/manage/event_places.py:190
 #: project/presentation/bff/manage/member_invitations.py:160
@@ -80,11 +80,11 @@ msgstr "%(model_display_name)s erfolgreich erstellt"
 #: project/presentation/bff/manage/app_installations.py:203
 #: project/presentation/bff/manage/apps.py:405
 #: project/presentation/bff/manage/apps.py:485
-#: project/presentation/bff/manage/calendars.py:357
+#: project/presentation/bff/manage/calendars.py:366
 #: project/presentation/bff/manage/event_organizers.py:335
 #: project/presentation/bff/manage/event_places.py:320
 #: project/presentation/bff/manage/event_references.py:277
-#: project/presentation/bff/manage/events.py:454
+#: project/presentation/bff/manage/events.py:458
 #: project/presentation/bff/manage/member_invitations.py:220
 #: project/presentation/bff/manage/members.py:193
 #: project/presentation/bff/manage/oauth2_clients.py:263
@@ -104,8 +104,8 @@ msgstr "%(model_display_name)s erfolgreich widerrufen"
 #: project/presentation/bff/manage/api_keys.py:181
 #: project/presentation/bff/manage/app_installations.py:178
 #: project/presentation/bff/manage/apps.py:371
-#: project/presentation/bff/manage/calendars.py:324
-#: project/presentation/bff/manage/event_forms.py:632
+#: project/presentation/bff/manage/calendars.py:333
+#: project/presentation/bff/manage/event_forms.py:698
 #: project/presentation/bff/manage/event_organizers.py:247
 #: project/presentation/bff/manage/event_places.py:236
 #: project/presentation/bff/manage/event_references.py:249
@@ -202,8 +202,8 @@ msgstr "50 km"
 msgid "500 m"
 msgstr "500 m"
 
-#: frontend/src/apps/manage/pages/CalendarEditPage.vue:80
-#: project/application/command_handlers/calendar_utils.py:30
+#: frontend/src/apps/manage/pages/CalendarEditPage.vue:82
+#: project/application/command_handlers/calendar_utils.py:37
 #: project/presentation/bff/manage/calendars.py:107
 msgid "A calendar already exists with this name."
 msgstr "Es existiert bereits ein Kalender mit diesem Namen."
@@ -253,8 +253,8 @@ msgstr "API Schlüssel"
 #: frontend/src/apps/user/pages/ProfilePage.vue:111
 #: project/infrastructure/babel_extract.py:1
 #: project/presentation/shared/permissions.py:138
-#: project/presentation/shared/permissions.py:174
-#: project/presentation/web/templates/_managebar.html:92
+#: project/presentation/shared/permissions.py:176
+#: project/presentation/web/templates/_managebar.html:105
 #: project/presentation/web/views/manage_admin_unit/api_key/shells.py:17
 #: project/presentation/web/views/user_blueprint/shells.py:105
 #: project/presentation/web/views/user_blueprint/shells.py:111
@@ -264,6 +264,10 @@ msgstr "API Schlüssel"
 #: frontend/src/apps/user/pages/MemberInvitationPage.vue:72
 msgid "Accept"
 msgstr "Akzeptieren"
+
+#: frontend/src/apps/manage/pages/CalendarEntryRequestReviewPage.vue:92
+msgid "Accept calendar request"
+msgstr "Anfrage akzeptieren"
 
 #: frontend/src/apps/manage/pages/AppInstallationPage.vue:118
 msgid "Accept permissions"
@@ -281,13 +285,13 @@ msgstr "Verifizierungsanfrage akzeptieren"
 msgid "Acceptance of terms of service and privacy reset"
 msgstr "Zustimmung zu Nutzungsbedingungen und Datenschutz zurückgesetzt"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:439
+#: frontend/src/apps/manage/pages/EventEditPage.vue:482
 msgid "Access"
 msgstr "Zugang"
 
 #: frontend/src/apps/manage/components/ReviewEventCards.vue:105
 #: frontend/src/apps/manage/components/ReviewEventCards.vue:106
-#: frontend/src/apps/manage/pages/EventEditPage.vue:442
+#: frontend/src/apps/manage/pages/EventEditPage.vue:485
 #: frontend/src/apps/public/components/EventDetailView.vue:131
 #: frontend/src/apps/public/components/EventDetailView.vue:132
 msgid "Accessible for free"
@@ -328,19 +332,23 @@ msgstr "Du darfst diese Plattform-Administrator-Aktion nicht ausführen."
 msgid "Actor is not the recipient of this invitation."
 msgstr "Du bist nicht der Empfänger dieser Einladung."
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:245
+#: frontend/src/apps/manage/pages/EventEditPage.vue:288
 msgid "Add an description of the event."
 msgstr "Füge der Veranstaltung eine Beschreibung hinzu."
+
+#: frontend/src/apps/manage/pages/EventEditPage.vue:782
+msgid "Add calendar"
+msgstr "Kalender hinzufügen"
 
 #: frontend/src/apps/manage/components/RecurrenceRuleModal.vue:435
 msgid "Add date"
 msgstr "Termin hinzufügen"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:278
+#: frontend/src/apps/manage/pages/EventEditPage.vue:321
 msgid "Add event date"
 msgstr "Termin hinzufügen"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:605
+#: frontend/src/apps/manage/pages/EventEditPage.vue:648
 msgid "Add internal tag"
 msgstr "Internes Stichwort hinzufügen"
 
@@ -348,22 +356,17 @@ msgstr "Internes Stichwort hinzufügen"
 msgid "Add postal code"
 msgstr "Postleitzahl hinzufügen"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:586
+#: frontend/src/apps/manage/pages/EventEditPage.vue:629
 msgid "Add tag"
 msgstr "Stichwort hinzufügen"
 
-#: frontend/src/apps/public/components/CalendarExportModal.vue:17
-#: frontend/src/apps/public/components/EventDetailView.vue:172
-msgid "Add to calendar"
-msgstr "Zum Kalender"
-
 #: frontend/src/apps/public/components/EventDateCard.vue:148
 #: frontend/src/apps/public/components/EventDateCard.vue:152
-#: frontend/src/apps/public/components/EventDetailView.vue:359
-#: frontend/src/apps/public/components/EventMenu.vue:53
-#: frontend/src/apps/public/pages/EventActionsPage.vue:76
-msgid "Add to organization calendar"
-msgstr "Zu Organisationskalender hinzufügen"
+#: frontend/src/apps/public/components/EventDetailView.vue:388
+#: frontend/src/apps/public/components/EventMenu.vue:62
+#: frontend/src/apps/public/pages/EventActionsPage.vue:98
+msgid "Add to own calendar"
+msgstr "In eigenen Kalender aufnehmen"
 
 #: frontend/src/apps/manage/pages/CustomWidgetsPage.vue:95
 msgid "Add widget"
@@ -374,7 +377,7 @@ msgid "Added"
 msgstr "Hinzugefügt"
 
 #: frontend/src/apps/manage/components/OrganizationFormFields.vue:174
-#: frontend/src/apps/manage/pages/EventEditPage.vue:556
+#: frontend/src/apps/manage/pages/EventEditPage.vue:599
 msgid "Additional information"
 msgstr "Zusätzliche Informationen"
 
@@ -401,31 +404,31 @@ msgstr "Administration"
 msgid "Admin unit member roles members"
 msgstr ""
 
-#: project/presentation/bff/manage/request_reviews.py:103
+#: project/presentation/bff/manage/request_reviews.py:131
 msgid "AdminUnitVerificationRequestRejectionReason.illegal"
 msgstr "Unzulässig"
 
-#: project/presentation/bff/manage/request_reviews.py:107
+#: project/presentation/bff/manage/request_reviews.py:135
 msgid "AdminUnitVerificationRequestRejectionReason.irrelevant"
 msgstr "Nicht relevant"
 
-#: project/presentation/bff/manage/request_reviews.py:91
+#: project/presentation/bff/manage/request_reviews.py:119
 msgid "AdminUnitVerificationRequestRejectionReason.missinginformation"
 msgstr "Fehlende Informationen"
 
-#: project/presentation/bff/manage/request_reviews.py:84
+#: project/presentation/bff/manage/request_reviews.py:112
 msgid "AdminUnitVerificationRequestRejectionReason.noreason"
 msgstr "Ohne Grund"
 
-#: project/presentation/bff/manage/request_reviews.py:87
+#: project/presentation/bff/manage/request_reviews.py:115
 msgid "AdminUnitVerificationRequestRejectionReason.notresponsible"
 msgstr "Nicht zuständig"
 
-#: project/presentation/bff/manage/request_reviews.py:95
+#: project/presentation/bff/manage/request_reviews.py:123
 msgid "AdminUnitVerificationRequestRejectionReason.unknown"
 msgstr "Unbekannt"
 
-#: project/presentation/bff/manage/request_reviews.py:99
+#: project/presentation/bff/manage/request_reviews.py:127
 msgid "AdminUnitVerificationRequestRejectionReason.untrustworthy"
 msgstr "Unseriös"
 
@@ -450,6 +453,7 @@ msgstr "Administrator:in"
 #: frontend/src/apps/manage/components/ManageEventSearchForm.vue:301
 #: frontend/src/apps/manage/components/ManageEventSearchForm.vue:339
 #: frontend/src/shared/TriStateFilter.vue:17
+#: project/presentation/bff/manage/calendar_entry_requests.py:78
 #: project/presentation/bff/manage/reference_requests.py:40
 #: project/presentation/bff/manage/verification_requests.py:71
 msgid "All"
@@ -478,6 +482,10 @@ msgstr "Ganztägig"
 #: project/presentation/web/forms/security.py:76
 msgid "Allow"
 msgstr "Erlauben"
+
+#: frontend/src/apps/manage/pages/CalendarEditPage.vue:192
+msgid "Allow incoming requests"
+msgstr "Eingehende Anfragen erlauben"
 
 #: frontend/src/apps/manage/pages/OrganizationSettingsPage.vue:191
 msgid "Allow verification requests"
@@ -517,9 +525,14 @@ msgid "An error occurred"
 msgstr "Ein Fehler ist aufgetreten"
 
 #: project/infrastructure/models/event_date.py:73
-#: project/presentation/bff/manage/event_forms.py:321
+#: project/presentation/bff/manage/event_forms.py:371
 msgid "An event can last a maximum of 180 days."
 msgstr "Eine Veranstaltung darf maximal 180 Tage dauern."
+
+#: project/templates/email/calendar_event_changed_notice.html:4
+#: project/templates/email/calendar_event_changed_notice.txt:2
+msgid "An event in your calendar was changed."
+msgstr "Eine Veranstaltung in deinem Kalender wurde geändert."
 
 #: frontend/src/apps/manage/pages/PlanningPage.vue:188
 msgid "An external calendar could not be loaded."
@@ -563,7 +576,7 @@ msgstr ""
 #: frontend/src/apps/manage/pages/AppInstallationPage.vue:93
 #: frontend/src/apps/manage/pages/AppInstallationsPage.vue:80
 #: project/infrastructure/babel_extract.py:1
-#: project/presentation/shared/permissions.py:172
+#: project/presentation/shared/permissions.py:174
 #: project/presentation/web/views/manage_admin_unit/app_installation/shells.py:19
 msgid "App installations"
 msgstr ""
@@ -623,12 +636,37 @@ msgstr ""
 msgid "Ask \"%(name)s\" to verify your organization."
 msgstr "Bitte \"%(name)s\" deine Organisation zu verifizieren."
 
-#: frontend/src/apps/manage/pages/EventReferenceRequestCreatePage.vue:129
-#: frontend/src/apps/public/pages/EventActionsPage.vue:57
-msgid "Ask another organization to reference your event on their calendar."
+#: frontend/src/apps/manage/pages/CalendarEntryRequestCreatePage.vue:132
+#, python-format
+msgid ""
+"Ask another organization to add your event %(event)s to one of its "
+"calendars."
 msgstr ""
-"Bitte eine andere Organisation, deine Veranstaltung in ihrem Kalender zu "
-"empfehlen."
+"Bitte eine andere Organisation, deine Veranstaltung %(event)s in einen "
+"ihrer Kalender aufzunehmen."
+
+#: frontend/src/apps/public/pages/EventActionsPage.vue:89
+msgid "Ask another organization to add your event to one of its calendars."
+msgstr "Bitte eine andere Organisation, deine Veranstaltung in einen ihrer Kalender aufzunehmen, z. B. „Kinderkalender“."
+
+#: frontend/src/apps/manage/pages/EventReferenceRequestCreatePage.vue:129
+#: frontend/src/apps/public/pages/EventActionsPage.vue:63
+msgid ""
+"Ask another organization to recommend your event. It will then also "
+"appear among their events."
+msgstr "Bitte eine andere Organisation, deine Veranstaltung zu empfehlen. Sie erscheint dann auch bei deren Veranstaltungen."
+
+#: frontend/src/apps/manage/pages/EventEditPage.vue:764
+msgid "Ask other organizations to add your event to their calendars."
+msgstr ""
+"Bitte andere Organisationen, deine Veranstaltung in ihre Kalender "
+"aufzunehmen."
+
+#: frontend/src/apps/public/components/SuggestEventModal.vue:74
+msgid "Ask to add one of your published events to this calendar."
+msgstr ""
+"Frage an, eine deiner veröffentlichten Veranstaltungen in diesen Kalender"
+" aufzunehmen."
 
 #: project/domain/models/aggregates/event_aggregate.py:274
 #: project/infrastructure/models/event.py:362
@@ -636,9 +674,10 @@ msgid "At least one date defintion is required."
 msgstr "Mindestens eine Datums-Definition ist erforderlich."
 
 #: frontend/src/apps/manage/components/ReviewEventCards.vue:120
-#: frontend/src/apps/manage/pages/EventEditPage.vue:487
+#: frontend/src/apps/manage/pages/EventEditPage.vue:530
 #: frontend/src/apps/public/components/EventDetailView.vue:143
 #: project/presentation/web/templates/_macros.html:177
+#: project/templates/email/calendar_event_changed_notice.txt:17
 #: project/templates/email/referenced_event_changed_notice.txt:17
 msgid "Attendance mode"
 msgstr "Teilnahme"
@@ -655,12 +694,13 @@ msgstr "Hintergrundfarbe"
 
 #: frontend/src/apps/manage/components/ReviewEventCards.vue:129
 #: frontend/src/apps/manage/components/ReviewEventCards.vue:130
-#: frontend/src/apps/manage/pages/EventEditPage.vue:480
+#: frontend/src/apps/manage/pages/EventEditPage.vue:523
 #: frontend/src/apps/public/components/EventDetailView.vue:149
 #: frontend/src/apps/public/components/EventDetailView.vue:150
 #: frontend/src/shared/EventWarningPills.vue:49
 #: project/presentation/web/templates/_macros.html:180
 #: project/presentation/web/templates/layout.html:122
+#: project/templates/email/calendar_event_changed_notice.txt:20
 #: project/templates/email/referenced_event_changed_notice.txt:20
 msgid "Booked up"
 msgstr "Ausgebucht"
@@ -675,18 +715,25 @@ msgstr ""
 "Beschreibe kurz in deinen Worten, warum die Veranstaltung zu beanstanden "
 "ist."
 
+#: frontend/src/apps/manage/components/CalendarEntryRequestsList.vue:104
 #: frontend/src/apps/manage/components/ManageEventSearchForm.vue:148
-#: frontend/src/apps/manage/pages/CalendarEditPage.vue:33
+#: frontend/src/apps/manage/pages/CalendarEditPage.vue:34
+#: frontend/src/apps/manage/pages/CalendarEntryRequestCreatePage.vue:139
+#: frontend/src/apps/manage/pages/CalendarEntryRequestCreatePage.vue:144
 #: frontend/src/apps/manage/pages/CalendarsPage.vue:73
 #: frontend/src/apps/manage/pages/CustomWidgetEditPage.vue:55
 #: frontend/src/apps/manage/pages/CustomWidgetsPage.vue:45
+#: frontend/src/apps/manage/pages/EventEditPage.vue:787
 #: frontend/src/apps/manage/pages/ManageEventsPage.vue:245
+#: frontend/src/apps/manage/pages/OutgoingCalendarEntryRequestPage.vue:92
 #: project/infrastructure/babel_extract.py:1
-#: project/presentation/bff/manage/calendars.py:282
-#: project/presentation/bff/manage/calendars.py:325
-#: project/presentation/bff/manage/calendars.py:358
+#: project/presentation/bff/manage/calendars.py:288
+#: project/presentation/bff/manage/calendars.py:334
+#: project/presentation/bff/manage/calendars.py:367
 #: project/presentation/web/views/manage_admin_unit/calendar/shells.py:27
 #: project/presentation/web/views/manage_admin_unit/calendar/shells.py:43
+#: project/templates/email/calendar_event_changed_notice.html:8
+#: project/templates/email/calendar_event_changed_notice.txt:40
 msgid "Calendar"
 msgstr "Kalender"
 
@@ -698,41 +745,111 @@ msgstr "Kalendereinträge"
 msgid "Calendar entry"
 msgstr "Kalendereintrag"
 
-#: project/application/command_handlers/calendar_utils.py:16
-#: project/application/command_handlers/set_event_calendars_handler.py:28
+#: frontend/src/apps/manage/pages/CalendarEntryRequestCreatePage.vue:31
+#: frontend/src/apps/manage/pages/CalendarEntryRequestReviewPage.vue:25
+#: frontend/src/apps/manage/pages/OutgoingCalendarEntryRequestPage.vue:39
+#: project/infrastructure/babel_extract.py:1
+#: project/presentation/web/views/manage_admin_unit/incoming_calendar_entry_request/shells.py:49
+#: project/presentation/web/views/manage_admin_unit/outgoing_calendar_entry_request/shells.py:38
+#: project/presentation/web/views/manage_admin_unit/outgoing_calendar_entry_request/shells.py:55
+msgid "Calendar entry request"
+msgstr "Kalenderanfrage"
+
+#: project/infrastructure/babel_extract.py:1
+msgid "Calendar entry requests"
+msgstr "Kalenderanfragen"
+
+#: project/application/command_handlers/calendar_utils.py:23
+#: project/application/command_handlers/request_calendar_entry_handler.py:39
+#: project/application/command_handlers/set_event_calendars_handler.py:25
 #: project/application/services/calendar_filter_service.py:41
-#: project/presentation/bff/manage/calendars.py:424
-#: project/presentation/bff/manage/request_reviews.py:269
+#: project/presentation/bff/manage/calendars.py:433
+#: project/presentation/bff/manage/request_reviews.py:297
 msgid "Calendar not found"
 msgstr "Kalender nicht gefunden"
+
+#: project/domain/models/aggregates/calendar_entry_request_aggregate.py:84
+#: project/presentation/web/views/manage_admin_unit/incoming_calendar_entry_request/shells.py:39
+msgid "Calendar request already verified."
+msgstr "Kalenderanfrage ist bereits verifiziert."
+
+#: project/application/command_handlers/calendar_entry_request_utils.py:16
+msgid "Calendar request not found"
+msgstr "Kalenderanfrage nicht gefunden"
+
+#: project/application/services/abstract_email_service.py:85
+msgid "Calendar request status updated"
+msgstr "Status der Kalenderanfrage aktualisiert"
+
+#: project/presentation/bff/manage/calendar_entry_requests.py:264
+msgid "Calendar request successfully withdrawn"
+msgstr "Kalenderanfrage erfolgreich zurückgezogen"
+
+#: frontend/src/apps/manage/pages/EventEditPage.vue:761
+#: frontend/src/apps/public/components/EventDetailView.vue:343
+msgid "Calendar requests"
+msgstr "Kalenderanfragen"
 
 #: frontend/src/shared/customWidget.ts:304
 msgid "Calendar type"
 msgstr "Kalendertyp"
 
-#: frontend/src/apps/manage/pages/CalendarEditPage.vue:130
+#: project/presentation/bff/manage/request_reviews.py:96
+msgid "CalendarEntryRequestRejectionReason.duplicate"
+msgstr "Duplikat"
+
+#: project/presentation/bff/manage/request_reviews.py:108
+msgid "CalendarEntryRequestRejectionReason.illegal"
+msgstr "Unzulässig"
+
+#: project/presentation/bff/manage/request_reviews.py:104
+msgid "CalendarEntryRequestRejectionReason.irrelevant"
+msgstr "Nicht relevant"
+
+#: project/presentation/bff/manage/request_reviews.py:93
+msgid "CalendarEntryRequestRejectionReason.noreason"
+msgstr "Ohne Grund"
+
+#: project/presentation/bff/manage/request_reviews.py:100
+msgid "CalendarEntryRequestRejectionReason.untrustworthy"
+msgstr "Unseriös"
+
+#: project/infrastructure/babel_extract.py:1
+msgid "CalendarEntryRequestReviewStatus.inbox"
+msgstr "Ungeprüft"
+
+#: project/infrastructure/babel_extract.py:1
+msgid "CalendarEntryRequestReviewStatus.rejected"
+msgstr "Abgelehnt"
+
+#: project/infrastructure/babel_extract.py:1
+msgid "CalendarEntryRequestReviewStatus.verified"
+msgstr "Verifiziert"
+
+#: frontend/src/apps/manage/pages/CalendarEditPage.vue:138
 #: frontend/src/apps/manage/pages/CalendarsPage.vue:129
-#: frontend/src/apps/manage/pages/EventEditPage.vue:672
+#: frontend/src/apps/manage/pages/EventEditPage.vue:715
 #: frontend/src/apps/manage/pages/EventReferenceRequestReviewPage.vue:112
 #: frontend/src/apps/manage/pages/EventReferenceRequestReviewPage.vue:138
 #: frontend/src/apps/public/components/EventDateSearchForm.vue:177
-#: frontend/src/apps/public/components/EventDetailView.vue:339
+#: frontend/src/apps/public/components/EventDetailView.vue:368
+#: frontend/src/apps/public/pages/EventActionsPage.vue:81
 #: frontend/src/apps/public/pages/OrganizationPage.vue:163
 #: frontend/src/shared/CalendarAssignModal.vue:81
 #: project/infrastructure/babel_extract.py:1
 #: project/presentation/shared/permissions.py:139
-#: project/presentation/web/templates/_managebar.html:26
+#: project/presentation/web/templates/_managebar.html:29
 #: project/presentation/web/views/manage_admin_unit/calendar/shells.py:17
 msgid "Calendars"
 msgstr "Kalender"
 
-#: project/presentation/bff/manage/calendars.py:415
+#: project/presentation/bff/manage/calendars.py:424
 msgid "Calendars successfully saved"
 msgstr "Kalender erfolgreich gespeichert"
 
 #: frontend/src/apps/manage/pages/IncomingEventReferencePage.vue:74
 #: frontend/src/apps/manage/pages/IncomingEventReferencesPage.vue:111
-#: frontend/src/apps/manage/pages/ManageEventsPage.vue:339
+#: frontend/src/apps/manage/pages/ManageEventsPage.vue:346
 msgid "Calendars…"
 msgstr "Kalender…"
 
@@ -752,6 +869,7 @@ msgstr "Kalender…"
 #: frontend/src/apps/manage/components/ReviewDecisionBar.vue:95
 #: frontend/src/apps/manage/components/VerificationRequestCreateModal.vue:152
 #: frontend/src/apps/manage/pages/CustomWidgetEditPage.vue:148
+#: frontend/src/apps/public/components/SuggestEventModal.vue:66
 #: frontend/src/shared/CalendarAssignModal.vue:83
 #: frontend/src/shared/ConfirmModal.vue:30
 msgid "Cancel"
@@ -774,7 +892,7 @@ msgstr "Karten"
 
 #: frontend/src/apps/manage/components/ManageEventSearchForm.vue:204
 #: frontend/src/apps/manage/components/PlanningFilterModal.vue:37
-#: frontend/src/apps/manage/pages/EventEditPage.vue:559
+#: frontend/src/apps/manage/pages/EventEditPage.vue:602
 #: frontend/src/apps/manage/pages/ManageEventsPage.vue:103
 msgid "Categories"
 msgstr "Kategorien"
@@ -785,7 +903,7 @@ msgstr "Kategorien"
 #: frontend/src/apps/widget/pages/EventDatesWidget.vue:174
 #: frontend/src/apps/widget/pages/SearchWidget.vue:179
 #: frontend/src/apps/widget/pages/SearchWidget.vue:183
-#: project/presentation/bff/public/event_detail_mapping.py:96
+#: project/presentation/bff/public/event_detail_mapping.py:97
 msgid "Category"
 msgstr "Kategorie"
 
@@ -797,16 +915,16 @@ msgstr "Passwort ändern"
 msgid "Checksum"
 msgstr ""
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:561
+#: frontend/src/apps/manage/pages/EventEditPage.vue:604
 msgid "Choose categories that fit the event."
 msgstr "Wähle Kategorien, die zur Veranstaltung passen."
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:489
+#: frontend/src/apps/manage/pages/EventEditPage.vue:532
 msgid "Choose how people can attend the event."
 msgstr "Wähle aus, wie Personen an der Veranstaltung teilnehmen können."
 
 #: frontend/src/apps/manage/components/EventReferenceRatingModal.vue:82
-#: frontend/src/apps/manage/pages/EventEditPage.vue:660
+#: frontend/src/apps/manage/pages/EventEditPage.vue:703
 #: frontend/src/apps/manage/pages/EventReferenceRequestReviewPage.vue:126
 #: project/presentation/web/forms/reference.py:21
 msgid ""
@@ -820,7 +938,7 @@ msgstr ""
 msgid "Choose image file"
 msgstr "Bild-Datei auswählen"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:379
+#: frontend/src/apps/manage/pages/EventEditPage.vue:422
 msgid ""
 "Choose where the event takes place. You can add and modify places at "
 "Organization > Places."
@@ -828,7 +946,7 @@ msgstr ""
 "Wähle, wo die Veranstaltung stattfindet. Du kannst Orte unter "
 "Organisation > Orte hinzufügen und ändern."
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:507
+#: frontend/src/apps/manage/pages/EventEditPage.vue:550
 msgid ""
 "Choose whether the event is particularly suitable for tourists or "
 "residents."
@@ -852,6 +970,7 @@ msgstr "Klicke hier, um das Löschen abzubrechen"
 msgid "Click here to open the site"
 msgstr "Klicke hier, um die Seite zu öffnen"
 
+#: project/templates/email/calendar_entry_request_notice.html:6
 #: project/templates/email/reference_request_notice.html:6
 #: project/templates/email/verification_request_notice.html:5
 msgid "Click here to review the request"
@@ -880,6 +999,7 @@ msgstr "Klicke hier, um die Empfehlung anzuzeigen"
 msgid "Click here to view the relation"
 msgstr "Klicke hier, um die Beziehung anzuzeigen."
 
+#: project/templates/email/calendar_entry_request_review_status_notice.html:5
 #: project/templates/email/reference_request_review_status_notice.html:5
 #: project/templates/email/verification_request_review_status_notice.html:5
 msgid "Click here to view the status"
@@ -895,6 +1015,7 @@ msgstr "Klicke den Link, um das Löschen abzubrechen"
 msgid "Click the link below to open the site"
 msgstr "Klicke auf den unten stehenden Link, um die Seite zu öffnen"
 
+#: project/templates/email/calendar_entry_request_notice.txt:2
 #: project/templates/email/reference_request_notice.txt:2
 #: project/templates/email/verification_request_notice.txt:2
 msgid "Click the link below to review the request"
@@ -923,6 +1044,7 @@ msgstr "Klicke auf den unten stehenden Link, um die Empfehlung anzuzeigen"
 msgid "Click the link below to view the relation"
 msgstr "Klicke auf den unten stehenden Link, um die Beziehung anzuzeigen"
 
+#: project/templates/email/calendar_entry_request_review_status_notice.txt:2
 #: project/templates/email/reference_request_review_status_notice.txt:2
 #: project/templates/email/verification_request_review_status_notice.txt:2
 msgid "Click the link below to view the status"
@@ -954,7 +1076,7 @@ msgstr "Client secret"
 
 #: frontend/src/apps/manage/components/CustomWidgetInstallModal.vue:24
 #: frontend/src/apps/manage/components/ExternalCalendarsModal.vue:52
-#: frontend/src/apps/manage/components/ManageEventDateModal.vue:136
+#: frontend/src/apps/manage/components/ManageEventDateModal.vue:143
 #: frontend/src/apps/manage/components/PlanningEventDetailsModal.vue:81
 #: frontend/src/apps/manage/components/PlanningFilterModal.vue:103
 #: frontend/src/apps/widget/pages/CalendarWidget.vue:172
@@ -963,7 +1085,7 @@ msgstr "Client secret"
 msgid "Close"
 msgstr "Schließen"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:352
+#: frontend/src/apps/manage/pages/EventEditPage.vue:395
 msgid "Co-organizers"
 msgstr "Mitveranstalter"
 
@@ -1025,6 +1147,7 @@ msgstr "Copyright Text"
 msgid "Copyright text is required."
 msgstr "Copyright Text ist erforderlich."
 
+#: frontend/src/apps/manage/pages/CalendarEntryRequestCreatePage.vue:157
 #: frontend/src/apps/manage/pages/EventReferenceRequestCreatePage.vue:151
 #: frontend/src/apps/manage/pages/MemberInvitationCreatePage.vue:125
 #: frontend/src/apps/manage/pages/OrganizationApiKeyCreatePage.vue:70
@@ -1038,6 +1161,7 @@ msgstr "Erstellen"
 #: frontend/src/apps/manage/pages/AppInstallPage.vue:37
 #: frontend/src/apps/manage/pages/AppPage.vue:193
 #: frontend/src/apps/manage/pages/AppsPage.vue:79
+#: frontend/src/apps/manage/pages/CalendarEntryRequestCreatePage.vue:30
 #: frontend/src/apps/manage/pages/CalendarsPage.vue:137
 #: frontend/src/apps/manage/pages/EventOrganizersPage.vue:141
 #: frontend/src/apps/manage/pages/EventPlacesPage.vue:138
@@ -1064,23 +1188,24 @@ msgstr "Erstellen"
 #: project/presentation/web/views/manage_admin_unit/member_invitation/shells.py:24
 #: project/presentation/web/views/manage_admin_unit/oauth2_client/shells.py:26
 #: project/presentation/web/views/manage_admin_unit/organization_invitation/shells.py:26
+#: project/presentation/web/views/manage_admin_unit/outgoing_calendar_entry_request/shells.py:54
 #: project/presentation/web/views/manage_admin_unit/outgoing_event_reference_request/shells.py:54
 #: project/presentation/web/views/manage_admin_unit/outgoing_organization_relation/shells.py:26
 #, python-format
 msgid "Create %(model_display_name)s"
 msgstr "%(model_display_name)s erstellen"
 
-#: frontend/src/apps/public/pages/EventActionsPage.vue:106
+#: frontend/src/apps/public/pages/EventActionsPage.vue:129
 #, python-format
 msgid "Create another event for %(admin_unit_name)s"
 msgstr "Erstelle eine weitere Veranstaltung für %(admin_unit_name)s"
 
-#: frontend/src/apps/manage/pages/CalendarEditPage.vue:172
+#: frontend/src/apps/manage/pages/CalendarEditPage.vue:200
 msgid "Create calendar"
 msgstr "Kalender erstellen"
 
 #: frontend/src/apps/manage/pages/ManageEventsPage.vue:211
-#: project/presentation/web/templates/_managebar.html:23
+#: project/presentation/web/templates/_managebar.html:26
 msgid "Create event"
 msgstr "Veranstaltung erstellen"
 
@@ -1117,6 +1242,7 @@ msgstr "Beziehung erstellen"
 
 #: frontend/src/apps/admin/pages/OrganizationsPage.vue:57
 #: frontend/src/apps/admin/pages/UsersPage.vue:35
+#: frontend/src/apps/manage/components/CalendarEntryRequestsList.vue:107
 #: frontend/src/apps/manage/components/EventReferenceRequestsList.vue:101
 #: frontend/src/apps/manage/components/ManageEventSearchForm.vue:310
 #: frontend/src/apps/manage/pages/AppInstallationPage.vue:108
@@ -1155,7 +1281,7 @@ msgstr "Erstellt am %(created_at)s."
 msgid "Current location"
 msgstr "Aktueller Standort"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:633
+#: frontend/src/apps/manage/pages/EventEditPage.vue:676
 #: project/infrastructure/babel_extract.py:1
 msgid "Custom event categories"
 msgstr "Weitere Veranstaltungskategorien"
@@ -1179,7 +1305,7 @@ msgstr "Custom widget"
 #: frontend/src/apps/manage/pages/CustomWidgetsPage.vue:91
 #: project/infrastructure/babel_extract.py:1
 #: project/presentation/shared/permissions.py:140
-#: project/presentation/web/templates/_managebar.html:89
+#: project/presentation/web/templates/_managebar.html:102
 #: project/presentation/web/views/manage.py:128
 msgid "Custom widgets"
 msgstr "Custom widgets"
@@ -1195,11 +1321,13 @@ msgid "Date"
 msgstr "Datum"
 
 #: project/presentation/web/templates/_macros.html:190
+#: project/templates/email/calendar_event_changed_notice.txt:33
 #: project/templates/email/referenced_event_changed_notice.txt:33
 msgid "Dates (new)"
 msgstr "Termine (neu)"
 
 #: project/presentation/web/templates/_macros.html:189
+#: project/templates/email/calendar_event_changed_notice.txt:29
 #: project/templates/email/referenced_event_changed_notice.txt:29
 msgid "Dates (previously)"
 msgstr "Termine (bisher)"
@@ -1284,7 +1412,7 @@ msgstr "Löschen"
 #: frontend/src/apps/manage/pages/EventPlacesPage.vue:195
 #: frontend/src/apps/manage/pages/IncomingEventReferencePage.vue:132
 #: frontend/src/apps/manage/pages/IncomingEventReferencesPage.vue:172
-#: frontend/src/apps/manage/pages/ManageEventsPage.vue:377
+#: frontend/src/apps/manage/pages/ManageEventsPage.vue:384
 #: frontend/src/apps/manage/pages/MemberInvitationsPage.vue:118
 #: frontend/src/apps/manage/pages/MembersPage.vue:127
 #: frontend/src/apps/manage/pages/OrganizationApiKeyPage.vue:127
@@ -1321,7 +1449,7 @@ msgid "Delete calendar"
 msgstr "Kalender löschen"
 
 #: frontend/src/apps/public/components/EventMenu.vue:37
-#: frontend/src/apps/public/pages/EventActionsPage.vue:122
+#: frontend/src/apps/public/pages/EventActionsPage.vue:145
 msgid "Delete event"
 msgstr "Veranstaltung löschen"
 
@@ -1344,7 +1472,7 @@ msgstr "Ort löschen"
 #: frontend/src/apps/manage/pages/IncomingEventReferencePage.vue:133
 #: frontend/src/apps/manage/pages/IncomingEventReferencesPage.vue:173
 #: frontend/src/apps/manage/pages/ManageEventsPage.vue:317
-#: frontend/src/apps/manage/pages/ManageEventsPage.vue:378
+#: frontend/src/apps/manage/pages/ManageEventsPage.vue:385
 #: frontend/src/apps/public/components/EventDateCard.vue:134
 msgid "Delete reference"
 msgstr "Empfehlung löschen"
@@ -1377,8 +1505,8 @@ msgstr "Beschreibe die Organisation in wenigen Worten"
 #: frontend/src/apps/manage/pages/AppEditPage.vue:192
 #: frontend/src/apps/manage/pages/AppInstallPage.vue:85
 #: frontend/src/apps/manage/pages/AppPage.vue:162
-#: frontend/src/apps/manage/pages/CalendarEditPage.vue:151
-#: frontend/src/apps/manage/pages/EventEditPage.vue:243
+#: frontend/src/apps/manage/pages/CalendarEditPage.vue:159
+#: frontend/src/apps/manage/pages/EventEditPage.vue:286
 msgid "Description"
 msgstr "Beschreibung"
 
@@ -1426,7 +1554,7 @@ msgstr "Möchtest du das Widget wirklich löschen?"
 #: frontend/src/apps/manage/pages/EventPlacesPage.vue:198
 #: frontend/src/apps/manage/pages/IncomingEventReferencePage.vue:134
 #: frontend/src/apps/manage/pages/IncomingEventReferencesPage.vue:175
-#: frontend/src/apps/manage/pages/ManageEventsPage.vue:380
+#: frontend/src/apps/manage/pages/ManageEventsPage.vue:387
 #: frontend/src/apps/manage/pages/MemberInvitationsPage.vue:121
 #: frontend/src/apps/manage/pages/MembersPage.vue:130
 #: frontend/src/apps/manage/pages/OrganizationApiKeyPage.vue:130
@@ -1458,6 +1586,15 @@ msgstr "Möchtest du die Organisation %(name)s verlassen?"
 msgid "Do you want to revoke '%(object_title)s'?"
 msgstr "Möchtest du '%(object_title)s' löschen"
 
+#: frontend/src/apps/manage/components/CalendarEntryRequestsList.vue:220
+#: frontend/src/apps/manage/pages/OutgoingCalendarEntryRequestPage.vue:125
+msgid ""
+"Do you want to withdraw the request? An event that was already added "
+"stays in the calendar."
+msgstr ""
+"Möchtest du die Anfrage zurückziehen? Eine bereits aufgenommene "
+"Veranstaltung bleibt im Kalender."
+
 #: frontend/src/apps/manage/pages/OrganizationsPage.vue:74
 #: frontend/src/apps/manage/pages/PlanningPage.vue:162
 #: frontend/src/shared/AppBreadcrumb.vue:37
@@ -1476,12 +1613,12 @@ msgstr "Doku"
 msgid "Download"
 msgstr "Download"
 
-#: project/presentation/bff/manage/event_forms.py:565
+#: project/presentation/bff/manage/event_forms.py:623
 msgid "Draft successfully saved"
 msgstr "Entwurf erfolgreich gespeichert"
 
 #: frontend/src/apps/public/components/EventMenu.vue:41
-#: frontend/src/apps/public/pages/EventActionsPage.vue:101
+#: frontend/src/apps/public/pages/EventActionsPage.vue:124
 msgid "Duplicate event"
 msgstr "Veranstaltung duplizieren"
 
@@ -1489,8 +1626,8 @@ msgstr "Veranstaltung duplizieren"
 msgid "Duplicate postal code(s)"
 msgstr "Doppelte Postleitzahl(en)"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:587
-#: frontend/src/apps/manage/pages/EventEditPage.vue:606
+#: frontend/src/apps/manage/pages/EventEditPage.vue:630
+#: frontend/src/apps/manage/pages/EventEditPage.vue:649
 msgid "Duplicate tag(s)"
 msgstr "Doppelte Stichworte"
 
@@ -1526,7 +1663,7 @@ msgstr "Bearbeiten"
 
 #: frontend/src/apps/manage/components/EventDeleteForm.vue:71
 #: frontend/src/apps/public/components/EventMenu.vue:34
-#: frontend/src/apps/public/pages/EventActionsPage.vue:117
+#: frontend/src/apps/public/pages/EventActionsPage.vue:140
 msgid "Edit event"
 msgstr "Veranstaltung bearbeiten"
 
@@ -1588,7 +1725,7 @@ msgstr "Ende der Wiederholung"
 msgid "Ends after"
 msgstr "Endet nach"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:617
+#: frontend/src/apps/manage/pages/EventEditPage.vue:660
 msgid ""
 "Enter a link to an external website containing more information about the"
 " event."
@@ -1596,11 +1733,11 @@ msgstr ""
 "Gib einen Link zu einer externen Website ein, die weitere Informationen "
 "zur Veranstaltung enthält."
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:468
+#: frontend/src/apps/manage/pages/EventEditPage.vue:511
 msgid "Enter a link where tickets can be purchased."
 msgstr "Gib einen Link ein, über den Tickets gekauft werden können."
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:228
+#: frontend/src/apps/manage/pages/EventEditPage.vue:271
 msgid "Enter a short, meaningful name for the event."
 msgstr "Gib einen kurzen, aussagekräftigen Namen für die Veranstaltung ein."
 
@@ -1608,7 +1745,7 @@ msgstr "Gib einen kurzen, aussagekräftigen Namen für die Veranstaltung ein."
 msgid "Enter calendar or organization"
 msgstr "Kalender oder Organisation eingeben"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:577
+#: frontend/src/apps/manage/pages/EventEditPage.vue:620
 msgid ""
 "Enter keywords with which the event should be found. Words do not need to"
 " be entered if they are already in the name or description."
@@ -1626,7 +1763,7 @@ msgstr "Organisation eingeben"
 msgid "Enter organizer"
 msgstr "Veranstalter eingeben"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:459
+#: frontend/src/apps/manage/pages/EventEditPage.vue:502
 msgid ""
 "Enter price information in textual form. E.g., different prices for "
 "adults and children."
@@ -1662,7 +1799,7 @@ msgstr "Der eingegebene Name entspricht nicht dem Namen des OAuth2 Clients"
 msgid "Entered name does not match app client name"
 msgstr ""
 
-#: project/presentation/bff/manage/calendars.py:350
+#: project/presentation/bff/manage/calendars.py:359
 msgid "Entered name does not match calendar name"
 msgstr "Der eingegebene Name stimmt nicht mit dem Kalendernamen überein"
 
@@ -1701,6 +1838,7 @@ msgstr "Der eingegebene Name entspricht nicht dem Namen des Ortes"
 #: frontend/src/apps/admin/pages/UserUpdatePage.vue:54
 #: frontend/src/apps/admin/pages/UsersPage.vue:53
 #: frontend/src/apps/manage/components/ApiKeyNameModal.vue:53
+#: frontend/src/apps/manage/components/CalendarEntryRequestsList.vue:64
 #: frontend/src/apps/manage/components/CustomWidgetDeleteModal.vue:26
 #: frontend/src/apps/manage/components/EventDeleteForm.vue:34
 #: frontend/src/apps/manage/components/EventDeleteForm.vue:51
@@ -1728,14 +1866,18 @@ msgstr "Der eingegebene Name entspricht nicht dem Namen des Ortes"
 #: frontend/src/apps/manage/pages/AppPage.vue:39
 #: frontend/src/apps/manage/pages/AppPage.vue:94
 #: frontend/src/apps/manage/pages/AppsPage.vue:30
-#: frontend/src/apps/manage/pages/CalendarEditPage.vue:53
-#: frontend/src/apps/manage/pages/CalendarEditPage.vue:118
+#: frontend/src/apps/manage/pages/CalendarEditPage.vue:54
+#: frontend/src/apps/manage/pages/CalendarEditPage.vue:126
+#: frontend/src/apps/manage/pages/CalendarEntryRequestCreatePage.vue:43
+#: frontend/src/apps/manage/pages/CalendarEntryRequestCreatePage.vue:101
+#: frontend/src/apps/manage/pages/CalendarEntryRequestReviewPage.vue:34
+#: frontend/src/apps/manage/pages/CalendarEntryRequestReviewPage.vue:48
 #: frontend/src/apps/manage/pages/CalendarsPage.vue:55
 #: frontend/src/apps/manage/pages/CustomWidgetEditPage.vue:73
 #: frontend/src/apps/manage/pages/CustomWidgetEditPage.vue:111
 #: frontend/src/apps/manage/pages/CustomWidgetsPage.vue:59
 #: frontend/src/apps/manage/pages/EventEditPage.vue:129
-#: frontend/src/apps/manage/pages/EventEditPage.vue:207
+#: frontend/src/apps/manage/pages/EventEditPage.vue:250
 #: frontend/src/apps/manage/pages/EventOrganizerEditPage.vue:63
 #: frontend/src/apps/manage/pages/EventOrganizerEditPage.vue:113
 #: frontend/src/apps/manage/pages/EventOrganizersPage.vue:56
@@ -1780,6 +1922,8 @@ msgstr "Der eingegebene Name entspricht nicht dem Namen des Ortes"
 #: frontend/src/apps/manage/pages/OrganizationWidgetsPage.vue:41
 #: frontend/src/apps/manage/pages/OrganizationWidgetsPage.vue:81
 #: frontend/src/apps/manage/pages/OrganizationsPage.vue:26
+#: frontend/src/apps/manage/pages/OutgoingCalendarEntryRequestPage.vue:36
+#: frontend/src/apps/manage/pages/OutgoingCalendarEntryRequestPage.vue:66
 #: frontend/src/apps/manage/pages/OutgoingEventReferenceRequestPage.vue:31
 #: frontend/src/apps/manage/pages/OutgoingEventReferencesPage.vue:30
 #: frontend/src/apps/manage/pages/OutgoingVerificationRequestPage.vue:34
@@ -1789,8 +1933,9 @@ msgstr "Der eingegebene Name entspricht nicht dem Namen des Ortes"
 #: frontend/src/apps/manage/pages/WebhookDeliveryPage.vue:42
 #: frontend/src/apps/manage/pages/WebhookDeliveryPage.vue:59
 #: frontend/src/apps/manage/pages/WebhookDeliveryPage.vue:75
-#: frontend/src/apps/public/pages/CalendarPage.vue:46
-#: frontend/src/apps/public/pages/CalendarPage.vue:55
+#: frontend/src/apps/public/components/SuggestEventModal.vue:57
+#: frontend/src/apps/public/pages/CalendarPage.vue:49
+#: frontend/src/apps/public/pages/CalendarPage.vue:58
 #: frontend/src/apps/public/pages/EventActionsPage.vue:30
 #: frontend/src/apps/public/pages/EventDatePage.vue:26
 #: frontend/src/apps/public/pages/EventDatesPage.vue:75
@@ -1853,22 +1998,26 @@ msgstr "Fehler"
 msgid "Error in the %s field - %s"
 msgstr "Fehler im Feld %s: %s"
 
+#: frontend/src/apps/manage/components/CalendarEntryRequestsList.vue:103
 #: frontend/src/apps/manage/components/EventDeleteModal.vue:20
 #: frontend/src/apps/manage/components/EventReferenceRequestsList.vue:98
 #: frontend/src/apps/manage/components/ReviewEventCards.vue:37
 #: frontend/src/apps/manage/pages/EventDeletePage.vue:13
 #: frontend/src/apps/manage/pages/EventEditPage.vue:66
-#: frontend/src/apps/manage/pages/EventEditPage.vue:223
+#: frontend/src/apps/manage/pages/EventEditPage.vue:266
 #: frontend/src/apps/manage/pages/IncomingEventReferencePage.vue:107
 #: frontend/src/apps/manage/pages/IncomingEventReferencesPage.vue:77
+#: frontend/src/apps/manage/pages/OutgoingCalendarEntryRequestPage.vue:88
 #: frontend/src/apps/manage/pages/OutgoingEventReferenceRequestPage.vue:55
 #: frontend/src/apps/manage/pages/OutgoingEventReferencesPage.vue:47
 #: frontend/src/apps/public/components/EventDetailView.vue:98
+#: frontend/src/apps/public/components/SuggestEventModal.vue:75
+#: frontend/src/apps/public/components/SuggestEventModal.vue:80
 #: frontend/src/apps/public/pages/EventActionsPage.vue:46
 #: frontend/src/shared/customWidget.ts:152
 #: project/infrastructure/babel_extract.py:1
-#: project/presentation/bff/manage/event_forms.py:633
-#: project/presentation/bff/manage/events.py:455
+#: project/presentation/bff/manage/event_forms.py:699
+#: project/presentation/bff/manage/events.py:459
 #: project/presentation/web/views/manage_admin_unit/event/shells.py:20
 #: project/presentation/web/views/manage_admin_unit/event/shells.py:31
 #: project/presentation/web/views/manage_admin_unit/event/shells.py:42
@@ -1882,7 +2031,7 @@ msgid "Event %(name)s with parameter %(parameter)s"
 msgstr "Event %(name)s mit Parameter %(parameter)s"
 
 #: frontend/src/apps/manage/components/ReviewEventCards.vue:231
-#: frontend/src/apps/public/components/EventDetailView.vue:371
+#: frontend/src/apps/public/components/EventDetailView.vue:400
 #: frontend/src/apps/public/pages/EventDatesPage.vue:198
 #: project/presentation/web/views/event_date.py:24
 msgid "Event Dates"
@@ -1898,7 +2047,7 @@ msgstr "Planungsassistent"
 msgid "Event Type"
 msgstr "Ereignistyp"
 
-#: project/application/services/abstract_email_service.py:84
+#: project/application/services/abstract_email_service.py:91
 msgid "Event added to calendar"
 msgstr "Veranstaltung zu Kalender hinzugefügt"
 
@@ -1935,7 +2084,7 @@ msgstr "Termin-Definition"
 msgid "Event date definitions"
 msgstr "Termin-Definitionen"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:254
+#: frontend/src/apps/manage/pages/EventEditPage.vue:297
 #: frontend/src/apps/manage/pages/ManageEventsPage.vue:99
 #: frontend/src/apps/manage/pages/ManageEventsPage.vue:276
 #: project/infrastructure/babel_extract.py:1
@@ -1954,6 +2103,10 @@ msgstr "Veranstaltungsexpert:in"
 #: frontend/src/apps/public/components/EventDateCard.vue:100
 msgid "Event image"
 msgstr "Veranstaltungsbild"
+
+#: project/application/services/abstract_email_service.py:88
+msgid "Event in your calendar changed"
+msgstr "Veranstaltung in deinem Kalender geändert"
 
 #: frontend/src/shared/customWidget.ts:155
 msgid "Event info"
@@ -2011,20 +2164,24 @@ msgstr "Empfehlungsanfragen"
 msgid "Event references"
 msgstr "Empfehlungen"
 
-#: project/application/services/abstract_email_service.py:87
+#: project/application/services/abstract_email_service.py:94
 msgid "Event removed from calendar"
 msgstr "Veranstaltung aus Kalender entfernt"
 
-#: project/application/services/abstract_email_service.py:106
-#: project/application/services/abstract_email_service.py:112
+#: project/application/services/abstract_email_service.py:113
+#: project/application/services/abstract_email_service.py:119
 msgid "Event review status updated"
 msgstr "Prüfungsstatus aktualisiert"
 
-#: project/presentation/bff/manage/event_forms.py:567
+#: project/presentation/bff/manage/request_reviews.py:605
+msgid "Event successfully added to the calendar"
+msgstr "Veranstaltung erfolgreich in den Kalender aufgenommen"
+
+#: project/presentation/bff/manage/event_forms.py:625
 msgid "Event successfully planned"
 msgstr "Veranstaltung erfolgreich geplant"
 
-#: project/presentation/bff/manage/event_forms.py:562
+#: project/presentation/bff/manage/event_forms.py:620
 msgid "Event successfully published"
 msgstr "Veranstaltung erfolgreich veröffentlicht"
 
@@ -2050,7 +2207,7 @@ msgstr "Event-Warnungszeichen"
 msgid "EventAttendanceMode.mixed"
 msgstr "Präsenzveranstaltung und online"
 
-#: project/presentation/bff/manage/event_forms.py:139
+#: project/presentation/bff/manage/event_forms.py:148
 msgid "EventAttendanceMode.offline"
 msgstr "Präsenzveranstaltung"
 
@@ -2067,27 +2224,27 @@ msgstr "Entwurf"
 msgid "EventPublicStatus.planned"
 msgstr "In Planung"
 
-#: project/presentation/bff/manage/event_forms.py:140
+#: project/presentation/bff/manage/event_forms.py:149
 msgid "EventPublicStatus.published"
 msgstr "Veröffentlicht"
 
-#: project/presentation/bff/manage/request_reviews.py:68
+#: project/presentation/bff/manage/request_reviews.py:77
 msgid "EventReferenceRequestRejectionReason.duplicate"
 msgstr "Duplikat"
 
-#: project/presentation/bff/manage/request_reviews.py:80
+#: project/presentation/bff/manage/request_reviews.py:89
 msgid "EventReferenceRequestRejectionReason.illegal"
 msgstr "Unzulässig"
 
-#: project/presentation/bff/manage/request_reviews.py:76
+#: project/presentation/bff/manage/request_reviews.py:85
 msgid "EventReferenceRequestRejectionReason.irrelevant"
 msgstr "Nicht relevant"
 
-#: project/presentation/bff/manage/request_reviews.py:65
+#: project/presentation/bff/manage/request_reviews.py:74
 msgid "EventReferenceRequestRejectionReason.noreason"
 msgstr "Ohne Grund"
 
-#: project/presentation/bff/manage/request_reviews.py:72
+#: project/presentation/bff/manage/request_reviews.py:81
 msgid "EventReferenceRequestRejectionReason.untrustworthy"
 msgstr "Unseriös"
 
@@ -2139,19 +2296,19 @@ msgstr "Verschoben"
 msgid "EventStatus.rescheduled"
 msgstr "Neu angesetzt"
 
-#: project/presentation/bff/manage/event_forms.py:141
+#: project/presentation/bff/manage/event_forms.py:150
 msgid "EventStatus.scheduled"
 msgstr "Geplant"
 
-#: project/presentation/bff/manage/event_forms.py:142
+#: project/presentation/bff/manage/event_forms.py:151
 msgid "EventTargetGroupOrigin.both"
 msgstr "Für Touristen und Einwohner"
 
-#: project/presentation/bff/manage/event_forms.py:143
+#: project/presentation/bff/manage/event_forms.py:152
 msgid "EventTargetGroupOrigin.resident"
 msgstr "Hauptsächlich für Einwohner"
 
-#: project/presentation/bff/manage/event_forms.py:144
+#: project/presentation/bff/manage/event_forms.py:153
 msgid "EventTargetGroupOrigin.tourist"
 msgstr "Hauptsächlich für Touristen"
 
@@ -2256,7 +2413,7 @@ msgid "Event_Tour"
 msgstr "Führung"
 
 #: frontend/src/apps/manage/pages/EventDeletePage.vue:27
-#: frontend/src/apps/manage/pages/EventEditPage.vue:216
+#: frontend/src/apps/manage/pages/EventEditPage.vue:259
 #: frontend/src/apps/manage/pages/ManageEventsPage.vue:207
 #: frontend/src/apps/public/pages/OrganizationPage.vue:150
 #: frontend/src/apps/public/pages/OrganizerPage.vue:95
@@ -2311,7 +2468,7 @@ msgid "Exclude recurring events"
 msgstr "Serientermine nicht anzeigen"
 
 #: frontend/src/apps/manage/components/ReviewEventCards.vue:135
-#: frontend/src/apps/manage/pages/EventEditPage.vue:539
+#: frontend/src/apps/manage/pages/EventEditPage.vue:582
 #: frontend/src/apps/public/components/EventDetailView.vue:155
 msgid "Expected number of participants"
 msgstr "Erwartete Teilnehmerzahl"
@@ -2326,7 +2483,7 @@ msgstr "Läuft ab"
 
 #: frontend/src/apps/manage/pages/OrganizationExportPage.vue:47
 #: project/presentation/shared/permissions.py:144
-#: project/presentation/web/templates/_managebar.html:87
+#: project/presentation/web/templates/_managebar.html:100
 #: project/presentation/web/views/manage.py:148
 msgid "Export"
 msgstr "Export"
@@ -2478,6 +2635,29 @@ msgstr ""
 "Veranstaltungsseiten, die du über die "
 "%(search_open)sSuche%(search_close)s finden kannst."
 
+#: frontend/src/apps/manage/components/CalendarEntryRequestsList.vue:91
+#, python-format
+msgid ""
+"Here you can find your requests for calendars of other organizations. To "
+"ask for a calendar entry, select "
+"%(request_open)s%(request_title)s%(request_close)s on one of your event "
+"pages that you can find through the "
+"%(search_open)ssearch%(search_close)s."
+msgstr ""
+"Hier findest du deine Anfragen für Kalender anderer Organisationen. Um "
+"einen Kalendereintrag anzufragen, wähle "
+"%(request_open)s%(request_title)s%(request_close)s auf einer deiner "
+"Veranstaltungsseiten, die du über die "
+"%(search_open)sSuche%(search_close)s findest."
+
+#: frontend/src/apps/manage/components/CalendarEntryRequestsList.vue:88
+msgid ""
+"Here you will find requests from other organizations asking you to add "
+"one of their events to one of your calendars."
+msgstr ""
+"Hier findest du Anfragen anderer Organisationen, eine ihrer "
+"Veranstaltungen in einen deiner Kalender aufzunehmen."
+
 #: frontend/src/apps/manage/components/EventReferenceRequestsList.vue:83
 msgid ""
 "Here you will find requests from other organizations asking you to "
@@ -2527,8 +2707,8 @@ msgstr "ID"
 msgid "ID of the organization"
 msgstr "ID der Organisation"
 
-#: project/presentation/bff/manage/request_reviews.py:308
-#: project/presentation/bff/manage/request_reviews.py:438
+#: project/presentation/bff/manage/request_reviews.py:336
+#: project/presentation/bff/manage/request_reviews.py:466
 #, python-format
 msgid ""
 "If all upcoming reference requests of %(admin_unit_name)s should be "
@@ -2599,19 +2779,19 @@ msgstr ""
 "Wenn gesetzt, können nicht verifizierte Organisationen um eine "
 "Verifizierung bitten."
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:444
+#: frontend/src/apps/manage/pages/EventEditPage.vue:487
 msgid "If the event is accessible for free."
 msgstr "Wenn die Veranstaltung kostenlos zugänglich ist."
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:482
+#: frontend/src/apps/manage/pages/EventEditPage.vue:525
 msgid "If the event is booked up or sold out."
 msgstr "Wenn die Veranstaltung ausgebucht oder ausverkauft ist."
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:518
+#: frontend/src/apps/manage/pages/EventEditPage.vue:561
 msgid "If the event is particularly suitable for children."
 msgstr "Wenn die Veranstaltung besonders für Kinder geeignet ist."
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:451
+#: frontend/src/apps/manage/pages/EventEditPage.vue:494
 msgid "If the participants needs to register for the event."
 msgstr "Wenn sich die Teilnehmer für die Veranstaltung anmelden müssen."
 
@@ -2631,18 +2811,26 @@ msgstr "Einschließen"
 msgid "Include references"
 msgstr "Empfehlungen einbeziehen"
 
+#: frontend/src/apps/manage/components/CalendarEntryRequestsList.vue:82
+#: frontend/src/apps/manage/pages/CalendarEntryRequestReviewPage.vue:75
+#: project/presentation/shared/permissions.py:145
+#: project/presentation/web/templates/_managebar.html:32
+#: project/presentation/web/views/manage_admin_unit/incoming_calendar_entry_request/shells.py:24
+msgid "Incoming calendar requests"
+msgstr "Eingehende Kalenderanfragen"
+
 #: frontend/src/apps/manage/components/EventReferenceRatingModal.vue:63
 #: frontend/src/apps/manage/pages/IncomingEventReferencePage.vue:42
 #: frontend/src/apps/manage/pages/IncomingEventReferencesPage.vue:53
-#: frontend/src/apps/manage/pages/ManageEventsPage.vue:377
+#: frontend/src/apps/manage/pages/ManageEventsPage.vue:384
 #: project/presentation/bff/manage/event_references.py:122
 msgid "Incoming reference"
 msgstr "Eingehende Empfehlung"
 
 #: frontend/src/apps/manage/components/EventReferenceRequestsList.vue:77
 #: frontend/src/apps/manage/pages/EventReferenceRequestReviewPage.vue:89
-#: project/presentation/shared/permissions.py:150
-#: project/presentation/web/templates/_managebar.html:41
+#: project/presentation/shared/permissions.py:151
+#: project/presentation/web/templates/_managebar.html:54
 #: project/presentation/web/views/manage_admin_unit/incoming_event_reference_request/shells.py:24
 msgid "Incoming reference requests"
 msgstr "Eingehende Empfehlungsanfragen"
@@ -2653,16 +2841,20 @@ msgstr "Eingehende Empfehlungsanfragen erlauben"
 
 #: frontend/src/apps/manage/pages/IncomingEventReferencePage.vue:91
 #: frontend/src/apps/manage/pages/IncomingEventReferencesPage.vue:128
-#: project/presentation/shared/permissions.py:152
-#: project/presentation/web/templates/_managebar.html:38
+#: project/presentation/shared/permissions.py:153
+#: project/presentation/web/templates/_managebar.html:51
 #: project/presentation/web/views/manage_admin_unit/incoming_event_reference/shells.py:17
 msgid "Incoming references"
 msgstr "Eingehende Empfehlungen"
 
+#: frontend/src/apps/manage/pages/CalendarEditPage.vue:177
+msgid "Incoming requests"
+msgstr "Eingehende Anfragen"
+
 #: frontend/src/apps/manage/pages/IncomingVerificationRequestsPage.vue:91
 #: frontend/src/apps/manage/pages/OrganizationVerificationRequestReviewPage.vue:81
-#: project/presentation/shared/permissions.py:147
-#: project/presentation/web/templates/_managebar.html:74
+#: project/presentation/shared/permissions.py:148
+#: project/presentation/web/templates/_managebar.html:87
 #: project/presentation/web/views/manage_admin_unit/incoming_verification_request/shells.py:26
 msgid "Incoming verification requests"
 msgstr "Eingehende Verifizierungsanfragen"
@@ -2693,7 +2885,7 @@ msgid "Installation"
 msgstr "Installation"
 
 #: frontend/src/apps/manage/components/ManageEventSearchForm.vue:221
-#: frontend/src/apps/manage/pages/EventEditPage.vue:596
+#: frontend/src/apps/manage/pages/EventEditPage.vue:639
 #: frontend/src/apps/manage/pages/ManageEventsPage.vue:105
 #: frontend/src/apps/public/components/EventDetailView.vue:158
 msgid "Internal tags"
@@ -2722,8 +2914,8 @@ msgstr "Ungültiger Ort."
 msgid "Invalid postal code(s)"
 msgstr "Ungültige Postleitzahl(en)"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:588
-#: frontend/src/apps/manage/pages/EventEditPage.vue:607
+#: frontend/src/apps/manage/pages/EventEditPage.vue:631
+#: frontend/src/apps/manage/pages/EventEditPage.vue:650
 msgid "Invalid tag(s)"
 msgstr "Ungültige Stichworte"
 
@@ -2776,13 +2968,13 @@ msgstr ""
 msgid "Keyword"
 msgstr "Suche"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:598
+#: frontend/src/apps/manage/pages/EventEditPage.vue:641
 msgid "Keywords for internal use. These will not be published."
 msgstr "Stichworte für den internen Gebrauch. Diese werden nicht veröffentlicht."
 
 #: frontend/src/apps/manage/components/ReviewEventCards.vue:99
 #: frontend/src/apps/manage/components/ReviewEventCards.vue:100
-#: frontend/src/apps/manage/pages/EventEditPage.vue:516
+#: frontend/src/apps/manage/pages/EventEditPage.vue:559
 #: frontend/src/apps/public/components/EventDetailView.vue:128
 #: frontend/src/apps/public/components/EventDetailView.vue:129
 msgid "Kid friendly"
@@ -2887,7 +3079,7 @@ msgstr "Linkfarbe"
 #: frontend/src/apps/manage/components/EventOrganizerFormFields.vue:44
 #: frontend/src/apps/manage/components/EventPlaceFormFields.vue:149
 #: frontend/src/apps/manage/components/OrganizationFormFields.vue:176
-#: frontend/src/apps/manage/pages/EventEditPage.vue:615
+#: frontend/src/apps/manage/pages/EventEditPage.vue:658
 #: frontend/src/apps/manage/pages/EventOrganizersPage.vue:97
 msgid "Link URL"
 msgstr "Link URL"
@@ -2905,7 +3097,7 @@ msgstr "Link kopiert"
 msgid "List"
 msgstr "Liste"
 
-#: frontend/src/apps/public/pages/EventActionsPage.vue:110
+#: frontend/src/apps/public/pages/EventActionsPage.vue:133
 #, python-format
 msgid "List all events of %(admin_unit_name)s"
 msgstr "Zeige alle Veranstaltungen von %(admin_unit_name)s"
@@ -2953,7 +3145,7 @@ msgstr "Mails erfolgreich gesendet"
 
 #: frontend/src/apps/admin/pages/OrganizationUpdatePage.vue:154
 #: frontend/src/apps/admin/pages/OrganizationsPage.vue:135
-#: frontend/src/apps/public/pages/CalendarPage.vue:115
+#: frontend/src/apps/public/pages/CalendarPage.vue:127
 #: project/presentation/web/templates/home.html:26
 #: project/presentation/web/views/flask_admin.py:143
 msgid "Manage"
@@ -2973,7 +3165,7 @@ msgid "Max. height"
 msgstr "Max. Höhe"
 
 #: frontend/src/apps/manage/pages/OrganizationVerificationRequestReviewPage.vue:129
-#: project/presentation/web/templates/_managebar.html:65
+#: project/presentation/web/templates/_managebar.html:78
 msgid "Members"
 msgstr "Mitglieder"
 
@@ -3004,10 +3196,10 @@ msgstr "Monat"
 msgid "Monthly"
 msgstr "Monatlich"
 
-#: frontend/src/apps/manage/components/ManageEventDateModal.vue:133
+#: frontend/src/apps/manage/components/ManageEventDateModal.vue:140
 #: frontend/src/apps/manage/components/RecurrenceRuleModal.vue:430
-#: frontend/src/apps/manage/pages/ManageEventsPage.vue:342
-#: frontend/src/apps/public/components/EventMenu.vue:56
+#: frontend/src/apps/manage/pages/ManageEventsPage.vue:349
+#: frontend/src/apps/public/components/EventMenu.vue:66
 msgid "More"
 msgstr "Mehr"
 
@@ -3022,14 +3214,14 @@ msgstr "Weitere Filter"
 #: frontend/src/apps/manage/components/EventPlaceFormFields.vue:104
 #: frontend/src/apps/manage/pages/AppPage.vue:220
 #: frontend/src/apps/manage/pages/AppsPage.vue:119
-#: frontend/src/apps/manage/pages/CalendarEditPage.vue:139
+#: frontend/src/apps/manage/pages/CalendarEditPage.vue:147
 #: frontend/src/apps/manage/pages/CalendarsPage.vue:90
 #: frontend/src/apps/manage/pages/CalendarsPage.vue:149
 #: frontend/src/apps/manage/pages/CalendarsPage.vue:198
 #: frontend/src/apps/manage/pages/CustomWidgetEditPage.vue:139
 #: frontend/src/apps/manage/pages/CustomWidgetEditPage.vue:143
 #: frontend/src/apps/manage/pages/CustomWidgetsPage.vue:40
-#: frontend/src/apps/manage/pages/EventEditPage.vue:226
+#: frontend/src/apps/manage/pages/EventEditPage.vue:269
 #: frontend/src/apps/manage/pages/EventOrganizersPage.vue:93
 #: frontend/src/apps/manage/pages/EventOrganizersPage.vue:153
 #: frontend/src/apps/manage/pages/EventOrganizersPage.vue:202
@@ -3057,6 +3249,7 @@ msgstr "Weitere Filter"
 #: project/presentation/bff/manage/api_keys.py:211
 #: project/presentation/bff/user/api_keys.py:155
 #: project/presentation/web/templates/_macros.html:171
+#: project/templates/email/calendar_event_changed_notice.txt:11
 #: project/templates/email/referenced_event_changed_notice.txt:11
 msgid "Name"
 msgstr "Name"
@@ -3075,16 +3268,20 @@ msgstr "Name der Organisation"
 msgid "Never"
 msgstr "Niemals"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:347
-#: frontend/src/apps/manage/pages/EventEditPage.vue:411
+#: frontend/src/apps/manage/pages/EventEditPage.vue:390
+#: frontend/src/apps/manage/pages/EventEditPage.vue:454
 msgid "New"
 msgstr "Neu"
 
-#: project/application/services/abstract_email_service.py:89
+#: project/application/services/abstract_email_service.py:83
+msgid "New calendar request"
+msgstr "Neue Kalenderanfrage"
+
+#: project/application/services/abstract_email_service.py:96
 msgid "New event report"
 msgstr "Neue Meldung zu einer Veranstaltung"
 
-#: project/application/services/abstract_email_service.py:111
+#: project/application/services/abstract_email_service.py:118
 msgid "New event review"
 msgstr "Neue Veranstaltung zu prüfen"
 
@@ -3096,15 +3293,15 @@ msgstr "Name der neuen Organisation"
 msgid "New permissions"
 msgstr ""
 
-#: project/application/services/abstract_email_service.py:102
+#: project/application/services/abstract_email_service.py:109
 msgid "New reference automatically verified"
 msgstr "Neue automatisch verifizierte Empfehlung"
 
-#: project/application/services/abstract_email_service.py:104
+#: project/application/services/abstract_email_service.py:111
 msgid "New reference request"
 msgstr "Neue Empfehlungsanfrage"
 
-#: project/application/services/abstract_email_service.py:118
+#: project/application/services/abstract_email_service.py:125
 msgid "New verification request"
 msgstr "Neue Verifizierungsanfrage"
 
@@ -3118,7 +3315,7 @@ msgstr "Neuste zuerst"
 msgid "Newsletter"
 msgstr "Newsletter"
 
-#: project/application/services/abstract_email_service.py:91
+#: project/application/services/abstract_email_service.py:98
 #, python-format
 msgid "Newsletter from %(site_name)s"
 msgstr "Newsletter von %(site_name)s"
@@ -3166,7 +3363,7 @@ msgstr ""
 msgid "No results"
 msgstr "Keine Ergebnisse"
 
-#: frontend/src/apps/public/pages/CalendarPage.vue:136
+#: frontend/src/apps/public/pages/CalendarPage.vue:154
 msgid "No upcoming events in this calendar"
 msgstr "Keine bevorstehenden Veranstaltungen in diesem Kalender"
 
@@ -3176,8 +3373,8 @@ msgstr "Keine Widgets gefunden"
 
 #: project/presentation/bff/admin/mail.py:122
 #: project/presentation/bff/admin/users.py:87
-#: project/presentation/bff/manage/event_forms.py:327
-#: project/presentation/bff/manage/event_forms.py:668
+#: project/presentation/bff/manage/event_forms.py:377
+#: project/presentation/bff/manage/event_forms.py:734
 #: project/presentation/bff/manage/members.py:53
 msgid "Not a valid choice"
 msgstr "Keine gültige Auswahl"
@@ -3196,6 +3393,8 @@ msgstr "Nicht empfohlen"
 #: project/presentation/web/templates/_macros.html:149
 #: project/presentation/web/templates/_macros.html:153
 #: project/presentation/web/templates/_macros.html:162
+#: project/templates/email/calendar_event_changed_notice.txt:31
+#: project/templates/email/calendar_event_changed_notice.txt:35
 #: project/templates/email/referenced_event_changed_notice.txt:31
 #: project/templates/email/referenced_event_changed_notice.txt:35
 msgid "Not specified"
@@ -3261,7 +3460,7 @@ msgstr "OAuth2 Client"
 #: frontend/src/apps/user/pages/OAuth2ClientsPage.vue:32
 #: frontend/src/apps/user/pages/ProfilePage.vue:105
 #: project/infrastructure/babel_extract.py:1
-#: project/presentation/shared/permissions.py:171
+#: project/presentation/shared/permissions.py:173
 #: project/presentation/web/views/manage_admin_unit/oauth2_client/shells.py:17
 #: project/presentation/web/views/user_blueprint/shells.py:150
 msgid "OAuth2 clients"
@@ -3300,7 +3499,11 @@ msgstr "OK"
 msgid "Only published events can be referenced"
 msgstr "Nur veröffentlichte Veranstaltungen können empfohlen werden"
 
-#: project/application/command_handlers/calendar_utils.py:41
+#: project/application/command_handlers/request_calendar_entry_handler.py:31
+msgid "Only published events can be requested"
+msgstr "Nur veröffentlichte Veranstaltungen können angefragt werden"
+
+#: project/application/command_handlers/calendar_utils.py:48
 msgid "Only published events of other organizations can be added to a calendar"
 msgstr ""
 "Nur veröffentlichte Veranstaltungen anderer Organisationen können zu "
@@ -3310,6 +3513,7 @@ msgstr ""
 msgid "Open search"
 msgstr "Suche öffnen"
 
+#: frontend/src/apps/manage/components/CalendarEntryRequestsList.vue:106
 #: frontend/src/apps/manage/components/EventReferenceRequestsList.vue:100
 #: frontend/src/apps/manage/components/ReviewEventCards.vue:206
 #: frontend/src/apps/manage/pages/IncomingEventReferencesPage.vue:78
@@ -3319,6 +3523,7 @@ msgstr "Suche öffnen"
 #: frontend/src/apps/manage/pages/OrganizationRelationEditPage.vue:151
 #: frontend/src/apps/manage/pages/OrganizationRelationsPage.vue:115
 #: frontend/src/apps/manage/pages/OrganizationVerificationRequestReviewPage.vue:93
+#: frontend/src/apps/manage/pages/OutgoingCalendarEntryRequestPage.vue:104
 #: frontend/src/apps/manage/pages/OutgoingEventReferenceRequestPage.vue:67
 #: frontend/src/apps/manage/pages/OutgoingEventReferencesPage.vue:48
 #: frontend/src/apps/manage/pages/OutgoingVerificationRequestPage.vue:82
@@ -3335,13 +3540,14 @@ msgstr "Suche öffnen"
 #: project/presentation/web/forms/reference.py:13
 #: project/presentation/web/ical.py:65
 #: project/presentation/web/templates/_macros.html:137
-#: project/presentation/web/templates/_managebar.html:51
+#: project/presentation/web/templates/_managebar.html:64
 #: project/presentation/web/views/manage_admin_unit/admin_unit/shells.py:41
+#: project/templates/email/calendar_event_changed_notice.txt:6
 #: project/templates/email/referenced_event_changed_notice.txt:6
 msgid "Organization"
 msgstr "Organisation"
 
-#: project/application/services/abstract_email_service.py:93
+#: project/application/services/abstract_email_service.py:100
 msgid "Organization deletion requested"
 msgstr "Löschung der Organisation beantragt"
 
@@ -3355,7 +3561,7 @@ msgstr "Löschung der Organisation beantragt"
 msgid "Organization invitation"
 msgstr "Organisationseinladung"
 
-#: project/application/services/abstract_email_service.py:96
+#: project/application/services/abstract_email_service.py:103
 msgid "Organization invitation accepted"
 msgstr "Organisationseinladung akzeptiert"
 
@@ -3366,9 +3572,9 @@ msgstr "Organisationseinladung akzeptiert"
 #: frontend/src/apps/user/pages/OrganizationInvitationsPage.vue:39
 #: frontend/src/apps/user/pages/ProfilePage.vue:95
 #: project/infrastructure/babel_extract.py:1
-#: project/presentation/shared/permissions.py:153
-#: project/presentation/shared/permissions.py:176
-#: project/presentation/web/templates/_managebar.html:82
+#: project/presentation/shared/permissions.py:154
+#: project/presentation/shared/permissions.py:178
+#: project/presentation/web/templates/_managebar.html:95
 #: project/presentation/web/views/manage_admin_unit/organization_invitation/shells.py:17
 #: project/presentation/web/views/user_blueprint/shells.py:286
 msgid "Organization invitations"
@@ -3397,8 +3603,8 @@ msgstr "Mitgliedschaftseinladung"
 #: frontend/src/apps/user/pages/MemberInvitationsPage.vue:32
 #: frontend/src/apps/user/pages/ProfilePage.vue:88
 #: project/infrastructure/babel_extract.py:1
-#: project/presentation/shared/permissions.py:155
-#: project/presentation/web/templates/_managebar.html:66
+#: project/presentation/shared/permissions.py:156
+#: project/presentation/web/templates/_managebar.html:79
 #: project/presentation/web/views/manage_admin_unit/member_invitation/shells.py:15
 #: project/presentation/web/views/user_blueprint/shells.py:262
 msgid "Organization member invitations"
@@ -3414,12 +3620,12 @@ msgstr "Rollen"
 
 #: frontend/src/apps/manage/pages/MembersPage.vue:83
 #: project/infrastructure/babel_extract.py:1
-#: project/presentation/shared/permissions.py:157
+#: project/presentation/shared/permissions.py:158
 #: project/presentation/web/views/manage_admin_unit/member/shells.py:15
 msgid "Organization members"
 msgstr "Mitglieder"
 
-#: project/presentation/shared/permissions.py:175
+#: project/presentation/shared/permissions.py:177
 msgid "Organization memberships"
 msgstr ""
 
@@ -3449,7 +3655,7 @@ msgstr "Organisation erfolgreich verlassen"
 msgid "Organization successfully updated"
 msgstr "Organisation erfolgreich aktualisiert"
 
-#: project/presentation/bff/manage/request_reviews.py:473
+#: project/presentation/bff/manage/request_reviews.py:501
 msgid "Organization successfully verified"
 msgstr "Organisation erfolgreich verifiziert"
 
@@ -3496,20 +3702,22 @@ msgstr ""
 
 #: frontend/src/apps/manage/components/ManageEventSearchForm.vue:234
 #: frontend/src/apps/manage/components/ReviewEventCards.vue:186
-#: frontend/src/apps/manage/pages/EventEditPage.vue:310
-#: frontend/src/apps/manage/pages/EventEditPage.vue:313
+#: frontend/src/apps/manage/pages/EventEditPage.vue:353
+#: frontend/src/apps/manage/pages/EventEditPage.vue:356
 #: frontend/src/apps/manage/pages/ManageEventsPage.vue:101
 #: frontend/src/apps/public/components/EventDateSearchForm.vue:163
 #: frontend/src/apps/public/components/EventDetailView.vue:231
 #: project/presentation/web/ical.py:60
 #: project/presentation/web/templates/_macros.html:138
 #: project/presentation/web/templates/_macros.html:183
+#: project/templates/email/calendar_event_changed_notice.txt:7
+#: project/templates/email/calendar_event_changed_notice.txt:23
 #: project/templates/email/referenced_event_changed_notice.txt:7
 #: project/templates/email/referenced_event_changed_notice.txt:23
 msgid "Organizer"
 msgstr "Veranstalter"
 
-#: project/presentation/web/templates/_managebar.html:62
+#: project/presentation/web/templates/_managebar.html:75
 msgid "Organizers"
 msgstr "Veranstalter"
 
@@ -3524,6 +3732,21 @@ msgstr "Anderer Kalender"
 msgid "Other organization"
 msgstr "Andere Organisation"
 
+#: frontend/src/apps/manage/pages/CalendarEditPage.vue:182
+msgid "Other organizations can ask you to add their events to this calendar."
+msgstr ""
+"Andere Organisationen können dich bitten, ihre Veranstaltungen in diesen "
+"Kalender aufzunehmen."
+
+#: frontend/src/apps/manage/components/CalendarEntryRequestsList.vue:82
+#: frontend/src/apps/manage/pages/CalendarEntryRequestCreatePage.vue:117
+#: frontend/src/apps/manage/pages/OutgoingCalendarEntryRequestPage.vue:76
+#: project/presentation/shared/permissions.py:160
+#: project/presentation/web/templates/_managebar.html:39
+#: project/presentation/web/views/manage_admin_unit/outgoing_calendar_entry_request/shells.py:24
+msgid "Outgoing calendar requests"
+msgstr "Ausgehende Kalenderanfragen"
+
 #: frontend/src/apps/manage/pages/OrganizationRelationEditPage.vue:34
 #: frontend/src/apps/manage/pages/OrganizationRelationsPage.vue:98
 #: project/presentation/bff/manage/outgoing_relations.py:214
@@ -3536,7 +3759,7 @@ msgstr "Ausgehende Organisationsbeziehung"
 
 #: frontend/src/apps/manage/pages/OrganizationRelationEditPage.vue:137
 #: frontend/src/apps/manage/pages/OrganizationRelationsPage.vue:144
-#: project/presentation/shared/permissions.py:168
+#: project/presentation/shared/permissions.py:170
 #: project/presentation/web/views/manage_admin_unit/outgoing_organization_relation/shells.py:17
 msgid "Outgoing organization relations"
 msgstr "Ausgehende Organisationsbeziehungen"
@@ -3544,23 +3767,23 @@ msgstr "Ausgehende Organisationsbeziehungen"
 #: frontend/src/apps/manage/components/EventReferenceRequestsList.vue:77
 #: frontend/src/apps/manage/pages/EventReferenceRequestCreatePage.vue:115
 #: frontend/src/apps/manage/pages/OutgoingEventReferenceRequestPage.vue:43
-#: project/presentation/shared/permissions.py:164
-#: project/presentation/web/templates/_managebar.html:46
+#: project/presentation/shared/permissions.py:166
+#: project/presentation/web/templates/_managebar.html:59
 #: project/presentation/web/views/manage_admin_unit/outgoing_event_reference_request/shells.py:24
 msgid "Outgoing reference requests"
 msgstr "Ausgehende Empfehlungsanfragen"
 
 #: frontend/src/apps/manage/pages/OutgoingEventReferencesPage.vue:61
-#: project/presentation/shared/permissions.py:166
-#: project/presentation/web/templates/_managebar.html:39
+#: project/presentation/shared/permissions.py:168
+#: project/presentation/web/templates/_managebar.html:52
 #: project/presentation/web/views/manage_admin_unit/outgoing_event_reference/shells.py:15
 msgid "Outgoing references"
 msgstr "Ausgehende Empfehlungen"
 
 #: frontend/src/apps/manage/pages/OutgoingVerificationRequestPage.vue:68
 #: frontend/src/apps/manage/pages/OutgoingVerificationRequestsPage.vue:100
-#: project/presentation/shared/permissions.py:161
-#: project/presentation/web/templates/_managebar.html:58
+#: project/presentation/shared/permissions.py:163
+#: project/presentation/web/templates/_managebar.html:71
 #: project/presentation/web/views/manage_admin_unit/outgoing_verification_request/shells.py:17
 msgid "Outgoing verification requests"
 msgstr "Ausgehende Verifizierungsanfragen"
@@ -3635,20 +3858,20 @@ msgid "Phone"
 msgstr "Telefon"
 
 #: frontend/src/apps/manage/components/EventPlaceFormFields.vue:135
-#: frontend/src/apps/manage/pages/EventEditPage.vue:419
+#: frontend/src/apps/manage/pages/EventEditPage.vue:462
 #: frontend/src/apps/manage/pages/EventPlacesPage.vue:95
 #: frontend/src/apps/manage/pages/EventPlacesPage.vue:178
 #: frontend/src/apps/manage/pages/ManageEventsPage.vue:108
 #: frontend/src/apps/manage/pages/ManageEventsPage.vue:277
-#: frontend/src/apps/manage/pages/ManageEventsPage.vue:361
+#: frontend/src/apps/manage/pages/ManageEventsPage.vue:368
 msgid "Photo"
 msgstr "Foto"
 
 #: frontend/src/apps/manage/components/ManageEventSearchForm.vue:247
 #: frontend/src/apps/manage/components/ManageEventSearchForm.vue:253
 #: frontend/src/apps/manage/components/ReviewEventCards.vue:152
-#: frontend/src/apps/manage/pages/EventEditPage.vue:373
-#: frontend/src/apps/manage/pages/EventEditPage.vue:376
+#: frontend/src/apps/manage/pages/EventEditPage.vue:416
+#: frontend/src/apps/manage/pages/EventEditPage.vue:419
 #: frontend/src/apps/manage/pages/EventPlaceEditPage.vue:46
 #: frontend/src/apps/manage/pages/EventPlacesPage.vue:74
 #: frontend/src/apps/manage/pages/ManageEventsPage.vue:102
@@ -3660,6 +3883,7 @@ msgstr "Foto"
 #: project/presentation/web/templates/_macros.html:186
 #: project/presentation/web/views/manage_admin_unit/event_place/shells.py:25
 #: project/presentation/web/views/manage_admin_unit/event_place/shells.py:36
+#: project/templates/email/calendar_event_changed_notice.txt:26
 #: project/templates/email/referenced_event_changed_notice.txt:26
 msgid "Place"
 msgstr "Ort"
@@ -3668,13 +3892,13 @@ msgstr "Ort"
 #: frontend/src/apps/manage/pages/EventPlacesPage.vue:130
 #: project/infrastructure/babel_extract.py:1
 #: project/presentation/shared/permissions.py:142
-#: project/presentation/web/templates/_managebar.html:63
+#: project/presentation/web/templates/_managebar.html:76
 #: project/presentation/web/views/manage_admin_unit/event_place/shells.py:17
 msgid "Places"
 msgstr "Orte"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:289
-#: frontend/src/apps/manage/pages/EventEditPage.vue:723
+#: frontend/src/apps/manage/pages/EventEditPage.vue:332
+#: frontend/src/apps/manage/pages/EventEditPage.vue:803
 msgid "Planned events appear in the scheduling view, but not on public calendars."
 msgstr ""
 "Geplante Veranstaltungen werden in der Planungsansicht angezeigt, aber "
@@ -3705,11 +3929,11 @@ msgstr "Bitte gib eine gültige Uhrzeit zwischen 00:00 und 23:59 ein."
 msgid "Please note the key: %(key)s. It will only be displayed once."
 msgstr "Bitte notiere den Key: %(key)s. Er wird nur einmal angezeigt."
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:326
-#: frontend/src/apps/manage/pages/EventEditPage.vue:365
-#: frontend/src/apps/manage/pages/EventEditPage.vue:390
-#: frontend/src/apps/manage/pages/EventEditPage.vue:568
-#: frontend/src/apps/manage/pages/EventEditPage.vue:645
+#: frontend/src/apps/manage/pages/EventEditPage.vue:369
+#: frontend/src/apps/manage/pages/EventEditPage.vue:408
+#: frontend/src/apps/manage/pages/EventEditPage.vue:433
+#: frontend/src/apps/manage/pages/EventEditPage.vue:611
+#: frontend/src/apps/manage/pages/EventEditPage.vue:688
 #: frontend/src/shared/ImageField.vue:38
 msgid "Please select"
 msgstr "Bitte auswählen"
@@ -3745,7 +3969,7 @@ msgid "Previous"
 msgstr "Zurück"
 
 #: frontend/src/apps/manage/components/ReviewEventCards.vue:65
-#: frontend/src/apps/manage/pages/EventEditPage.vue:456
+#: frontend/src/apps/manage/pages/EventEditPage.vue:499
 #: frontend/src/apps/public/components/EventDetailView.vue:106
 msgid "Price info"
 msgstr "Preisinformation"
@@ -3771,16 +3995,20 @@ msgstr "Drucken-Button"
 msgid "Privacy"
 msgstr "Datenschutz"
 
-#: frontend/src/apps/manage/pages/CalendarEditPage.vue:156
-#: frontend/src/apps/manage/pages/CalendarEditPage.vue:165
+#: frontend/src/apps/manage/pages/CalendarEditPage.vue:164
+#: frontend/src/apps/manage/pages/CalendarEditPage.vue:173
 #: frontend/src/apps/manage/pages/CalendarsPage.vue:91
 #: frontend/src/apps/manage/pages/CalendarsPage.vue:174
-#: frontend/src/apps/public/pages/CalendarPage.vue:76
+#: frontend/src/apps/public/pages/CalendarPage.vue:79
 #: frontend/src/shared/CalendarPicker.vue:27
 msgid "Private"
 msgstr "Privat"
 
-#: frontend/src/apps/manage/pages/CalendarEditPage.vue:160
+#: frontend/src/apps/manage/pages/CalendarEditPage.vue:181
+msgid "Private calendars cannot receive requests."
+msgstr "Private Kalender können keine Anfragen empfangen."
+
+#: frontend/src/apps/manage/pages/CalendarEditPage.vue:168
 msgid ""
 "Private calendars have no public page and cannot be used as search filter"
 " by others."
@@ -3791,26 +4019,26 @@ msgstr ""
 #: frontend/src/apps/user/components/ProfileBreadcrumb.vue:14
 #: frontend/src/apps/user/pages/ProfilePage.vue:37
 #: project/presentation/web/jinja_filters.py:56
-#: project/presentation/web/templates/_managebar.html:94
+#: project/presentation/web/templates/_managebar.html:107
 #: project/presentation/web/views/user.py:17
 msgid "Profile"
 msgstr "Profil"
 
 #: frontend/src/apps/manage/components/ManageEventSearchForm.vue:298
-#: frontend/src/apps/manage/pages/EventEditPage.vue:287
+#: frontend/src/apps/manage/pages/EventEditPage.vue:330
 #: frontend/src/apps/manage/pages/ManageEventsPage.vue:107
 msgid "Public status"
 msgstr "Öffentlicher Status"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:735
+#: frontend/src/apps/manage/pages/EventEditPage.vue:815
 msgid "Publish event"
 msgstr "Veranstaltung veröffentlichen"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:674
+#: frontend/src/apps/manage/pages/EventEditPage.vue:717
 msgid "Put the event into calendars of your organization."
 msgstr "Nimm die Veranstaltung in Kalender deiner Organisation auf."
 
-#: frontend/src/apps/public/pages/EventActionsPage.vue:77
+#: frontend/src/apps/public/pages/EventActionsPage.vue:99
 msgid "Put this event into calendars of your organization."
 msgstr "Nimm diese Veranstaltung in Kalender deiner Organisation auf."
 
@@ -3825,8 +4053,8 @@ msgid "Rate limit"
 msgstr "Anfragelimit"
 
 #: frontend/src/apps/manage/components/EventReferenceRatingModal.vue:73
-#: frontend/src/apps/manage/pages/EventEditPage.vue:653
-#: frontend/src/apps/manage/pages/EventEditPage.vue:656
+#: frontend/src/apps/manage/pages/EventEditPage.vue:696
+#: frontend/src/apps/manage/pages/EventEditPage.vue:699
 #: frontend/src/apps/manage/pages/EventReferenceRequestReviewPage.vue:122
 #: frontend/src/apps/manage/pages/IncomingEventReferencePage.vue:111
 #: frontend/src/apps/public/components/EventDetailView.vue:103
@@ -3843,6 +4071,13 @@ msgstr "%(entity_display_name)s lesen"
 msgid "Recipient"
 msgstr "Empfänger"
 
+#: frontend/src/apps/public/pages/EventActionsPage.vue:71
+#: project/presentation/web/templates/event/reference.html:9
+msgid ""
+"Recommend this event. It will then also appear among your organization's "
+"events."
+msgstr "Empfiehl diese Veranstaltung. Sie erscheint dann auch bei den Veranstaltungen deiner Organisation."
+
 #: frontend/src/apps/manage/components/EventDateDefinitionFields.vue:156
 #: frontend/src/apps/manage/components/ManageEventSearchForm.vue:336
 #: frontend/src/apps/manage/components/RecurrenceRuleModal.vue:210
@@ -3851,6 +4086,9 @@ msgstr "Empfänger"
 #: frontend/src/apps/manage/pages/ManageEventsPage.vue:288
 #: project/presentation/web/templates/_macros.html:135
 #: project/presentation/web/templates/_macros.html:160
+#: project/templates/email/calendar_event_changed_notice.txt:5
+#: project/templates/email/calendar_event_changed_notice.txt:30
+#: project/templates/email/calendar_event_changed_notice.txt:34
 #: project/templates/email/referenced_event_changed_notice.txt:5
 #: project/templates/email/referenced_event_changed_notice.txt:30
 #: project/templates/email/referenced_event_changed_notice.txt:34
@@ -3864,15 +4102,15 @@ msgid "Redirect URIs"
 msgstr "Redirect URIs"
 
 #: frontend/src/apps/manage/components/ManageEventDateModal.vue:67
-#: frontend/src/apps/manage/pages/ManageEventsPage.vue:345
+#: frontend/src/apps/manage/pages/ManageEventsPage.vue:352
 msgid "Reference"
 msgstr "Empfehlung"
 
 #: frontend/src/apps/manage/pages/IncomingEventReferencesPage.vue:46
 #: frontend/src/apps/public/components/EventDateCard.vue:134
 #: frontend/src/apps/public/components/EventDetailView.vue:307
-#: frontend/src/apps/public/components/EventMenu.vue:50
-#: frontend/src/apps/public/pages/EventActionsPage.vue:64
+#: frontend/src/apps/public/components/EventMenu.vue:51
+#: frontend/src/apps/public/pages/EventActionsPage.vue:70
 msgid "Reference event"
 msgstr "Veranstaltung empfehlen"
 
@@ -3900,7 +4138,7 @@ msgstr ""
 "benachrichtigt, nachdem die andere Organisation die Veranstaltung geprüft"
 " hat."
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:690
+#: frontend/src/apps/manage/pages/EventEditPage.vue:733
 #: frontend/src/apps/manage/pages/ManageEventsPage.vue:110
 #: frontend/src/apps/manage/pages/ManageEventsPage.vue:279
 #: frontend/src/apps/public/components/EventDetailView.vue:314
@@ -3908,18 +4146,13 @@ msgid "Reference requests"
 msgstr "Empfehlungsanfragen"
 
 #: frontend/src/apps/public/pages/EventDatesPage.vue:149
-#: project/presentation/bff/manage/request_reviews.py:361
+#: project/presentation/bff/manage/request_reviews.py:389
 msgid "Reference successfully created"
 msgstr "Empfehlung erfolgreich erstellt"
 
 #: frontend/src/apps/public/pages/EventDatesPage.vue:160
 msgid "Reference successfully deleted"
 msgstr "Empfehlung erfolgreich gelöscht"
-
-#: frontend/src/apps/public/pages/EventActionsPage.vue:65
-#: project/presentation/web/templates/event/reference.html:9
-msgid "Reference this event on your organization's calendar."
-msgstr "Empfehle diese Veranstaltung im Kalender deiner Organisation."
 
 #: frontend/src/apps/public/components/EventDateCard.vue:141
 msgid "Referenced"
@@ -3929,17 +4162,18 @@ msgstr "Empfohlen"
 msgid "Referenced by"
 msgstr "Empfohlen von"
 
-#: project/application/services/abstract_email_service.py:109
+#: project/application/services/abstract_email_service.py:116
 msgid "Referenced event changed"
 msgstr "Empfohlene Veranstaltung wurde geändert"
 
 #: frontend/src/apps/manage/pages/ManageEventsPage.vue:109
 #: frontend/src/apps/manage/pages/ManageEventsPage.vue:278
-#: project/presentation/web/templates/_managebar.html:32
+#: frontend/src/apps/public/pages/EventActionsPage.vue:55
+#: project/presentation/web/templates/_managebar.html:45
 msgid "References"
 msgstr "Empfehlungen"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:693
+#: frontend/src/apps/manage/pages/EventEditPage.vue:736
 msgid "References are important for the visibility of your events."
 msgstr "Empfehlungen sind wichtig für die Sichtbarkeit deiner Veranstaltungen."
 
@@ -3954,11 +4188,15 @@ msgstr "Kostenlos registrieren"
 
 #: frontend/src/apps/manage/components/ReviewEventCards.vue:126
 #: frontend/src/apps/manage/components/ReviewEventCards.vue:127
-#: frontend/src/apps/manage/pages/EventEditPage.vue:449
+#: frontend/src/apps/manage/pages/EventEditPage.vue:492
 #: frontend/src/apps/public/components/EventDetailView.vue:146
 #: frontend/src/apps/public/components/EventDetailView.vue:147
 msgid "Registration required"
 msgstr "Anmeldung erforderlich"
+
+#: frontend/src/apps/manage/pages/CalendarEntryRequestReviewPage.vue:93
+msgid "Reject calendar request"
+msgstr "Anfrage ablehnen"
 
 #: frontend/src/apps/manage/pages/EventReferenceRequestReviewPage.vue:102
 msgid "Reject reference request"
@@ -3969,6 +4207,7 @@ msgid "Reject verification request"
 msgstr "Verifizierungsanfrage ablehnen"
 
 #: frontend/src/apps/manage/components/ReviewDecisionBar.vue:84
+#: frontend/src/apps/manage/pages/OutgoingCalendarEntryRequestPage.vue:101
 #: frontend/src/apps/manage/pages/OutgoingEventReferenceRequestPage.vue:64
 #: frontend/src/apps/manage/pages/OutgoingVerificationRequestPage.vue:89
 msgid "Rejection reason"
@@ -3979,7 +4218,7 @@ msgstr "Ablehnungsgrund"
 msgid "Relation to %(admin_unit_name)s"
 msgstr "Beziehung zu %(admin_unit_name)s"
 
-#: project/presentation/web/templates/_managebar.html:73
+#: project/presentation/web/templates/_managebar.html:86
 msgid "Relations"
 msgstr "Beziehungen"
 
@@ -4006,8 +4245,8 @@ msgstr "Postleitzahl entfernen"
 msgid "Remove recurrence"
 msgstr "Serie zurücksetzen"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:589
-#: frontend/src/apps/manage/pages/EventEditPage.vue:608
+#: frontend/src/apps/manage/pages/EventEditPage.vue:632
+#: frontend/src/apps/manage/pages/EventEditPage.vue:651
 msgid "Remove tag"
 msgstr "Stichwort entfernen"
 
@@ -4034,18 +4273,37 @@ msgstr "Veranstaltung melden"
 msgid "Request already verified"
 msgstr "Empfehlungsanfrage ist bereits verifiziert"
 
+#: frontend/src/apps/manage/components/CalendarEntryRequestsList.vue:95
+#: frontend/src/apps/manage/components/ManageEventDateModal.vue:133
+#: frontend/src/apps/manage/pages/ManageEventsPage.vue:338
+#: frontend/src/apps/public/components/EventDetailView.vue:361
+#: frontend/src/apps/public/components/EventMenu.vue:59
+#: frontend/src/apps/public/pages/EventActionsPage.vue:88
+msgid "Request calendar listing"
+msgstr "Kalenderaufnahme anfragen"
+
 #: frontend/src/apps/manage/pages/OrganizationDeletionPage.vue:24
 #: frontend/src/apps/user/pages/AccountDeletionPage.vue:21
 msgid "Request deletion"
 msgstr "Löschung beantragen"
+
+#: project/presentation/bff/manage/calendar_entry_requests.py:283
+#, python-format
+msgid ""
+"Request for the calendar %(calendar)s successfully created. You will be "
+"notified after the other organization reviews the event."
+msgstr ""
+"Anfrage für den Kalender %(calendar)s erfolgreich erstellt. Du wirst "
+"benachrichtigt, sobald die andere Organisation die Veranstaltung geprüft "
+"hat."
 
 #: frontend/src/apps/manage/components/EventReferenceRequestsList.vue:90
 #: frontend/src/apps/manage/components/ManageEventDateModal.vue:126
 #: frontend/src/apps/manage/pages/ManageEventsPage.vue:331
 #: frontend/src/apps/manage/pages/OutgoingEventReferencesPage.vue:39
 #: frontend/src/apps/public/components/EventDetailView.vue:332
-#: frontend/src/apps/public/components/EventMenu.vue:47
-#: frontend/src/apps/public/pages/EventActionsPage.vue:56
+#: frontend/src/apps/public/components/EventMenu.vue:48
+#: frontend/src/apps/public/pages/EventActionsPage.vue:62
 msgid "Request reference"
 msgstr "Empfehlung anfragen"
 
@@ -4057,7 +4315,8 @@ msgstr ""
 "Verifizierungsanfrage erfolgreich erstellt. Du wirst benachrichtigt, "
 "nachdem die andere Organisation die Anfrage geprüft hat."
 
-#: project/presentation/bff/manage/request_reviews.py:405
+#: project/presentation/bff/manage/request_reviews.py:433
+#: project/presentation/bff/manage/request_reviews.py:635
 msgid "Request successfully updated"
 msgstr "Empfehlungsanfrage erfolgreich aktualisiert"
 
@@ -4070,6 +4329,14 @@ msgstr "Verifizierung anfragen"
 #, python-format
 msgid "Request verification for organization \"%(name)s\""
 msgstr "Verifizierung für Organisation \"%(name)s\" anfragen"
+
+#: frontend/src/apps/manage/pages/CalendarEntryRequestReviewPage.vue:85
+msgid "Requested calendar"
+msgstr "Angefragter Kalender"
+
+#: frontend/src/apps/manage/pages/EventEditPage.vue:765
+msgid "Requests are only sent for published events."
+msgstr "Anfragen werden nur für veröffentlichte Veranstaltungen gesendet."
 
 #: frontend/src/apps/admin/components/ResetTosModal.vue:43
 #: frontend/src/apps/admin/pages/SettingsPage.vue:92
@@ -4095,23 +4362,29 @@ msgstr "Response types"
 msgid "Retry"
 msgstr "Erneut versuchen"
 
+#: frontend/src/apps/manage/pages/CalendarEntryRequestReviewPage.vue:25
 #: frontend/src/apps/manage/pages/EventReferenceRequestReviewPage.vue:28
 #: frontend/src/apps/manage/pages/OrganizationVerificationRequestReviewPage.vue:25
+#: project/presentation/web/views/manage_admin_unit/incoming_calendar_entry_request/shells.py:48
 #: project/presentation/web/views/manage_admin_unit/incoming_event_reference_request/shells.py:47
 #: project/presentation/web/views/manage_admin_unit/incoming_verification_request/shells.py:56
 #, python-format
 msgid "Review %(model_display_name)s"
 msgstr "%(model_display_name)s prüfen"
 
+#: frontend/src/apps/manage/components/CalendarEntryRequestsList.vue:150
 #: frontend/src/apps/manage/components/EventReferenceRequestsList.vue:121
 #: frontend/src/apps/manage/pages/IncomingVerificationRequestsPage.vue:74
 msgid "Review request"
 msgstr "Anfrage prüfen"
 
+#: frontend/src/apps/manage/components/CalendarEntryRequestsList.vue:105
+#: frontend/src/apps/manage/components/CalendarEntryRequestsList.vue:174
 #: frontend/src/apps/manage/components/EventReferenceRequestsList.vue:99
 #: frontend/src/apps/manage/components/EventReferenceRequestsList.vue:145
 #: frontend/src/apps/manage/pages/IncomingVerificationRequestsPage.vue:65
 #: frontend/src/apps/manage/pages/IncomingVerificationRequestsPage.vue:96
+#: frontend/src/apps/manage/pages/OutgoingCalendarEntryRequestPage.vue:96
 #: frontend/src/apps/manage/pages/OutgoingEventReferenceRequestPage.vue:59
 #: frontend/src/apps/manage/pages/OutgoingVerificationRequestPage.vue:84
 #: frontend/src/apps/manage/pages/OutgoingVerificationRequestsPage.vue:72
@@ -4163,13 +4436,18 @@ msgstr "Rollen-Nutzer"
 msgid "Save"
 msgstr "Speichern"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:757
+#: frontend/src/apps/manage/pages/EventEditPage.vue:837
 msgid "Save as draft"
 msgstr "Als Entwurf speichern"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:746
+#: frontend/src/apps/manage/pages/EventEditPage.vue:826
 msgid "Save as planned"
 msgstr "Als geplant speichern"
+
+#: frontend/src/apps/public/components/CalendarExportModal.vue:17
+#: frontend/src/apps/public/components/EventDetailView.vue:172
+msgid "Save date"
+msgstr "Termin speichern"
 
 #: project/presentation/web/forms/reference.py:24
 msgid "Save reference"
@@ -4198,7 +4476,7 @@ msgstr "Scopes"
 msgid "Search"
 msgstr "Suche"
 
-#: frontend/src/apps/public/pages/CalendarPage.vue:107
+#: frontend/src/apps/public/pages/CalendarPage.vue:110
 msgid "Search events"
 msgstr "Veranstaltungen suchen"
 
@@ -4210,7 +4488,7 @@ msgstr "Ort bei Google suchen"
 msgid "Secret"
 msgstr "Secret"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:356
+#: frontend/src/apps/manage/pages/EventEditPage.vue:399
 msgid ""
 "Select optional co-organizers. You can add and modify organizers at "
 "Organization > Organizers."
@@ -4218,13 +4496,11 @@ msgstr ""
 "Wähle optionale Mitveranstalter. Du kannst Veranstalter unter "
 "Organisation > Veranstalter hinzufügen und ändern."
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:694
-msgid "Select organizations to display your event on their calendars."
-msgstr ""
-"Wähle Organisationen aus, die deine Veranstaltung in ihren Kalendern "
-"anzeigen sollen."
+#: frontend/src/apps/manage/pages/EventEditPage.vue:737
+msgid "Select organizations that should recommend your event."
+msgstr "Wähle Organisationen aus, die deine Veranstaltung empfehlen sollen."
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:316
+#: frontend/src/apps/manage/pages/EventEditPage.vue:359
 msgid ""
 "Select the organizer. You can add and modify organizers at Organization >"
 " Organizers."
@@ -4232,7 +4508,7 @@ msgstr ""
 "Wähle den Veranstalter. Du kannst Veranstalter unter Organisation > "
 "Veranstalter hinzufügen und ändern."
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:301
+#: frontend/src/apps/manage/pages/EventEditPage.vue:344
 msgid "Select the status of the event."
 msgstr "Wähle den Status der Veranstaltung."
 
@@ -4245,6 +4521,10 @@ msgstr "Ausgewählte Termine"
 #: frontend/src/apps/admin/pages/NewsletterPage.vue:133
 msgid "Send newsletter"
 msgstr "Newsletter senden"
+
+#: frontend/src/apps/public/components/SuggestEventModal.vue:65
+msgid "Send request"
+msgstr "Anfrage senden"
 
 #: frontend/src/apps/admin/pages/EmailPage.vue:136
 msgid "Send test mail asynchronously"
@@ -4266,8 +4546,8 @@ msgstr "An %(count)d Empfänger senden?"
 #: frontend/src/apps/manage/pages/OrganizationSettingsPage.vue:161
 #: frontend/src/apps/user/pages/ProfilePage.vue:54
 #: project/infrastructure/babel_extract.py:1
-#: project/presentation/shared/permissions.py:158
-#: project/presentation/web/templates/_managebar.html:86
+#: project/presentation/shared/permissions.py:159
+#: project/presentation/web/templates/_managebar.html:99
 #: project/presentation/web/views/manage_admin_unit/admin_unit/shells.py:67
 msgid "Settings"
 msgstr "Einstellungen"
@@ -4288,7 +4568,7 @@ msgid "Setup URL"
 msgstr ""
 
 #: frontend/src/apps/public/components/EventDetailView.vue:169
-#: frontend/src/apps/public/pages/EventActionsPage.vue:90
+#: frontend/src/apps/public/pages/EventActionsPage.vue:113
 #: frontend/src/shared/ShareModal.vue:35
 msgid "Share"
 msgstr "Teilen"
@@ -4308,7 +4588,7 @@ msgstr "Der Kurzname darf nur Buchstaben, Nummern und Unterstriche enthalten"
 
 #: frontend/src/apps/admin/components/SettingCard.vue:78
 #: frontend/src/apps/manage/pages/CalendarsPage.vue:99
-#: project/presentation/bff/manage/event_forms.py:444
+#: project/presentation/bff/manage/event_forms.py:494
 #: project/presentation/web/views/utils.py:73
 msgid "Show"
 msgstr "Anzeigen"
@@ -4318,7 +4598,7 @@ msgstr "Anzeigen"
 msgid "Show directions"
 msgstr "Anreise planen"
 
-#: project/presentation/web/templates/_managebar.html:22
+#: project/presentation/web/templates/_managebar.html:25
 msgid "Show events"
 msgstr "Veranstaltungen anzeigen"
 
@@ -4360,13 +4640,14 @@ msgstr "Bundesland"
 
 #: frontend/src/apps/manage/components/ManageEventSearchForm.vue:286
 #: frontend/src/apps/manage/components/ReviewEventCards.vue:52
-#: frontend/src/apps/manage/pages/EventEditPage.vue:284
-#: frontend/src/apps/manage/pages/EventEditPage.vue:299
+#: frontend/src/apps/manage/pages/EventEditPage.vue:327
+#: frontend/src/apps/manage/pages/EventEditPage.vue:342
 #: frontend/src/apps/manage/pages/ManageEventsPage.vue:106
 #: frontend/src/apps/manage/pages/WebhookDeliveryPage.vue:90
 #: frontend/src/apps/public/components/EventDetailView.vue:100
 #: frontend/src/apps/user/pages/OAuth2TokensPage.vue:35
 #: project/presentation/web/templates/_macros.html:174
+#: project/templates/email/calendar_event_changed_notice.txt:14
 #: project/templates/email/referenced_event_changed_notice.txt:14
 msgid "Status"
 msgstr "Status"
@@ -4387,11 +4668,16 @@ msgstr "Styles"
 msgid "Submit"
 msgstr "Absenden"
 
-#: frontend/src/apps/public/pages/CalendarPage.vue:104
+#: frontend/src/apps/public/pages/CalendarPage.vue:107
 msgid "Subscribe"
 msgstr "Abonnieren"
 
-#: project/presentation/web/templates/_managebar.html:104
+#: frontend/src/apps/public/components/SuggestEventModal.vue:64
+#: frontend/src/apps/public/pages/CalendarPage.vue:119
+msgid "Suggest event"
+msgstr "Veranstaltung vorschlagen"
+
+#: project/presentation/web/templates/_managebar.html:117
 msgid "Switch organization"
 msgstr "Organisation wechseln"
 
@@ -4399,26 +4685,26 @@ msgstr "Organisation wechseln"
 msgid "Tablet"
 msgstr "Tablet"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:590
-#: frontend/src/apps/manage/pages/EventEditPage.vue:609
+#: frontend/src/apps/manage/pages/EventEditPage.vue:633
+#: frontend/src/apps/manage/pages/EventEditPage.vue:652
 msgid "Tag removed"
 msgstr "Stichwort entfernt"
 
 #: frontend/src/apps/manage/components/ManageEventSearchForm.vue:214
 #: frontend/src/apps/manage/components/ReviewEventCards.vue:96
-#: frontend/src/apps/manage/pages/EventEditPage.vue:573
+#: frontend/src/apps/manage/pages/EventEditPage.vue:616
 #: frontend/src/apps/manage/pages/ManageEventsPage.vue:104
 #: frontend/src/apps/public/components/EventDateSearchForm.vue:143
 #: frontend/src/apps/public/components/EventDetailView.vue:127
 msgid "Tags"
 msgstr "Stichworte"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:502
+#: frontend/src/apps/manage/pages/EventEditPage.vue:545
 msgid "Target group"
 msgstr "Zielgruppe"
 
 #: frontend/src/apps/manage/components/ReviewEventCards.vue:114
-#: frontend/src/apps/manage/pages/EventEditPage.vue:505
+#: frontend/src/apps/manage/pages/EventEditPage.vue:548
 #: frontend/src/apps/public/components/EventDetailView.vue:140
 msgid "Target group origin"
 msgstr "Für Touristen/Einwohner geeignet"
@@ -4442,7 +4728,7 @@ msgstr "Nutzungsbedingungen akzeptiert am"
 msgid "Test mail"
 msgstr "Test-Mail"
 
-#: project/application/services/abstract_email_service.py:116
+#: project/application/services/abstract_email_service.py:123
 #, python-format
 msgid "Test mail from %(site_name)s"
 msgstr "Test-Mail von %(site_name)s"
@@ -4475,11 +4761,21 @@ msgstr ""
 msgid "The actions apply to the whole event with all its dates."
 msgstr "Die Aktionen gelten für die ganze Veranstaltung mit allen Terminen."
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:541
+#: frontend/src/apps/manage/pages/EventEditPage.vue:584
 msgid "The estimated expected attendance."
 msgstr "Die geschätzte erwartete Teilnehmerzahl."
 
-#: project/application/command_handlers/add_event_to_calendar_handler.py:27
+#: project/application/command_handlers/request_calendar_entry_handler.py:51
+msgid "The event has already been requested for this calendar"
+msgstr "Die Veranstaltung wurde für diesen Kalender bereits angefragt"
+
+#: frontend/src/apps/manage/pages/CalendarEntryRequestReviewPage.vue:103
+#, python-format
+msgid "The event is added to the calendar %(calendar)s."
+msgstr "Die Veranstaltung wird in den Kalender %(calendar)s aufgenommen."
+
+#: project/application/command_handlers/add_event_to_calendar_handler.py:28
+#: project/application/command_handlers/request_calendar_entry_handler.py:47
 msgid "The event is already in this calendar"
 msgstr "Die Veranstaltung ist bereits in diesem Kalender"
 
@@ -4533,7 +4829,7 @@ msgstr ""
 msgid "The mail could not be sent."
 msgstr "Die E-Mail konnte nicht gesendet werden."
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:533
+#: frontend/src/apps/manage/pages/EventEditPage.vue:576
 msgid "The maximum age that participants should be."
 msgstr "Das maximale Alter, das die Teilnehmer haben sollten."
 
@@ -4550,7 +4846,7 @@ msgstr ""
 "Es wurde die maximale Anzahl an Terminen geladen. Verkürze den Zeitraum "
 "oder schränke die Suche ein, um bessere Ergebnisse zu erhalten."
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:525
+#: frontend/src/apps/manage/pages/EventEditPage.vue:568
 msgid "The minimum age that participants should be."
 msgstr "Das Mindestalter, das die Teilnehmer haben sollten."
 
@@ -4608,9 +4904,17 @@ msgstr ""
 "und Unterstriche enthalten."
 
 #: project/infrastructure/models/event_date.py:69
-#: project/presentation/bff/manage/event_forms.py:309
+#: project/presentation/bff/manage/event_forms.py:359
 msgid "The start must be before the end."
 msgstr "Der Start muss vor dem Ende sein."
+
+#: project/templates/email/calendar_entry_request_review_status_notice.html:4
+#: project/templates/email/calendar_entry_request_review_status_notice.txt:1
+#, python-format
+msgid "The status of your request for the calendar %(calendar)s has been updated."
+msgstr ""
+"Der Status deiner Anfrage für den Kalender %(calendar)s wurde "
+"aktualisiert."
 
 #: frontend/src/apps/manage/components/WidgetEmbedModal.vue:53
 msgid "The widget can be configured with the following attributes:"
@@ -4636,6 +4940,14 @@ msgstr "Es gibt eine neue Meldung zu einer Veranstaltung."
 msgid "There is a new referenced event that was automatically verified."
 msgstr "Es gibt eine neue Empfehlung, die automatisch verifiziert wurde."
 
+#: project/templates/email/calendar_entry_request_notice.html:4
+#: project/templates/email/calendar_entry_request_notice.txt:1
+#, python-format
+msgid "There is a new request to add an event to the calendar %(calendar)s."
+msgstr ""
+"Es gibt eine neue Anfrage, eine Veranstaltung in den Kalender "
+"%(calendar)s aufzunehmen."
+
 #: project/templates/email/verification_request_notice.html:4
 #: project/templates/email/verification_request_notice.txt:1
 msgid "There is a new verification request that needs to be reviewed."
@@ -4658,12 +4970,17 @@ msgstr "Es darf keine Selbstreferenz geben."
 msgid "This OAuth2 token has already been revoked."
 msgstr "Dieses OAuth2-Token wurde bereits widerrufen."
 
-#: frontend/src/apps/public/pages/CalendarPage.vue:89
+#: project/application/command_handlers/request_calendar_entry_handler.py:43
+msgid "This calendar does not accept requests"
+msgstr "Dieser Kalender nimmt keine Anfragen an"
+
+#: frontend/src/apps/public/pages/CalendarPage.vue:92
 msgid "This calendar is private."
 msgstr "Dieser Kalender ist privat."
 
 #: project/presentation/bff/admin/mail.py:119
-#: project/presentation/bff/manage/event_forms.py:292
+#: project/presentation/bff/manage/calendar_entry_requests.py:420
+#: project/presentation/bff/manage/event_forms.py:342
 #: project/presentation/bff/manage/image_form.py:38
 #: project/presentation/bff/manage/outgoing_reference_requests.py:129
 #: project/presentation/bff/manage/outgoing_relations.py:186
@@ -4692,7 +5009,7 @@ msgstr ""
 msgid "This will allow \"%(client_name)s\" to:"
 msgstr "Dies ermöglicht \"%(client_name)s\":"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:466
+#: frontend/src/apps/manage/pages/EventEditPage.vue:509
 msgid "Ticket Link URL"
 msgstr "Ticket Link"
 
@@ -4716,7 +5033,7 @@ msgstr "Heute"
 msgid "Token endpoint auth method"
 msgstr "Token endpoint auth method"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:523
+#: frontend/src/apps/manage/pages/EventEditPage.vue:566
 msgid "Typical Age from"
 msgstr "Typisches Alter von"
 
@@ -4726,7 +5043,7 @@ msgstr "Typisches Alter von"
 msgid "Typical Age range"
 msgstr "Typische Altersspanne"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:531
+#: frontend/src/apps/manage/pages/EventEditPage.vue:574
 msgid "Typical Age to"
 msgstr "Typisches Alter bis"
 
@@ -4742,7 +5059,7 @@ msgstr "Bis"
 #: frontend/src/apps/manage/components/ApiKeyNameModal.vue:68
 #: frontend/src/apps/manage/components/MemberRolesModal.vue:76
 #: frontend/src/apps/manage/pages/AppInstallationPage.vue:126
-#: frontend/src/apps/manage/pages/EventEditPage.vue:718
+#: frontend/src/apps/manage/pages/EventEditPage.vue:798
 #: frontend/src/apps/manage/pages/OrganizationInvitationEditPage.vue:197
 #: frontend/src/apps/manage/pages/OrganizationRelationEditPage.vue:201
 #: frontend/src/apps/manage/pages/OrganizationSettingsPage.vue:233
@@ -4767,16 +5084,16 @@ msgstr "Aktualisieren"
 msgid "Update %(model_display_name)s"
 msgstr "%(model_display_name)s aktualisieren"
 
-#: frontend/src/apps/manage/pages/CalendarEditPage.vue:172
+#: frontend/src/apps/manage/pages/CalendarEditPage.vue:200
 msgid "Update calendar"
 msgstr "Kalender aktualisieren"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:335
+#: frontend/src/apps/manage/pages/EventEditPage.vue:378
 #: frontend/src/apps/manage/pages/EventOrganizerEditPage.vue:144
 msgid "Update organizer"
 msgstr "Veranstalter aktualisieren"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:399
+#: frontend/src/apps/manage/pages/EventEditPage.vue:442
 #: frontend/src/apps/manage/pages/EventPlaceEditPage.vue:143
 msgid "Update place"
 msgstr "Ort aktualisieren"
@@ -4795,7 +5112,7 @@ msgstr "Nutzer aktualisieren"
 msgid "User"
 msgstr "Nutzer"
 
-#: project/application/services/abstract_email_service.py:114
+#: project/application/services/abstract_email_service.py:121
 msgid "User deletion requested"
 msgstr "Löschung des Nutzers beantragt"
 
@@ -4826,11 +5143,11 @@ msgstr "Verifizierungsanfrage ist bereits verifiziert"
 msgid "Verification request already verified."
 msgstr "Die Verifizierungsanfrage wurde bereits bestätigt."
 
-#: project/application/services/abstract_email_service.py:121
+#: project/application/services/abstract_email_service.py:128
 msgid "Verification request review status updated"
 msgstr "Prüfungsstatus der Verifizierungsanfrage aktualisiert"
 
-#: project/presentation/bff/manage/request_reviews.py:508
+#: project/presentation/bff/manage/request_reviews.py:536
 msgid "Verification request successfully updated"
 msgstr "Verifizierungsanfrage erfolgreich aktualisiert"
 
@@ -4892,6 +5209,7 @@ msgstr "Empfehlungsanfragen automatisch verifizieren"
 
 #: frontend/src/apps/admin/pages/OrganizationUpdatePage.vue:155
 #: frontend/src/apps/admin/pages/OrganizationsPage.vue:136
+#: frontend/src/apps/manage/components/CalendarEntryRequestsList.vue:131
 #: frontend/src/apps/manage/components/EventReferenceRequestsList.vue:108
 #: frontend/src/apps/manage/components/ManageEventDateModal.vue:83
 #: frontend/src/apps/manage/components/PlanningEventDetailsModal.vue:78
@@ -4915,10 +5233,12 @@ msgstr "Anzeigen"
 msgid "View documentation"
 msgstr "Dokumentation anzeigen"
 
+#: frontend/src/apps/manage/components/CalendarEntryRequestsList.vue:158
 #: frontend/src/apps/manage/components/EventReferenceRequestsList.vue:129
 #: frontend/src/apps/manage/pages/IncomingEventReferencePage.vue:78
 #: frontend/src/apps/manage/pages/IncomingEventReferencesPage.vue:119
 #: frontend/src/apps/manage/pages/OutgoingEventReferencesPage.vue:53
+#: project/presentation/web/views/manage_admin_unit/incoming_calendar_entry_request/shells.py:41
 #: project/presentation/web/views/manage_admin_unit/incoming_event_reference_request/shells.py:40
 msgid "View event"
 msgstr "Veranstaltung anzeigen"
@@ -4939,7 +5259,7 @@ msgstr "Organisation anzeigen"
 msgid "View reference"
 msgstr "Empfehlung anzeigen"
 
-#: frontend/src/apps/manage/pages/EventEditPage.vue:424
+#: frontend/src/apps/manage/pages/EventEditPage.vue:467
 msgid ""
 "We recommend uploading a photo for the event. It looks a lot more, but of"
 " course it works without it."
@@ -5008,6 +5328,7 @@ msgid "Weekly"
 msgstr "Wöchentlich"
 
 #: project/presentation/web/templates/_macros.html:168
+#: project/templates/email/calendar_event_changed_notice.txt:9
 #: project/templates/email/referenced_event_changed_notice.txt:9
 msgid "What changed"
 msgstr "Was sich geändert hat"
@@ -5035,11 +5356,23 @@ msgid "Widget type"
 msgstr "Widget-Typ"
 
 #: frontend/src/apps/manage/pages/OrganizationWidgetsPage.vue:88
-#: project/presentation/shared/permissions.py:170
-#: project/presentation/web/templates/_managebar.html:90
+#: project/presentation/shared/permissions.py:172
+#: project/presentation/web/templates/_managebar.html:103
 #: project/presentation/web/views/manage_admin_unit/admin_unit/shells.py:24
 msgid "Widgets"
 msgstr "Widgets"
+
+#: frontend/src/apps/manage/components/CalendarEntryRequestsList.vue:140
+#: frontend/src/apps/manage/components/CalendarEntryRequestsList.vue:219
+#: frontend/src/apps/manage/pages/OutgoingCalendarEntryRequestPage.vue:124
+msgid "Withdraw"
+msgstr "Zurückziehen"
+
+#: frontend/src/apps/manage/components/CalendarEntryRequestsList.vue:218
+#: frontend/src/apps/manage/pages/OutgoingCalendarEntryRequestPage.vue:116
+#: frontend/src/apps/manage/pages/OutgoingCalendarEntryRequestPage.vue:123
+msgid "Withdraw request"
+msgstr "Anfrage zurückziehen"
 
 #: frontend/src/apps/user/pages/MemberInvitationPage.vue:66
 #, python-format
@@ -5111,8 +5444,8 @@ msgstr "Du hast keine Berechtigung für diese Aktion"
 msgid "You have been invited to join %(admin_unit_name)s."
 msgstr "Du wurdest eingeladen, %(admin_unit_name)s beizutreten."
 
-#: project/application/services/abstract_email_service.py:90
-#: project/application/services/abstract_email_service.py:99
+#: project/application/services/abstract_email_service.py:97
+#: project/application/services/abstract_email_service.py:106
 msgid "You have received an invitation"
 msgstr "Du hast eine Einladung erhalten"
 
@@ -5945,4 +6278,28 @@ msgstr "Jahr(e)"
 
 #~ msgid "In calendars"
 #~ msgstr "In Kalendern"
+
+#~ msgid "Add to calendar"
+#~ msgstr "Zum Kalender"
+
+#~ msgid "Add to organization calendar"
+#~ msgstr "Zu Organisationskalender hinzufügen"
+
+#~ msgid "Ask another organization to reference your event on their calendar."
+#~ msgstr ""
+#~ "Bitte eine andere Organisation, deine "
+#~ "Veranstaltung in ihrem Kalender zu "
+#~ "empfehlen."
+
+#~ msgid "Reference this event on your organization's calendar."
+#~ msgstr "Empfehle diese Veranstaltung im Kalender deiner Organisation."
+
+#~ msgid "Request calendar entry"
+#~ msgstr "Kalendereintrag anfragen"
+
+#~ msgid "Select organizations to display your event on their calendars."
+#~ msgstr ""
+#~ "Wähle Organisationen aus, die deine "
+#~ "Veranstaltung in ihren Kalendern anzeigen "
+#~ "sollen."
 

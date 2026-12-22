@@ -11,7 +11,7 @@ const props = defineProps<{ organizationId: number; id?: number }>();
 
 const { t } = useI18n();
 
-const FIELDS = ["name", "description", "private"];
+const FIELDS = ["name", "description", "private", "incoming_reference_requests_allowed"];
 const CHECK_DELAY_MS = 300;
 
 const loading = ref(true);
@@ -23,6 +23,7 @@ const ready = ref(false);
 const name = ref("");
 const description = ref("");
 const isPrivate = ref(false);
+const allowRequests = ref(false);
 const errors = ref<Record<string, string>>({});
 const originalName = ref("");
 // Live availability of the name: the message when taken, "" when free, `null` unchecked.
@@ -58,6 +59,7 @@ async function load() {
   originalName.value = data.name;
   description.value = data.description ?? "";
   isPrivate.value = data.private ?? false;
+  allowRequests.value = data.incoming_reference_requests_allowed ?? false;
   ready.value = true;
 }
 
@@ -93,7 +95,13 @@ async function save() {
   saveError.value = null;
   errors.value = {};
 
-  const body = { name: name.value, description: description.value, private: isPrivate.value, inline: false };
+  const body = {
+    name: name.value,
+    description: description.value,
+    private: isPrivate.value,
+    incoming_reference_requests_allowed: allowRequests.value,
+    inline: false,
+  };
   const path = { id: props.organizationId };
   const { data, error } = isUpdate.value
     ? await api.PUT("/bff/manage/organizations/{id}/calendars/{calendar_id}", {
@@ -163,6 +171,26 @@ onBeforeUnmount(() => clearTimeout(checkTimer));
           :error="errors.private"
         >
           <BFormCheckbox id="private" v-model="isPrivate" switch>{{ t("Private") }}</BFormCheckbox>
+        </LabeledField>
+
+        <LabeledField
+          :label="t('Incoming requests')"
+          label-for="incoming_reference_requests_allowed"
+          :description="
+            isPrivate
+              ? t('Private calendars cannot receive requests.')
+              : t('Other organizations can ask you to add their events to this calendar.')
+          "
+          :error="errors.incoming_reference_requests_allowed"
+        >
+          <BFormCheckbox
+            id="incoming_reference_requests_allowed"
+            v-model="allowRequests"
+            :disabled="isPrivate"
+            switch
+          >
+            {{ t("Allow incoming requests") }}
+          </BFormCheckbox>
         </LabeledField>
 
         <div v-if="saveError" class="alert alert-danger" role="alert">{{ saveError }}</div>

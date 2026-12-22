@@ -17,6 +17,8 @@ class ResourceKind(str, Enum):
     event_reference_event_owner = "event_reference_event_owner"
     event_reference_request = "event_reference_request"
     event_reference_request_target = "event_reference_request_target"
+    calendar_entry_request = "calendar_entry_request"
+    calendar_entry_request_target = "calendar_entry_request_target"
     organization_relation = "organization_relation"
     organization_invitation = "organization_invitation"
     verification_request_source = "verification_request_source"
@@ -25,8 +27,8 @@ class ResourceKind(str, Enum):
 
 class GetResourceOwnerQuery(Query[Optional[ObjectId]]):
     """The id of the organization a resource belongs to (the requesting side for
-    relations and verification requests, the event owner for reference requests and
-    for the outgoing side of a reference),
+    relations and verification requests, the event owner for reference and calendar
+    entry requests and for the outgoing side of a reference),
     or `None` if the resource does not exist."""
 
     kind: ResourceKind

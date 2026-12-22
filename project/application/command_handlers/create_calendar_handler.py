@@ -20,6 +20,7 @@ class CreateCalendarHandler(AbstractCommandHandler):
             name=cmd.name,
             description=cmd.description,
             private=cmd.private,
+            incoming_reference_requests_allowed=cmd.incoming_reference_requests_allowed,
         )
         uow.calendars.add(calendar)
 

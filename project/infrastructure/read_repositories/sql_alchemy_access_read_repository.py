@@ -28,6 +28,8 @@ from project.infrastructure.models import (
     AdminUnitVerificationRequestReviewStatus,
     ApiKey,
     Calendar,
+    CalendarEntryRequest,
+    CalendarEntryRequestReviewStatus,
     CustomWidget,
     Event,
     EventOrganizer,
@@ -117,6 +119,21 @@ class SqlAlchemyAccessReadRepository(AbstractAccessReadRepository):
                 select(Event.admin_unit_id)
                 .join(EventReferenceRequest, EventReferenceRequest.event_id == Event.id)
                 .where(EventReferenceRequest.id == resource_id)
+            )
+        elif kind == ResourceKind.calendar_entry_request:
+            stmt = (
+                select(Event.admin_unit_id)
+                .join(CalendarEntryRequest, CalendarEntryRequest.event_id == Event.id)
+                .where(CalendarEntryRequest.id == resource_id)
+            )
+        elif kind == ResourceKind.calendar_entry_request_target:
+            stmt = (
+                select(Calendar.admin_unit_id)
+                .join(
+                    CalendarEntryRequest,
+                    CalendarEntryRequest.calendar_id == Calendar.id,
+                )
+                .where(CalendarEntryRequest.id == resource_id)
             )
         elif kind == ResourceKind.event_reference_event_owner:
             stmt = (
@@ -286,6 +303,16 @@ class SqlAlchemyAccessReadRepository(AbstractAccessReadRepository):
                 == EventReferenceRequestReviewStatus.inbox,
             )
         ).scalar_one()
+        calendar_entry_requests = self.session.execute(
+            select(func.count())
+            .select_from(CalendarEntryRequest)
+            .join(Calendar, Calendar.id == CalendarEntryRequest.calendar_id)
+            .where(
+                Calendar.admin_unit_id == admin_unit_id,
+                CalendarEntryRequest.review_status
+                == CalendarEntryRequestReviewStatus.inbox,
+            )
+        ).scalar_one()
         verification_requests = self.session.execute(
             select(func.count())
             .select_from(AdminUnitVerificationRequest)
@@ -299,6 +326,7 @@ class SqlAlchemyAccessReadRepository(AbstractAccessReadRepository):
         return ManageMenuOptionsReadModel(
             reference_requests_incoming_badge=reference_requests,
             verification_requests_incoming_badge=verification_requests,
+            calendar_entry_requests_incoming_badge=calendar_entry_requests,
         )
 
     def event_report_recipients(

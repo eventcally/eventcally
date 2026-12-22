@@ -51,6 +51,7 @@ from .install_app_handler import InstallAppHandler
 from .invite_organization_handler import InviteOrganizationHandler
 from .invite_user_to_organization_handler import InviteUserToOrganizationHandler
 from .leave_organization_handler import LeaveOrganizationHandler
+from .reject_calendar_entry_request_handler import RejectCalendarEntryRequestHandler
 from .reject_event_reference_request_handler import RejectEventReferenceRequestHandler
 from .reject_organization_verification_request_handler import (
     RejectOrganizationVerificationRequestHandler,
@@ -58,6 +59,7 @@ from .reject_organization_verification_request_handler import (
 from .remove_event_from_calendar_handler import RemoveEventFromCalendarHandler
 from .remove_organization_member_handler import RemoveOrganizationMemberHandler
 from .report_event_handler import ReportEventHandler
+from .request_calendar_entry_handler import RequestCalendarEntryHandler
 from .request_event_reference_handler import RequestEventReferenceHandler
 from .request_organization_deletion_handler import RequestOrganizationDeletionHandler
 from .request_organization_verification_handler import (
@@ -103,8 +105,10 @@ from .update_user_notification_settings_handler import (
     UpdateUserNotificationSettingsHandler,
 )
 from .update_user_roles_handler import UpdateUserRolesHandler
+from .verify_calendar_entry_request_handler import VerifyCalendarEntryRequestHandler
 from .verify_event_reference_request_handler import VerifyEventReferenceRequestHandler
 from .verify_organization_handler import VerifyOrganizationHandler
+from .withdraw_calendar_entry_request_handler import WithdrawCalendarEntryRequestHandler
 from .withdraw_event_reference_request_handler import (
     WithdrawEventReferenceRequestHandler,
 )
@@ -203,4 +207,8 @@ __all__ = [
     "SendTestMailHandler",
     "UpdateSettingsHandler",
     "UpdatePlanningSettingsHandler",
+    "RequestCalendarEntryHandler",
+    "VerifyCalendarEntryRequestHandler",
+    "RejectCalendarEntryRequestHandler",
+    "WithdrawCalendarEntryRequestHandler",
 ]

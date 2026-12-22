@@ -245,6 +245,33 @@ def test_can_request_event_reference(ctx, monkeypatch):
     assert access.can_request_event_reference(event) is False
 
 
+def test_can_request_calendar_entry(ctx, monkeypatch):
+    bus = _QueryBus(True)
+    _patch(monkeypatch, bus=bus)
+    unit = SimpleNamespace(is_verified=True)
+    event = SimpleNamespace(
+        admin_unit=unit, admin_unit_id=1, public_status=EventPublicStatus.published
+    )
+
+    monkeypatch.setattr(access, "has_access", lambda u, p: False)
+    assert access.can_request_calendar_entry_from_admin_unit(unit) is False
+    assert access.can_request_calendar_entry(event) is False
+
+    monkeypatch.setattr(access, "has_access", lambda u, p: True)
+    assert access.can_request_calendar_entry_from_admin_unit(unit) is True
+    assert (
+        access.can_request_calendar_entry_from_admin_unit(
+            SimpleNamespace(is_verified=False)
+        )
+        is False
+    )
+    assert access.can_request_calendar_entry(event) is True
+    assert bus.queries[0].exclude_admin_unit_id == 1
+
+    event.public_status = EventPublicStatus.draft
+    assert access.can_request_calendar_entry(event) is False
+
+
 def test_manage_queries(ctx, monkeypatch):
     bus = _QueryBus("result")
     _patch(monkeypatch, bus=bus)

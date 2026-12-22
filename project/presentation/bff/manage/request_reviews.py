@@ -7,19 +7,25 @@ from flask_babel import gettext, lazy_gettext
 
 from project.application.commands import (
     ApproveOrganizationVerificationRequestCommand,
+    RejectCalendarEntryRequestCommand,
     RejectEventReferenceRequestCommand,
     RejectOrganizationVerificationRequestCommand,
     SetEventCalendarsCommand,
+    VerifyCalendarEntryRequestCommand,
     VerifyEventReferenceRequestCommand,
 )
 from project.application.message_bus import MessageBus
 from project.application.queries import (
+    GetIncomingCalendarEntryRequestReviewQuery,
     GetIncomingEventReferenceRequestReviewQuery,
     GetIncomingOrganizationVerificationRequestReviewQuery,
 )
 from project.application.query_bus import QueryBus
 from project.container import Application
 from project.domain.errors.unauthorized_error import UnauthorizedError
+from project.domain.models.enums.calendar_entry_request_rejection_reason import (
+    CalendarEntryRequestRejectionReason,
+)
 from project.domain.models.enums.event_attendance_mode import EventAttendanceMode
 from project.domain.models.enums.event_reference_request_rejection_reason import (
     EventReferenceRequestRejectionReason,
@@ -32,9 +38,12 @@ from project.presentation.bff.manage import bff_manage_bp
 from project.presentation.bff.manage.calendars import calendar_choices
 from project.presentation.bff.manage.organization_form import actor
 from project.presentation.bff.manage.schemas import (
+    CalendarEntryRequestReject,
+    CalendarEntryRequestReview,
     EventReferenceRequestReject,
     EventReferenceRequestReview,
     EventReferenceRequestVerify,
+    ManageRef,
     OrganizationVerificationRequestApprove,
     OrganizationVerificationRequestReject,
     OrganizationVerificationRequestReview,
@@ -78,6 +87,25 @@ _REFERENCE_REJECTION_REASONS = [
     (
         int(EventReferenceRequestRejectionReason.illegal),
         lazy_gettext("EventReferenceRequestRejectionReason.illegal"),
+    ),
+]
+_CALENDAR_REJECTION_REASONS = [
+    (0, lazy_gettext("CalendarEntryRequestRejectionReason.noreason")),
+    (
+        int(CalendarEntryRequestRejectionReason.duplicate),
+        lazy_gettext("CalendarEntryRequestRejectionReason.duplicate"),
+    ),
+    (
+        int(CalendarEntryRequestRejectionReason.untrustworthy),
+        lazy_gettext("CalendarEntryRequestRejectionReason.untrustworthy"),
+    ),
+    (
+        int(CalendarEntryRequestRejectionReason.irrelevant),
+        lazy_gettext("CalendarEntryRequestRejectionReason.irrelevant"),
+    ),
+    (
+        int(CalendarEntryRequestRejectionReason.illegal),
+        lazy_gettext("CalendarEntryRequestRejectionReason.illegal"),
     ),
 ]
 _VERIFICATION_REJECTION_REASONS = [
@@ -507,5 +535,104 @@ def reject_incoming_verification_request(
     return _reviewed(
         gettext("Verification request successfully updated"),
         "manage_admin_unit.incoming_organization_verification_requests",
+        id,
+    )
+
+
+def _calendar_entry_request_or_404(id: int, request_id: int, query_bus: QueryBus):
+    review = result_or_404(
+        query_bus.handle(
+            GetIncomingCalendarEntryRequestReviewQuery(actor=actor(), id=request_id)
+        )
+    )
+
+    # Do not reveal the requests of other organizations.
+    if review.calendar.organization.id != id:
+        abort(404)
+
+    return review
+
+
+@bff_route(
+    bff_manage_bp,
+    "/organizations/<int:id>/incoming-calendar-entry-requests/<int:request_id>/review",
+    response=CalendarEntryRequestReview,
+    summary="Get an incoming calendar entry request to review",
+)
+@inject
+def get_incoming_calendar_entry_request_review(
+    id: int,
+    request_id: int,
+    query_bus: QueryBus = Provide[Application.cqrs.query_bus],
+):
+    review = _calendar_entry_request_or_404(id, request_id, query_bus)
+    event = review.event
+
+    return CalendarEntryRequestReview(
+        id=review.id,
+        review_status=review.review_status.name,
+        calendar=ManageRef(id=review.calendar.id, name=review.calendar.name),
+        event=_review_event(event, event.min_start_definition),
+        dates=[
+            ReviewEventDate(id=date.id, start=date.start)
+            for date in review.upcoming_dates
+        ],
+        rejection_reasons=_choices(_CALENDAR_REJECTION_REASONS),
+        list_url=url_for("manage_admin_unit.incoming_calendar_entry_requests", id=id),
+    )
+
+
+@bff_route(
+    bff_manage_bp,
+    "/organizations/<int:id>/incoming-calendar-entry-requests/<int:request_id>/verify",
+    method="POST",
+    response=RequestReviewed,
+    summary="Accept an incoming calendar entry request",
+)
+@inject
+def verify_incoming_calendar_entry_request(
+    id: int,
+    request_id: int,
+    message_bus: MessageBus = Provide[Application.cqrs.message_bus],
+    query_bus: QueryBus = Provide[Application.cqrs.query_bus],
+):
+    _calendar_entry_request_or_404(id, request_id, query_bus)
+    message_bus.handle_command(
+        VerifyCalendarEntryRequestCommand(actor=actor(), id=request_id)
+    )
+
+    return _reviewed(
+        gettext("Event successfully added to the calendar"),
+        "manage_admin_unit.incoming_calendar_entry_requests",
+        id,
+    )
+
+
+@bff_route(
+    bff_manage_bp,
+    "/organizations/<int:id>/incoming-calendar-entry-requests/<int:request_id>/reject",
+    method="POST",
+    body=CalendarEntryRequestReject,
+    response=RequestReviewed,
+    summary="Reject an incoming calendar entry request",
+)
+@inject
+def reject_incoming_calendar_entry_request(
+    id: int,
+    request_id: int,
+    body: CalendarEntryRequestReject,
+    message_bus: MessageBus = Provide[Application.cqrs.message_bus],
+    query_bus: QueryBus = Provide[Application.cqrs.query_bus],
+):
+    _calendar_entry_request_or_404(id, request_id, query_bus)
+    message_bus.handle_command(
+        RejectCalendarEntryRequestCommand(
+            actor=actor(), id=request_id, rejection_reason=body.rejection_reason
+        )
+    )
+
+    return _reviewed(
+        gettext("Request successfully updated"),
+        "manage_admin_unit.incoming_calendar_entry_requests",
         id,
     )

@@ -174,3 +174,61 @@ def test_render_calendar_entry_notices(app, name, sentence):
             assert "Sport" in result
             assert "Sportverein" in result
             assert "/calendars/7" in result
+
+
+@pytest.mark.parametrize(
+    "name, sentence, url",
+    [
+        (
+            "calendar_entry_request_notice",
+            "new request to add an event",
+            "/manage/admin_unit/1/incoming_calendar_entry_request/4/review",
+        ),
+        (
+            "calendar_entry_request_review_status_notice",
+            "Sport",
+            "/manage/admin_unit/2/outgoing_calendar_entry_request/4",
+        ),
+        (
+            "calendar_event_changed_notice",
+            "Sport",
+            "/calendars/7",
+        ),
+    ],
+)
+def test_render_calendar_entry_request_notices(app, name, sentence, url):
+    with app.app_context():
+        from project.domain import events
+        from project.domain.models.entities.actor import Actor
+        from project.domain.models.enums.calendar_entry_request_rejection_reason import (
+            CalendarEntryRequestRejectionReason,
+        )
+        from project.domain.models.enums.calendar_entry_request_review_status import (
+            CalendarEntryRequestReviewStatus,
+        )
+        from project.infrastructure.services.flask_template_render_service import (
+            FlaskTemplateRenderService,
+        )
+
+        service = FlaskTemplateRenderService()
+        context = _referenced_event_changed_context()
+        context["request"] = events.CalendarEntryRequestReviewed(
+            actor=Actor(),
+            id=4,
+            calendar_id=7,
+            calendar_name="Sport",
+            calendar_admin_unit_id=1,
+            event_id=1,
+            admin_unit_id=2,
+            review_status=CalendarEntryRequestReviewStatus.rejected,
+            rejection_reason=CalendarEntryRequestRejectionReason.duplicate,
+        )
+        context["calendars"] = [{"id": 7, "name": "Sport"}]
+
+        for extension in ("txt", "html"):
+            result = service.render_template_with_locale(
+                "en", f"email/{name}.{extension}", **context
+            )
+
+            assert sentence in result
+            assert url in result

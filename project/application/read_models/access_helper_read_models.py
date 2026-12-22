@@ -14,6 +14,7 @@ class ManageMenuOptionsReadModel(BaseReadModel):
 
     reference_requests_incoming_badge: int = 0
     verification_requests_incoming_badge: int = 0
+    calendar_entry_requests_incoming_badge: int = 0
 
 
 class MailRecipientReadModel(BaseReadModel):

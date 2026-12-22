@@ -10,6 +10,10 @@ models:
         type: boolean
         nullable: false
         default: false
+      - name: incoming_reference_requests_allowed
+        type: boolean
+        nullable: false
+        default: false
     relationships:
       - name: admin_unit
         target_model: AdminUnit
@@ -18,6 +22,11 @@ models:
         back_populates: calendars
       - name: entries
         target_model: CalendarEntry
+        pattern: one-to-many
+        relation: owned
+        back_populates: calendar
+      - name: entry_requests
+        target_model: CalendarEntryRequest
         pattern: one-to-many
         relation: owned
         back_populates: calendar

@@ -125,6 +125,13 @@ function askDeleteReference() {
             data-test="request-reference"
             >{{ t("Request reference") }}</a
           >
+          <a
+            v-if="options.can_request_calendar_entry"
+            class="btn btn-outline-secondary"
+            :href="manage.calendarEntryRequestCreate(organizationId, row.event.id)"
+            data-test="request-calendar-listing"
+            >{{ t("Request calendar listing") }}</a
+          >
         </template>
         <a
           class="btn btn-outline-secondary"
