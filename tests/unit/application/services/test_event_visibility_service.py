@@ -172,6 +172,7 @@ def test_the_detail_redacts_audit_and_reference_requests():
             self.created_by_label = "who"
             self.updated_by_label = "who"
             self.reference_requests = ["request"]
+            self.calendar_entry_requests = ["calendar request"]
 
     service = _service(FakeReader(members=[(2, 7, "events:read")]))
     redacted = service.redact_detail(Actor(user_id=7), Detail())
@@ -179,6 +180,7 @@ def test_the_detail_redacts_audit_and_reference_requests():
     assert redacted.internal_tags == "x"
     assert redacted.created_by_label == "who"
     assert redacted.reference_requests == []
+    assert redacted.calendar_entry_requests == []
 
     stranger = _service(FakeReader()).redact_detail(Actor(user_id=7), Detail())
     assert stranger.internal_tags is None
@@ -190,8 +192,10 @@ def test_the_detail_redacts_audit_and_reference_requests():
             members=[
                 (2, 7, "events:read"),
                 (2, 7, "outgoing_event_reference_requests:write"),
+                (2, 7, "outgoing_calendar_entry_requests:write"),
             ]
         )
     ).redact_detail(Actor(user_id=7), Detail())
     assert full.created_by_label == "who"
     assert full.reference_requests == ["request"]
+    assert full.calendar_entry_requests == ["calendar request"]

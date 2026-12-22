@@ -92,7 +92,7 @@ const instruction = computed(() =>
         {
           request_open: '"',
           request_close: '"',
-          request_title: t("Request calendar entry"),
+          request_title: t("Request calendar listing"),
           search_open: LINK_OPEN,
           search_close: LINK_CLOSE,
         },

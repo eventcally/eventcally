@@ -47,44 +47,59 @@ onMounted(load);
           <a :href="publicPages.event(event.id)">{{ event.name }}</a>
         </div>
 
-        <div class="list-group mt-4">
-          <a
-            v-if="event.rights.can_create_reference_request"
-            class="list-group-item list-group-item-action"
-            :href="manage.eventReferenceRequestCreate(event.organization_id, event.id)"
-          >
-            <p class="mb-1"><i class="fa fa-link"></i> {{ t("Request reference") }}</p>
-            <small>{{ t("Ask another organization to reference your event on their calendar.") }}</small>
-          </a>
-          <a
-            v-if="event.rights.can_create_calendar_entry_request"
-            class="list-group-item list-group-item-action"
-            :href="manage.calendarEntryRequestCreate(event.organization_id, event.id)"
-          >
-            <p class="mb-1"><i class="fa fa-calendar-check"></i> {{ t("Request calendar entry") }}</p>
-            <small>{{ t("Ask another organization to add your event to one of its calendars.") }}</small>
-          </a>
-          <a
-            v-if="event.rights.can_reference_event"
-            class="list-group-item list-group-item-action"
-            :href="publicPages.eventReference(event.id)"
-          >
-            <p class="mb-1"><i class="fa fa-link"></i> {{ t("Reference event") }}</p>
-            <small>{{ t("Reference this event on your organization's calendar.") }}</small>
-          </a>
-        </div>
+        <section
+          v-if="event.rights.can_create_reference_request || event.rights.can_reference_event"
+          class="mt-4"
+          data-test="references"
+        >
+          <h6>{{ t("References") }}</h6>
+          <div class="list-group">
+            <a
+              v-if="event.rights.can_create_reference_request"
+              class="list-group-item list-group-item-action"
+              :href="manage.eventReferenceRequestCreate(event.organization_id, event.id)"
+            >
+              <p class="mb-1"><i class="fa fa-thumbs-up"></i> {{ t("Request reference") }}</p>
+              <small>{{ t("Ask another organization to recommend your event. It will then also appear among their events.") }}</small>
+            </a>
+            <a
+              v-if="event.rights.can_reference_event"
+              class="list-group-item list-group-item-action"
+              :href="publicPages.eventReference(event.id)"
+            >
+              <p class="mb-1"><i class="fa fa-thumbs-up"></i> {{ t("Reference event") }}</p>
+              <small>{{ t("Recommend this event. It will then also appear among your organization's events.") }}</small>
+            </a>
+          </div>
+        </section>
 
-        <div v-if="event.calendar_organization" class="list-group mt-4">
-          <button
-            type="button"
-            class="list-group-item list-group-item-action"
-            data-test="add-to-calendar"
-            @click="calendarVisible = true"
-          >
-            <p class="mb-1"><i class="fa fa-calendar-plus"></i> {{ t("Add to organization calendar") }}</p>
-            <small>{{ t("Put this event into calendars of your organization.") }}</small>
-          </button>
-        </div>
+        <section
+          v-if="event.rights.can_create_calendar_entry_request || event.calendar_organization"
+          class="mt-4"
+          data-test="calendar-actions"
+        >
+          <h6>{{ t("Calendars") }}</h6>
+          <div class="list-group">
+            <a
+              v-if="event.rights.can_create_calendar_entry_request"
+              class="list-group-item list-group-item-action"
+              :href="manage.calendarEntryRequestCreate(event.organization_id, event.id)"
+            >
+              <p class="mb-1"><i class="fa fa-calendar-check"></i> {{ t("Request calendar listing") }}</p>
+              <small>{{ t("Ask another organization to add your event to one of its calendars.") }}</small>
+            </a>
+            <button
+              v-if="event.calendar_organization"
+              type="button"
+              class="list-group-item list-group-item-action"
+              data-test="add-to-calendar"
+              @click="calendarVisible = true"
+            >
+              <p class="mb-1"><i class="fa fa-calendar-plus"></i> {{ t("Add to own calendar") }}</p>
+              <small>{{ t("Put this event into calendars of your organization.") }}</small>
+            </button>
+          </div>
+        </section>
 
         <CalendarAssignModal
           v-if="event.calendar_organization"

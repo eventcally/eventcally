@@ -76,7 +76,7 @@ describe("EventReferenceRequestCreatePage", () => {
       { params: { path: { id: 5, event_id: 3 } } },
     ]);
     expect(wrapper.text()).toContain(
-      "Ask another organization to reference your event on their calendar.",
+      "Ask another organization to recommend your event. It will then also appear among their events.",
     );
     expect(wrapper.find(".breadcrumb").text()).toContain("Create Event reference request");
     // The router is mocked away: the list crumb is a link to the list page.

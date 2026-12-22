@@ -80,6 +80,17 @@ def test_reference_requests(app, db, seeder, read_repo, world):
     assert detail.reference_requests[0].review_status is not None
 
 
+def test_calendar_entry_requests(app, db, seeder, read_repo, world):
+    calendar_id = seeder.create_calendar(world["b"], name="Kids")
+    seeder.create_calendar_entry_request(calendar_id, world["full"])
+
+    detail = read_repo("get_detail", world["full"], None)
+
+    request = detail.calendar_entry_requests[0]
+    assert (request.calendar_name, request.organization.name) == ("Kids", "Other Crew")
+    assert request.review_status is not None
+
+
 def test_audit_labels_come_from_the_creator(app, db, seeder, read_repo, world):
     from project.infrastructure.models import Event, User
 
@@ -156,3 +167,11 @@ def test_edit_model_carries_the_photo_data_and_form_fields(read_repo, world):
     assert edit.date_definitions[0].start
     assert read_repo("get_for_edit", world["draft"]).photo is None
     assert read_repo("get_for_edit", 4711) is None
+
+
+def test_calendar_entry_requests_of_no_events():
+    from project.infrastructure.read_repositories.event_read_model_mappers import (
+        event_calendar_entry_requests,
+    )
+
+    assert event_calendar_entry_requests(None, []) == {}

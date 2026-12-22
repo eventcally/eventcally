@@ -128,7 +128,7 @@ describe("EventDetailView", () => {
     await flushPromises();
     expect(document.body.querySelector('input[name="shareUrl"]')).not.toBeNull();
 
-    await buttons.find((b) => b.text().includes("Add to calendar"))!.trigger("click");
+    await buttons.find((b) => b.text().includes("Save date"))!.trigger("click");
     await flushPromises();
     expect(document.body.textContent).toContain("Outlook");
   });
@@ -163,8 +163,31 @@ describe("EventDetailView", () => {
       .map((box) => box.attributes("data-test"))
       .filter((name) => ["reference-requests", "calendars", "dates"].includes(name!));
     expect(boxes).toEqual(["reference-requests", "calendars", "dates"]);
-    expect(wrapper.find("[data-test=calendars]").text()).toContain("Add to organization calendar");
+    expect(wrapper.find("[data-test=calendars]").text()).toContain("Add to own calendar");
     expect(wrapper.find("[data-test=public-calendars]").exists()).toBe(false);
+  });
+
+  it("lists the calendar requests with their status and offers a new one", async () => {
+    const wrapper = await mountView(
+      makeEvent({
+        rights: { ...makeEvent().rights, can_create_calendar_entry_request: true },
+        calendar_entry_requests: [
+          {
+            id: 3,
+            review_status: "inbox",
+            review_status_label: "Pending",
+            calendar_name: "Kids",
+            organization: { id: 8, name: "Other", is_verified: true },
+          },
+        ],
+      }),
+    );
+
+    const box = wrapper.find("[data-test=calendar-requests]");
+    expect(box.text()).toContain("Kids (Other)");
+    expect(box.text()).toContain("Pending");
+    expect(box.text()).toContain("Request calendar listing");
+    expect(box.find('a[href$="/outgoing_calendar_entry_request/3"]').exists()).toBe(true);
   });
 
   it("shows the property list of a full event", async () => {

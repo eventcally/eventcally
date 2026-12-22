@@ -231,3 +231,28 @@ def test_get_event_offers_calendar_entry_requests(client, app, db, seeder, utils
 
     rights = utils.get_json_ok(_event_url(event_id)).json["rights"]
     assert rights["can_create_calendar_entry_request"]
+
+
+def test_get_event_lists_the_calendar_requests_for_the_owner(
+    client, app, db, seeder, utils
+):
+    _, admin_unit_id = seeder.setup_base()
+    event_id = seeder.create_event(admin_unit_id)
+    other_user_id = seeder.create_user("other@test.de")
+    other_id = seeder.create_admin_unit(other_user_id, "Other Crew", verified=True)
+    calendar_id = seeder.create_calendar(
+        other_id, name="Kids", incoming_reference_requests_allowed=True
+    )
+
+    seeder.create_calendar_entry_request(calendar_id, event_id)
+
+    body = utils.get_json_ok(f"/bff/public/events/{event_id}").json
+
+    assert body["rights"]["can_create_calendar_entry_request"]
+    request = body["calendar_entry_requests"][0]
+    assert (request["calendar_name"], request["organization"]["name"]) == (
+        "Kids",
+        "Other Crew",
+    )
+    assert request["review_status"] == "inbox"
+    assert request["review_status_label"]

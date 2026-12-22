@@ -10,6 +10,7 @@ from sqlalchemy import func, select
 from sqlalchemy.orm import Load, joinedload, selectinload
 
 from project.application.read_models.event_read_models import (
+    EventCalendarEntryRequestItemReadModel,
     EventCustomCategoryReadModel,
     EventDateDefinitionDetailReadModel,
     EventDetailReadModel,
@@ -30,6 +31,8 @@ from project.domain.types.object_id import ObjectId
 from project.infrastructure.models import (
     AdminUnit,
     AppInstallation,
+    Calendar,
+    CalendarEntryRequest,
     CustomEventCategory,
     Event,
     EventDate,
@@ -323,6 +326,7 @@ def to_event_detail(
     reference_id: Optional[ObjectId] = None,
     references: Optional[list] = None,
     reference_requests: Optional[list] = None,
+    calendar_entry_requests: Optional[list] = None,
 ) -> EventDetailReadModel:
     """Needs `event_load_options(co_organizers=True, audit=True)`."""
     return EventDetailReadModel(
@@ -330,6 +334,7 @@ def to_event_detail(
         co_organizers=[_to_organizer(o) for o in event.co_organizers],
         references=references or [],
         reference_requests=reference_requests or [],
+        calendar_entry_requests=calendar_entry_requests or [],
         created_by_label=_actor_label(
             event.created_by, event.created_by_app_installation
         ),
@@ -403,6 +408,45 @@ def event_reference_requests(session, event_ids: Iterable[ObjectId]) -> Dict:
                 review_status=row[2],
                 rejection_reason=row[3],
                 admin_unit=OrganizationBadgeReadModel(
+                    id=row[4], name=row[5], is_verified=bool(row[6])
+                ),
+            )
+        )
+
+    return result
+
+
+def event_calendar_entry_requests(session, event_ids: Iterable[ObjectId]) -> Dict:
+    """event id → the calendar requests sent for it."""
+    ids = set(event_ids)
+
+    if not ids:
+        return {}
+
+    rows = session.execute(
+        select(
+            CalendarEntryRequest.id,
+            CalendarEntryRequest.event_id,
+            CalendarEntryRequest.review_status,
+            Calendar.name,
+            AdminUnit.id,
+            AdminUnit.name,
+            AdminUnit.is_verified,
+        )
+        .join(Calendar, Calendar.id == CalendarEntryRequest.calendar_id)
+        .join(AdminUnit, AdminUnit.id == Calendar.admin_unit_id)
+        .where(CalendarEntryRequest.event_id.in_(ids))
+        .order_by(CalendarEntryRequest.id)
+    ).all()
+    result: Dict = {}
+
+    for row in rows:
+        result.setdefault(row[1], []).append(
+            EventCalendarEntryRequestItemReadModel(
+                id=row[0],
+                review_status=row[2],
+                calendar_name=row[3],
+                organization=OrganizationBadgeReadModel(
                     id=row[4], name=row[5], is_verified=bool(row[6])
                 ),
             )

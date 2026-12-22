@@ -134,7 +134,7 @@ test.describe("Event", () => {
     await page.locator(".modal.show .btn-close").click();
     await expect(page.locator(".modal.show")).toHaveCount(0);
 
-    await page.getByRole("button", { name: "Zum Kalender" }).click();
+    await page.getByRole("button", { name: "Termin speichern" }).click();
     await expect(page.locator(".modal.show")).toContainText("Outlook");
     await page.locator(".modal.show .btn-close").click();
     await expect(page.locator(".modal.show")).toHaveCount(0);

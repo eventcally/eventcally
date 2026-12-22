@@ -364,6 +364,14 @@ class PublicEventReferenceRequest(BaseModel):
     organization: PublicOrganizationBadge
 
 
+class PublicEventCalendarEntryRequest(BaseModel):
+    id: int
+    review_status: Optional[str] = None
+    review_status_label: Optional[str] = None
+    calendar_name: str
+    organization: PublicOrganizationBadge
+
+
 class PublicEventDateRow(BaseModel):
     id: int
     start: datetime
@@ -464,6 +472,7 @@ class PublicEventDetail(BaseModel):
     categories: List[PublicEventCategoryGroup] = []
     references: List[PublicEventReferrer] = []
     reference_requests: List[PublicEventReferenceRequest] = []
+    calendar_entry_requests: List[PublicEventCalendarEntryRequest] = []
     # The public calendars of other organizations that contain the event; only for
     # editors of the event (`None` for everybody else).
     public_calendars: Optional[List[PublicCalendarRef]] = None

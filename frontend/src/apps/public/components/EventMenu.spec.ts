@@ -50,7 +50,7 @@ describe("EventMenu", () => {
   it("offers adding to a calendar when the session's organization has calendars", async () => {
     await mountMenu(none, 7);
 
-    expect(items()).toEqual([["Add to organization calendar", null], ["More…", "/event/4/actions"]]);
+    expect(items()).toEqual([["Add to own calendar", null], ["More…", "/event/4/actions"]]);
   });
 
   it("only offers more for a signed-in visitor", async () => {
@@ -88,7 +88,7 @@ describe("EventMenu calendar entry requests", () => {
   it("links the request page", async () => {
     await mountMenu({ ...none, can_create_calendar_entry_request: true });
 
-    const link = items().find(([label]) => label === "Request calendar entry");
+    const link = items().find(([label]) => label === "Request calendar listing");
     expect(link![1]).toMatch(/\/outgoing_calendar_entry_request\/create_for_event\/\d+$/);
   });
 });

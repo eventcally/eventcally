@@ -169,7 +169,7 @@ const requestPill = (status: string | null | undefined) =>
                 <i class="fa fa-share-alt"></i> {{ t("Share") }}
               </button>
               <button type="button" class="btn btn-outline-secondary me-1 mb-1" @click="calendarVisible = true">
-                <i class="fa fa-calendar"></i> {{ t("Add to calendar") }}
+                <i class="fa fa-calendar"></i> {{ t("Save date") }}
               </button>
               <a
                 v-if="event.rights.can_update_event"
@@ -304,7 +304,7 @@ const requestPill = (status: string | null | undefined) =>
           </div>
           <div v-if="event.rights.can_reference_event" class="ms-3 mb-3">
             <a :href="publicPages.eventReference(event.id)" class="btn btn-outline-secondary"
-              ><i class="fa fa-link"></i> {{ t("Reference event") }}</a
+              ><i class="fa fa-thumbs-up"></i> {{ t("Reference event") }}</a
             >
           </div>
         </div>
@@ -329,7 +329,36 @@ const requestPill = (status: string | null | undefined) =>
             <a
               :href="manage.eventReferenceRequestCreate(event.organization_id, event.id)"
               class="btn btn-outline-secondary"
-              ><i class="fa fa-link"></i> {{ t("Request reference") }}</a
+              ><i class="fa fa-thumbs-up"></i> {{ t("Request reference") }}</a
+            >
+          </div>
+        </div>
+
+        <div
+          v-if="event.rights.can_create_calendar_entry_request"
+          class="card mb-3"
+          data-test="calendar-requests"
+        >
+          <div class="card-body pb-0">
+            <h2 class="mt-0">{{ t("Calendar requests") }}</h2>
+          </div>
+          <div class="list-group list-group-flush mb-4" style="max-height: 30vh; overflow-y: auto">
+            <span v-for="request in event.calendar_entry_requests" :key="request.id" class="list-group-item">
+              <a :href="manage.outgoingCalendarEntryRequest(event.organization_id, request.id)"
+                >{{ request.calendar_name }} ({{ request.organization.name }})</a
+              >
+              <span
+                v-if="request.review_status"
+                :class="['badge', 'rounded-pill', 'ms-1', requestPill(request.review_status)]"
+                >{{ request.review_status_label }}</span
+              >
+            </span>
+          </div>
+          <div class="ms-3 mb-3">
+            <a
+              :href="manage.calendarEntryRequestCreate(event.organization_id, event.id)"
+              class="btn btn-outline-secondary"
+              ><i class="fa fa-calendar-check"></i> {{ t("Request calendar listing") }}</a
             >
           </div>
         </div>
@@ -356,7 +385,7 @@ const requestPill = (status: string | null | undefined) =>
               data-test="add-to-organization-calendar"
               @click="assignCalendarsVisible = true"
             >
-              <i class="fa fa-calendar-plus"></i> {{ t("Add to organization calendar") }}
+              <i class="fa fa-calendar-plus"></i> {{ t("Add to own calendar") }}
             </button>
             <CalendarAssignModal
               v-model="assignCalendarsVisible"

@@ -14,7 +14,7 @@ const { t } = useI18n();
 </script>
 
 <template>
-  <BModal v-model="visible" :title="t('Add to calendar')" no-footer centered>
+  <BModal v-model="visible" :title="t('Save date')" no-footer centered>
     <div class="list-group">
       <a class="list-group-item list-group-item-action" :href="links.ics"
         ><i class="fab fa-fw me-2 fa-microsoft"></i>Outlook</a

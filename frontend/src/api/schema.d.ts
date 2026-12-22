@@ -5448,6 +5448,11 @@ export interface components {
             calendars: components["schemas"]["CalendarChoice"][];
             /** Can Read References */
             can_read_references: boolean;
+            /**
+             * Can Request Calendar Entry
+             * @default false
+             */
+            can_request_calendar_entry: boolean;
             /** Can Request Reference */
             can_request_reference: boolean;
             /** Can Write */
@@ -6687,6 +6692,24 @@ export interface components {
              */
             updated_by_label: string | null;
         };
+        /** PublicEventCalendarEntryRequest */
+        PublicEventCalendarEntryRequest: {
+            /** Calendar Name */
+            calendar_name: string;
+            /** Id */
+            id: number;
+            organization: components["schemas"]["PublicOrganizationBadge"];
+            /**
+             * Review Status
+             * @default null
+             */
+            review_status: string | null;
+            /**
+             * Review Status Label
+             * @default null
+             */
+            review_status_label: string | null;
+        };
         /** PublicEventCategoryGroup */
         PublicEventCategoryGroup: {
             /** Label */
@@ -6860,6 +6883,11 @@ export interface components {
              * @default null
              */
             booked_up: boolean | null;
+            /**
+             * Calendar Entry Requests
+             * @default []
+             */
+            calendar_entry_requests: components["schemas"]["PublicEventCalendarEntryRequest"][];
             calendar_links: components["schemas"]["PublicCalendarLinks"];
             /** @default null */
             calendar_organization: components["schemas"]["PublicOrganizationRef"] | null;

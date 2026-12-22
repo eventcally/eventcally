@@ -5540,6 +5540,11 @@
             "title": "Can Read References",
             "type": "boolean"
           },
+          "can_request_calendar_entry": {
+            "default": false,
+            "title": "Can Request Calendar Entry",
+            "type": "boolean"
+          },
           "can_request_reference": {
             "title": "Can Request Reference",
             "type": "boolean"
@@ -8538,6 +8543,52 @@
         "title": "PublicEventAudit",
         "type": "object"
       },
+      "PublicEventCalendarEntryRequest": {
+        "properties": {
+          "calendar_name": {
+            "title": "Calendar Name",
+            "type": "string"
+          },
+          "id": {
+            "title": "Id",
+            "type": "integer"
+          },
+          "organization": {
+            "$ref": "#/components/schemas/PublicOrganizationBadge"
+          },
+          "review_status": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Review Status"
+          },
+          "review_status_label": {
+            "anyOf": [
+              {
+                "type": "string"
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "default": null,
+            "title": "Review Status Label"
+          }
+        },
+        "required": [
+          "id",
+          "calendar_name",
+          "organization"
+        ],
+        "title": "PublicEventCalendarEntryRequest",
+        "type": "object"
+      },
       "PublicEventCategoryGroup": {
         "properties": {
           "label": {
@@ -8952,6 +9003,14 @@
             ],
             "default": null,
             "title": "Booked Up"
+          },
+          "calendar_entry_requests": {
+            "default": [],
+            "items": {
+              "$ref": "#/components/schemas/PublicEventCalendarEntryRequest"
+            },
+            "title": "Calendar Entry Requests",
+            "type": "array"
           },
           "calendar_links": {
             "$ref": "#/components/schemas/PublicCalendarLinks"

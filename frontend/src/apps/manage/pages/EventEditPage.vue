@@ -734,7 +734,7 @@ onMounted(load);
           <div class="card-body pb-0">
             <p class="text-muted">
               {{ t("References are important for the visibility of your events.") }}
-              {{ t("Select organizations to display your event on their calendars.") }}
+              {{ t("Select organizations that should recommend your event.") }}
             </p>
             <div class="mb-3" data-test="reference-requests">
               <BFormCheckbox

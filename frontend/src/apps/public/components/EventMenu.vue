@@ -40,23 +40,28 @@ const showCalendars = ref(false);
     <BDropdownItem v-if="rights.can_duplicate_event" :href="manage.eventDuplicate(organizationId, eventId)"
       ><i class="fa fa-fw me-2 fa-copy"></i>{{ t("Duplicate event") }}</BDropdownItem
     >
-    <BDropdownDivider />
-    <BDropdownItem
-      v-if="rights.can_create_reference_request"
-      :href="manage.eventReferenceRequestCreate(organizationId, eventId)"
-      ><i class="fa fa-fw me-2 fa-link"></i>{{ t("Request reference") }}</BDropdownItem
-    >
-    <BDropdownItem
-      v-if="rights.can_create_calendar_entry_request"
-      :href="manage.calendarEntryRequestCreate(organizationId, eventId)"
-      ><i class="fa fa-fw me-2 fa-calendar-check"></i>{{ t("Request calendar entry") }}</BDropdownItem
-    >
-    <BDropdownItem v-if="rights.can_reference_event" :href="publicPages.eventReference(eventId)"
-      ><i class="fa fa-fw me-2 fa-link"></i>{{ t("Reference event") }}</BDropdownItem
-    >
-    <BDropdownItem v-if="calendarOrganizationId != null" data-test="add-to-calendar" @click="showCalendars = true"
-      ><i class="fa fa-fw me-2 fa-calendar-plus"></i>{{ t("Add to organization calendar") }}</BDropdownItem
-    >
+    <template v-if="rights.can_create_reference_request || rights.can_reference_event">
+      <BDropdownDivider />
+      <BDropdownItem
+        v-if="rights.can_create_reference_request"
+        :href="manage.eventReferenceRequestCreate(organizationId, eventId)"
+        ><i class="fa fa-fw me-2 fa-thumbs-up"></i>{{ t("Request reference") }}</BDropdownItem
+      >
+      <BDropdownItem v-if="rights.can_reference_event" :href="publicPages.eventReference(eventId)"
+        ><i class="fa fa-fw me-2 fa-thumbs-up"></i>{{ t("Reference event") }}</BDropdownItem
+      >
+    </template>
+    <template v-if="rights.can_create_calendar_entry_request || calendarOrganizationId != null">
+      <BDropdownDivider />
+      <BDropdownItem
+        v-if="rights.can_create_calendar_entry_request"
+        :href="manage.calendarEntryRequestCreate(organizationId, eventId)"
+        ><i class="fa fa-fw me-2 fa-calendar-check"></i>{{ t("Request calendar listing") }}</BDropdownItem
+      >
+      <BDropdownItem v-if="calendarOrganizationId != null" data-test="add-to-calendar" @click="showCalendars = true"
+        ><i class="fa fa-fw me-2 fa-calendar-plus"></i>{{ t("Add to own calendar") }}</BDropdownItem
+      >
+    </template>
     <BDropdownDivider />
     <BDropdownItem :href="publicPages.eventActions(eventId)">{{ t("More") }}&hellip;</BDropdownItem>
   </BDropdown>

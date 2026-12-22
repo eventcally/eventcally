@@ -16,7 +16,7 @@ test.describe("Calendar entry request", () => {
     const eventId = createEvent(adminUnitId);
 
     await page.goto(`/event/${eventId}/actions`);
-    await page.getByRole("link", { name: /Kalendereintrag anfragen/ }).click();
+    await page.getByRole("link", { name: /Kalenderaufnahme anfragen/ }).click();
     await expect(page).toHaveURL(/outgoing_calendar_entry_request\/create_for_event/);
     await typeahead(page, "calendar", "Spo", "Sport (Other Crew)");
     await screenshot(page, "create");

@@ -71,6 +71,7 @@ export function makeEvent(overrides: Partial<PublicEventDetail> = {}): PublicEve
     categories: [{ label: "Category", names: ["Music", "Art"] }],
     references: [],
     reference_requests: [],
+    calendar_entry_requests: [],
     dates: [{ id: 9, start: "2026-12-01T17:00:00Z", end: null, allday: false }],
     rights: { ...noRights },
     share_links: {

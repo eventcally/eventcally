@@ -197,6 +197,7 @@ class ManageEventListOptions(BaseModel):
     default_date_from: date
     can_write: bool
     can_request_reference: bool
+    can_request_calendar_entry: bool = False
     # Whether the list may include the events the organization references.
     can_read_references: bool
     can_write_references: bool

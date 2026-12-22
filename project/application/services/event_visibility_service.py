@@ -81,7 +81,7 @@ class EventVisibilityService:
 
     def redact_detail(self, actor: Optional[Actor], detail):
         """`redact_internal_tags` plus what only the organization's members see: who
-        created and last changed the event, and its reference requests."""
+        created and last changed the event, and its reference and calendar requests."""
         (detail,) = self.redact_internal_tags(actor, [detail])
         updates = {}
 
@@ -92,5 +92,15 @@ class EventVisibilityService:
             actor, detail.admin_unit_id, "outgoing_event_reference_requests:write"
         ):
             updates["reference_requests"] = []
+
+        if (
+            detail.calendar_entry_requests
+            and not self.authz.has_permission_for_admin_unit(
+                actor,
+                detail.admin_unit_id,
+                "outgoing_calendar_entry_requests:write",
+            )
+        ):
+            updates["calendar_entry_requests"] = []
 
         return detail.model_copy(update=updates) if updates else detail
