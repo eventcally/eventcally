@@ -57,6 +57,14 @@ onMounted(load);
             <small>{{ t("Ask another organization to reference your event on their calendar.") }}</small>
           </a>
           <a
+            v-if="event.rights.can_create_calendar_entry_request"
+            class="list-group-item list-group-item-action"
+            :href="manage.calendarEntryRequestCreate(event.organization_id, event.id)"
+          >
+            <p class="mb-1"><i class="fa fa-calendar-check"></i> {{ t("Request calendar entry") }}</p>
+            <small>{{ t("Ask another organization to add your event to one of its calendars.") }}</small>
+          </a>
+          <a
             v-if="event.rights.can_reference_event"
             class="list-group-item list-group-item-action"
             :href="publicPages.eventReference(event.id)"

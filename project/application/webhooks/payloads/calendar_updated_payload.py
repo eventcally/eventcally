@@ -21,6 +21,9 @@ class CalendarUpdatedPayload(WebhookPayloadBase):
     name: OptionalChangedValue[str] = OptionalChangedValueField()
     description: OptionalChangedOptionalValue[str] = OptionalChangedValueField()
     private: OptionalChangedValue[bool] = OptionalChangedValueField()
+    incoming_reference_requests_allowed: OptionalChangedValue[bool] = (
+        OptionalChangedValueField()
+    )
 
     @classmethod
     def from_event(cls, e: events.CalendarUpdated, ctx: AbstractWebhookMapperContext):
@@ -31,4 +34,5 @@ class CalendarUpdatedPayload(WebhookPayloadBase):
             name=e.name,
             description=e.description,
             private=e.private,
+            incoming_reference_requests_allowed=e.incoming_reference_requests_allowed,
         )

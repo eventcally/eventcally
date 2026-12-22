@@ -215,3 +215,19 @@ def test_get_event_carries_the_calendar_organization(client, app, db, seeder, ut
 
     utils.logout()
     assert utils.get_json_ok(_event_url(event_id)).json["calendar_organization"] is None
+
+
+def test_get_event_offers_calendar_entry_requests(client, app, db, seeder, utils):
+    user_id, admin_unit_id = seeder.setup_base()
+    event_id = seeder.create_event(admin_unit_id)
+
+    rights = utils.get_json_ok(_event_url(event_id)).json["rights"]
+    assert not rights["can_create_calendar_entry_request"]
+
+    other_id = seeder.create_admin_unit(
+        seeder.create_user("other@test.de"), "Other Crew", verified=True
+    )
+    seeder.create_calendar(other_id, incoming_reference_requests_allowed=True)
+
+    rights = utils.get_json_ok(_event_url(event_id)).json["rights"]
+    assert rights["can_create_calendar_entry_request"]

@@ -7,6 +7,7 @@ export const noRights = {
   can_verify_event: false,
   can_reference_event: false,
   can_create_reference_request: false,
+  can_create_calendar_entry_request: false,
   can_create_event: false,
   can_view_actions: false,
   can_update_event: false,

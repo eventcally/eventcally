@@ -21,6 +21,7 @@ class CalendarAggregate(BaseAggregate):
     name: TrimmedText
     description: Optional[str] = None
     private: bool = False
+    incoming_reference_requests_allowed: bool = False
 
     @field_validator("name")
     @classmethod
@@ -37,6 +38,7 @@ class CalendarAggregate(BaseAggregate):
         name: str,
         description: Optional[str] = None,
         private: bool = False,
+        incoming_reference_requests_allowed: bool = False,
     ) -> CalendarAggregate:
         instance = cls(
             id=-1,
@@ -44,6 +46,7 @@ class CalendarAggregate(BaseAggregate):
             name=name,
             description=description,
             private=private,
+            incoming_reference_requests_allowed=incoming_reference_requests_allowed,
         )
 
         instance.domain_events.append(
@@ -54,6 +57,9 @@ class CalendarAggregate(BaseAggregate):
                 name=instance.name,
                 description=instance.description,
                 private=instance.private,
+                incoming_reference_requests_allowed=(
+                    instance.incoming_reference_requests_allowed
+                ),
             )
         )
         return instance
@@ -64,6 +70,7 @@ class CalendarAggregate(BaseAggregate):
         name: Unsetable[str] = unset,
         description: NullableUnsetable[str] = unset,
         private: Unsetable[bool] = unset,
+        incoming_reference_requests_allowed: Unsetable[bool] = unset,
     ):
         event = CalendarUpdated(
             actor=actor, id=self.id, admin_unit_id=self.admin_unit_id
@@ -72,6 +79,11 @@ class CalendarAggregate(BaseAggregate):
         self._update_field_with_value("name", name, event)
         self._update_field_with_value("description", description, event)
         self._update_field_with_value("private", private, event)
+        self._update_field_with_value(
+            "incoming_reference_requests_allowed",
+            incoming_reference_requests_allowed,
+            event,
+        )
 
         self.validate_self()
 

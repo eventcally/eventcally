@@ -49,6 +49,7 @@ class _ConcreteUoW(AbstractUnitOfWork):
         self.custom_widgets = _MockRepo()
         self.calendars = _MockRepo()
         self.calendar_entries = _MockRepo()
+        self.calendar_entry_requests = _MockRepo()
         self.api_keys = _MockRepo()
         self.app_keys = _MockRepo()
         self.oauth2_clients = _MockRepo()

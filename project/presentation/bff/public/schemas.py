@@ -376,6 +376,7 @@ class PublicEventRights(BaseModel):
     can_verify_event: bool
     can_reference_event: bool
     can_create_reference_request: bool
+    can_create_calendar_entry_request: bool
     can_create_event: bool
     can_view_actions: bool
     can_update_event: bool
@@ -418,6 +419,8 @@ class PublicCalendar(BaseModel):
     manage_url: Optional[str] = None
     # The session's organization when it may put events into its calendars.
     calendar_organization: Optional[PublicOrganizationRef] = None
+    # The session's organization if it may suggest its events for this calendar.
+    request_organization: Optional[PublicOrganizationRef] = None
 
 
 class PublicCalendarRef(BaseModel):

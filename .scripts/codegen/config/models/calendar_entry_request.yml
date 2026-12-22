@@ -1,0 +1,24 @@
+models:
+  - name: CalendarEntryRequest
+    mixins: [Trackable]
+    columns:
+      - name: review_status
+        type: enum
+        enum: [inbox, verified, rejected]
+      - name: rejection_reason
+        type: enum
+        enum: [duplicate, untrustworthy, illegal, irrelevant]
+    relationships:
+      - name: calendar
+        target_model: Calendar
+        pattern: many-to-one
+        relation: parent
+        back_populates: entry_requests
+      - name: event
+        target_model: Event
+        pattern: many-to-one
+        relation: parent
+        back_populates: calendar_entry_requests
+    constraints:
+      - type: unique
+        columns: [calendar_id, event_id]

@@ -1,6 +1,9 @@
 from .abstract_api_key_repository import AbstractApiKeyRepository
 from .abstract_app_key_repository import AbstractAppKeyRepository
 from .abstract_calendar_entry_repository import AbstractCalendarEntryRepository
+from .abstract_calendar_entry_request_repository import (
+    AbstractCalendarEntryRequestRepository,
+)
 from .abstract_calendar_repository import AbstractCalendarRepository
 from .abstract_custom_widget_repository import AbstractCustomWidgetRepository
 from .abstract_event_organizer_repository import AbstractEventOrganizerRepository
@@ -28,6 +31,7 @@ __all__ = [
     "AbstractApiKeyRepository",
     "AbstractAppKeyRepository",
     "AbstractCalendarEntryRepository",
+    "AbstractCalendarEntryRequestRepository",
     "AbstractCalendarRepository",
     "AbstractCustomWidgetRepository",
     "AbstractEventOrganizerRepository",

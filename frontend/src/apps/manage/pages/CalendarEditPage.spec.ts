@@ -51,24 +51,46 @@ describe("CalendarEditPage", () => {
 
     expect(POST).toHaveBeenCalledWith(BASE, {
       params: { path: { id: 3 } },
-      body: { name: "Sport", description: "Text", private: true, inline: false },
+      body: {
+        name: "Sport",
+        description: "Text",
+        private: true,
+        incoming_reference_requests_allowed: false,
+        inline: false,
+      },
     });
     expect(assign).toHaveBeenCalledWith("/manage/admin_unit/3/calendars");
   });
 
   it("loads and updates a calendar", async () => {
-    answers(form({ id: 4, name: "Sport", description: "Alt", private: true }));
+    answers(
+      form({
+        id: 4,
+        name: "Sport",
+        description: "Alt",
+        private: true,
+        incoming_reference_requests_allowed: true,
+      }),
+    );
     PUT.mockResolvedValue({ data: { id: 4, redirect_url: "/manage/admin_unit/3/calendars" } });
     const { wrapper } = await mountPage(CalendarEditPage, { organizationId: 3, id: 4 }, "/x");
 
     expect((wrapper.find("#name").element as HTMLInputElement).value).toBe("Sport");
     expect((wrapper.find("#private").element as HTMLInputElement).checked).toBe(true);
+    // A private calendar keeps the stored value but cannot change it.
+    expect(wrapper.find("#incoming_reference_requests_allowed").attributes("disabled")).toBeDefined();
     await wrapper.find("form").trigger("submit");
     await flushPromises();
 
     expect(PUT).toHaveBeenCalledWith(`${BASE}/{calendar_id}`, {
       params: { path: { id: 3, calendar_id: 4 } },
-      body: { name: "Sport", description: "Alt", private: true, inline: false },
+      body: {
+        name: "Sport",
+        description: "Alt",
+        private: true,
+        incoming_reference_requests_allowed: true,
+        inline: false,
+      },
     });
   });
 

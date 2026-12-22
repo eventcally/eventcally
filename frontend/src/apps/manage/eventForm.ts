@@ -51,6 +51,8 @@ export interface EventFormValue {
   attendanceMode: Schemas["EventAttendanceMode"];
   rating: number;
   referenceRequestIds: number[];
+  // Calendars of other organizations to ask for an entry (create only).
+  calendarRequestIds: number[];
   // The organization's calendars the event is in (the field needs calendars:write).
   calendarIds: number[];
 }
@@ -83,6 +85,7 @@ export const EVENT_FORM_FIELDS = [
   "attendance_mode",
   "rating",
   "reference_request_ids",
+  "calendar_request_ids",
   "calendar_ids",
 ];
 
@@ -195,6 +198,7 @@ export function eventFormValue(data: EventForm): EventFormValue {
     attendanceMode: data.attendance_mode as Schemas["EventAttendanceMode"],
     rating: data.rating ?? 50,
     referenceRequestIds: data.reference_request_ids ?? [],
+    calendarRequestIds: [],
     calendarIds: data.calendar_ids ?? [],
   };
 }

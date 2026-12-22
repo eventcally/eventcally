@@ -19,6 +19,7 @@ class CalendarListItemReadModel(BaseReadModel):
     name: str
     description: Optional[str] = None
     private: bool = False
+    incoming_reference_requests_allowed: bool = False
     number_of_events: int = 0
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
@@ -36,6 +37,7 @@ class CalendarReadModel(BaseReadModel):
     name: str
     description: Optional[str] = None
     private: bool = False
+    incoming_reference_requests_allowed: bool = False
     created_at: Optional[datetime] = None
     updated_at: Optional[datetime] = None
 

@@ -7,6 +7,9 @@ from .app_updated import AppUpdated
 from .base import Event
 from .calendar_created import CalendarCreated
 from .calendar_deleted import CalendarDeleted
+from .calendar_entry_request_created import CalendarEntryRequestCreated
+from .calendar_entry_request_deleted import CalendarEntryRequestDeleted
+from .calendar_entry_request_reviewed import CalendarEntryRequestReviewed
 from .calendar_updated import CalendarUpdated
 from .event_added_to_calendar import EventAddedToCalendar
 from .event_created import EventCreated
@@ -38,6 +41,9 @@ from .webhook_delivery_created import WebhookDeliveryCreated
 
 __all__ = [
     "CalendarCreated",
+    "CalendarEntryRequestCreated",
+    "CalendarEntryRequestDeleted",
+    "CalendarEntryRequestReviewed",
     "CalendarDeleted",
     "CalendarUpdated",
     "Event",

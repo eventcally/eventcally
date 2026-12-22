@@ -21,6 +21,9 @@ from project.infrastructure.models import (
     AdminUnitMember,
     AdminUnitVerificationRequest,
     AdminUnitVerificationRequestReviewStatus,
+    Calendar,
+    CalendarEntryRequest,
+    CalendarEntryRequestReviewStatus,
     EventReference,
     EventReferenceRequest,
     EventReferenceRequestReviewStatus,
@@ -344,6 +347,50 @@ def create_incoming_reference_request(admin_unit_id):
         "other_admin_unit_id": other_admin_unit_id,
         "event_id": event_id,
         "reference_request_id": reference_request_id,
+    }
+    click.echo(json.dumps(result))
+
+
+def _create_calendar(admin_unit_id, name, incoming_requests=True):
+    calendar = Calendar()
+    calendar.admin_unit_id = admin_unit_id
+    calendar.name = name
+    calendar.private = False
+    calendar.incoming_reference_requests_allowed = incoming_requests
+    db.session.add(calendar)
+    db.session.commit()
+    return calendar.id
+
+
+@test_cli.command("calendar-create")
+@click.argument("admin_unit_id", type=click.INT)
+@click.argument("name")
+def create_calendar(admin_unit_id, name):
+    calendar_id = _create_calendar(admin_unit_id, name)
+    click.echo(json.dumps({"calendar_id": calendar_id}))
+
+
+@test_cli.command("calendar-entry-request-create-incoming")
+@click.argument("admin_unit_id", type=click.INT)
+def create_incoming_calendar_entry_request(admin_unit_id):
+    calendar_id = _create_calendar(admin_unit_id, "My Calendar")
+    other_user_id = _create_user("other@test.de")
+    # Only verified organizations can ask (and have public events).
+    other_admin_unit_id = _create_admin_unit(other_user_id, "Other Crew", verified=True)
+    event_id = _create_event(other_admin_unit_id)
+
+    request = CalendarEntryRequest()
+    request.calendar_id = calendar_id
+    request.event_id = event_id
+    request.review_status = CalendarEntryRequestReviewStatus.inbox
+    db.session.add(request)
+    db.session.commit()
+
+    result = {
+        "calendar_id": calendar_id,
+        "other_admin_unit_id": other_admin_unit_id,
+        "event_id": event_id,
+        "calendar_entry_request_id": request.id,
     }
     click.echo(json.dumps(result))
 

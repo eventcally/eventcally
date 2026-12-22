@@ -16,3 +16,6 @@ class CalendarUpdated(Event):
     name: OptionalChangedValue[str] = OptionalChangedValueField()
     description: OptionalChangedOptionalValue[str] = OptionalChangedValueField()
     private: OptionalChangedValue[bool] = OptionalChangedValueField()
+    incoming_reference_requests_allowed: OptionalChangedValue[bool] = (
+        OptionalChangedValueField()
+    )

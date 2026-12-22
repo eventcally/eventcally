@@ -1211,3 +1211,66 @@ def test_foreign_calendar_ids_reject_the_whole_save(client, app, seeder, utils, 
     assert response.status_code == 422
     assert response.json["errors"][0]["loc"][-1] == "calendar_ids"
     assert _find_event(app, admin_unit_id, "Neue Veranstaltung") is None
+
+
+def _requestable_calendar(seeder, name="Other Calendar"):
+    other_id = _other_organization(seeder)
+    return seeder.create_calendar(
+        other_id, name, incoming_reference_requests_allowed=True
+    )
+
+
+def _calendar_requests(app):
+    with app.app_context():
+        from project.infrastructure.models import CalendarEntryRequest
+
+        return [(r.calendar_id, r.event_id) for r in CalendarEntryRequest.query]
+
+
+def test_create_form_offers_calendar_requests(client, seeder, utils, setup):
+    admin_unit_id, event_id = setup
+    url = _urls(admin_unit_id, event_id)["create_form"]
+
+    body = utils.get_json_ok(url).json
+    assert body["can_request_calendar_entry"] is False
+    assert body["calendar_request_choices"] == []
+
+    calendar_id = _requestable_calendar(seeder)
+    body = utils.get_json_ok(url).json
+    assert body["can_request_calendar_entry"] is True
+    assert body["calendar_request_choices"] == []
+
+    seeder.create_calendar_entry_request(calendar_id, event_id)
+    body = utils.get_json_ok(url).json
+    assert [c["id"] for c in body["calendar_request_choices"]] == [calendar_id]
+
+
+@pytest.mark.parametrize("public_status, requested", [(2, True), (1, False)])
+def test_create_requests_calendar_entries(
+    client, app, seeder, utils, setup, public_status, requested
+):
+    admin_unit_id, event_id = setup
+    calendar_id = _requestable_calendar(seeder)
+    body = _body(
+        seeder,
+        admin_unit_id,
+        calendar_request_ids=[calendar_id, calendar_id],
+        public_status=public_status,
+    )
+
+    response = utils.post_json(_urls(admin_unit_id, event_id)["events"], body)
+
+    assert response.status_code == 201
+    expected = [(calendar_id, response.json["id"])] if requested else []
+    assert _calendar_requests(app) == expected
+
+
+def test_create_rejects_unknown_calendar_request(client, app, seeder, utils, setup):
+    admin_unit_id, event_id = setup
+    body = _body(seeder, admin_unit_id, calendar_request_ids=[4711])
+
+    response = utils.post_json(_urls(admin_unit_id, event_id)["events"], body)
+
+    assert response.status_code == 422
+    assert response.json["errors"][0]["loc"] == ["calendar_request_ids"]
+    assert _find_event(app, admin_unit_id, "Neue Veranstaltung") is None

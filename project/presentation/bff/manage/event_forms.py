@@ -10,12 +10,14 @@ from markupsafe import Markup, escape
 
 from project.application.commands import (
     CreateEventCommand,
+    RequestCalendarEntryCommand,
     RequestEventReferenceCommand,
     SetEventCalendarsCommand,
     UpdateEventCommand,
 )
 from project.application.message_bus import MessageBus
 from project.application.queries import (
+    AnyCalendarAcceptsRequestsQuery,
     GetCustomEventCategoryQuery,
     GetEventCategoryByNameQuery,
     GetEventCategoryQuery,
@@ -23,10 +25,12 @@ from project.application.queries import (
     GetEventOrganizerRefQuery,
     GetEventPlaceRefQuery,
     ListAllEventCategoriesQuery,
+    ListCalendarEntryRequestSuggestionsQuery,
     ListCustomEventCategorySetsQuery,
     ListEventCalendarIdsQuery,
     ListReferenceRequestSuggestionsQuery,
     LookupCustomEventCategoriesQuery,
+    LookupRequestableCalendarsQuery,
     PageRequest,
 )
 from project.application.query_bus import QueryBus
@@ -42,6 +46,10 @@ from project.domain.models.value_objects.event_date_definition_value_object impo
 from project.domain.translation import dummy_gettext
 from project.presentation.bff.errors import FieldValidationError
 from project.presentation.bff.manage import bff_manage_bp
+from project.presentation.bff.manage.calendar_entry_requests import (
+    get_request_success_text,
+    requestable_calendar,
+)
 from project.presentation.bff.manage.calendars import calendar_choices
 from project.presentation.bff.manage.events import LOOKUP_PER_PAGE
 from project.presentation.bff.manage.image_form import image_form_value, image_from_save
@@ -65,6 +73,7 @@ from project.presentation.bff.manage.schemas import (
 )
 from project.presentation.bff.routing import bff_route
 from project.presentation.shared.access import (
+    can_request_calendar_entry_from_admin_unit,
     can_request_event_reference_from_admin_unit,
     get_admin_unit_for_manage,
     has_access,
@@ -288,6 +297,47 @@ def _reference_request_suggestions(id: int, query_bus: QueryBus):
     return choices, list(suggestions.selected_ids)
 
 
+def _calendar_request_suggestions(id: int, query_bus: QueryBus):
+    """Whether calendars can be requested for a new event, and those asked before."""
+    admin_unit = get_admin_unit_for_manage(id)
+
+    if not can_request_calendar_entry_from_admin_unit(
+        admin_unit
+    ) or not query_bus.handle(
+        AnyCalendarAcceptsRequestsQuery(exclude_admin_unit_id=id)
+    ):
+        return False, []
+
+    suggestions = query_bus.handle(
+        ListCalendarEntryRequestSuggestionsQuery(admin_unit_id=id)
+    )
+    return True, [requestable_calendar(c) for c in suggestions]
+
+
+def _calendar_request_names(id: int, calendar_ids: list, query_bus: QueryBus, errors):
+    """The names of the requested calendars; an error when one cannot be asked."""
+    if not calendar_ids:
+        return {}
+
+    names = {}
+    allowed = can_request_calendar_entry_from_admin_unit(get_admin_unit_for_manage(id))
+
+    for calendar_id in dict.fromkeys(calendar_ids):
+        calendars = allowed and query_bus.handle(
+            LookupRequestableCalendarsQuery(
+                admin_unit_id=id, calendar_id=calendar_id, limit=1
+            )
+        )
+
+        if not calendars:
+            _invalid_choice(["calendar_request_ids"], errors)
+            break
+
+        names[calendar_id] = calendars[0].name
+
+    return names
+
+
 def _required(loc: list, errors: list):
     errors.append((loc, gettext("This field is required.")))
 
@@ -462,6 +512,11 @@ def get_event_create_form(
     form = _base_form(id, query_bus)
     choices, selected_ids = _reference_request_suggestions(id, query_bus)
     form.update(reference_request_choices=choices, reference_request_ids=selected_ids)
+    can_request, calendar_choices_ = _calendar_request_suggestions(id, query_bus)
+    form.update(
+        can_request_calendar_entry=can_request,
+        calendar_request_choices=calendar_choices_,
+    )
 
     if query.template_id:
         # A template of another organization is allowed (read visibility applies).
@@ -544,6 +599,9 @@ def create_event(
             _invalid_choice(["reference_request_ids"], errors)
 
     calendar_ids = _calendar_ids(id, body, query_bus, errors)
+    calendar_request_names = _calendar_request_names(
+        id, body.calendar_request_ids, query_bus, errors
+    )
 
     if errors:
         raise FieldValidationError(errors=errors)
@@ -586,6 +644,14 @@ def create_event(
                 ),
                 "success",
             )
+
+        for calendar_id, calendar_name in calendar_request_names.items():
+            message_bus.handle_command(
+                RequestCalendarEntryCommand(
+                    actor=actor(), calendar_id=calendar_id, event_id=result.id
+                )
+            )
+            flash(get_request_success_text(calendar_name), "success")
 
     return EventSaved(
         id=result.id, redirect_url=url_for("main.event_actions", event_id=result.id)

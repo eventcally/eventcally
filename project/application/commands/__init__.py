@@ -82,6 +82,7 @@ from .invite_user_to_organization_command import (
     InviteUserToOrganizationCommandResult,
 )
 from .leave_organization_command import LeaveOrganizationCommand
+from .reject_calendar_entry_request_command import RejectCalendarEntryRequestCommand
 from .reject_event_reference_request_command import RejectEventReferenceRequestCommand
 from .reject_organization_verification_request_command import (
     RejectOrganizationVerificationRequestCommand,
@@ -89,6 +90,10 @@ from .reject_organization_verification_request_command import (
 from .remove_event_from_calendar_command import RemoveEventFromCalendarCommand
 from .remove_organization_member_command import RemoveOrganizationMemberCommand
 from .report_event_command import ReportEventCommand
+from .request_calendar_entry_command import (
+    RequestCalendarEntryCommand,
+    RequestCalendarEntryCommandResult,
+)
 from .request_event_reference_command import (
     RequestEventReferenceCommand,
     RequestEventReferenceCommandResult,
@@ -141,6 +146,7 @@ from .update_user_notification_settings_command import (
     UpdateUserNotificationSettingsCommand,
 )
 from .update_user_roles_command import UpdateUserRolesCommand
+from .verify_calendar_entry_request_command import VerifyCalendarEntryRequestCommand
 from .verify_event_reference_request_command import (
     VerifyEventReferenceRequestCommand,
     VerifyEventReferenceRequestCommandResult,
@@ -149,6 +155,7 @@ from .verify_organization_command import (
     VerifyOrganizationCommand,
     VerifyOrganizationCommandResult,
 )
+from .withdraw_calendar_entry_request_command import WithdrawCalendarEntryRequestCommand
 from .withdraw_event_reference_request_command import (
     WithdrawEventReferenceRequestCommand,
 )
@@ -273,4 +280,9 @@ __all__ = [
     "SendTestMailCommandResult",
     "UpdateSettingsCommand",
     "UpdatePlanningSettingsCommand",
+    "RequestCalendarEntryCommand",
+    "RequestCalendarEntryCommandResult",
+    "VerifyCalendarEntryRequestCommand",
+    "RejectCalendarEntryRequestCommand",
+    "WithdrawCalendarEntryRequestCommand",
 ]

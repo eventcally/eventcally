@@ -109,6 +109,9 @@ class SqlAlchemyCalendarReadRepository(AbstractCalendarReadRepository):
             name=calendar.name,
             description=calendar.description,
             private=calendar.private,
+            incoming_reference_requests_allowed=(
+                calendar.incoming_reference_requests_allowed
+            ),
             created_at=calendar.created_at,
             updated_at=calendar.updated_at,
         )
@@ -222,6 +225,9 @@ def _to_list_item(row) -> CalendarListItemReadModel:
         name=calendar.name,
         description=calendar.description,
         private=calendar.private,
+        incoming_reference_requests_allowed=(
+            calendar.incoming_reference_requests_allowed
+        ),
         number_of_events=number_of_events,
         created_at=calendar.created_at,
         updated_at=calendar.updated_at,

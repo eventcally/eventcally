@@ -11,6 +11,7 @@ import IcalExportModal from "@/shared/IcalExportModal.vue";
 import LinkifiedText from "@/shared/LinkifiedText.vue";
 import { publicPages } from "@/shared/legacy";
 import EventDateCard from "../components/EventDateCard.vue";
+import SuggestEventModal from "../components/SuggestEventModal.vue";
 
 type PublicCalendar = components["schemas"]["PublicCalendar"];
 type Page = components["schemas"]["PublicEventDatePage"];
@@ -28,6 +29,8 @@ const icalVisible = ref(false);
 const calendarOrganizationId = computed(() => calendar.value?.calendar_organization?.id ?? null);
 const calendarEventId = ref<number | null>(null);
 const showCalendars = ref(false);
+const requestOrganizationId = computed(() => calendar.value?.request_organization?.id ?? null);
+const showSuggest = ref(false);
 
 function assignCalendars(eventId: number) {
   calendarEventId.value = eventId;
@@ -106,6 +109,15 @@ onMounted(async () => {
             <a class="btn btn-outline-secondary" :href="searchUrl" data-test="search">
               <i class="fa fa-fw me-1 fa-search"></i>{{ t("Search events") }}
             </a>
+            <button
+              v-if="requestOrganizationId !== null"
+              type="button"
+              class="btn btn-outline-secondary"
+              data-test="suggest"
+              @click="showSuggest = true"
+            >
+              <i class="fa fa-fw me-1 fa-lightbulb"></i>{{ t("Suggest event") }}
+            </button>
             <a
               v-if="calendar.manage_url"
               class="btn btn-outline-secondary"
@@ -117,6 +129,12 @@ onMounted(async () => {
           </div>
 
           <IcalExportModal v-if="!calendar.private" v-model="icalVisible" :url="calendar.ical_url" />
+          <SuggestEventModal
+            v-if="requestOrganizationId !== null"
+            v-model="showSuggest"
+            :organization-id="requestOrganizationId"
+            :calendar-id="id"
+          />
         </div>
 
         <div data-test="dates">

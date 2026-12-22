@@ -1,0 +1,10 @@
+{% extends "email/layout.html" %}
+{% from "_macros.html" import render_event_in_email, render_event_changes, render_email_button %}
+{% block content %}
+<p>{{ _('An event in your calendar was changed.') }}</p>
+{{ render_event_in_email(event) }}
+{% if changes %}{{ render_event_changes(changes) }}{% endif %}
+{% for calendar in calendars %}
+{{ render_email_button(url_for('main.calendar', id=calendar.id, _external=True), _('Calendar') ~ ': ' ~ calendar.name) }}
+{% endfor %}
+{% endblock %}

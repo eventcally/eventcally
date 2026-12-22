@@ -300,6 +300,49 @@ export const routes: RouteRecordRaw[] = [
     }),
   },
   {
+    path: "/manage/admin_unit/:organizationId(\\d+)/incoming_calendar_entry_requests",
+    name: "incoming-calendar-entry-requests",
+    component: () => import("./pages/IncomingCalendarEntryRequestsPage.vue"),
+    props: (route) => ({
+      organizationId: Number(route.params.organizationId),
+    }),
+  },
+  {
+    path: "/manage/admin_unit/:organizationId(\\d+)/incoming_calendar_entry_request/:id(\\d+)/review",
+    name: "calendar-entry-request-review",
+    component: () => import("./pages/CalendarEntryRequestReviewPage.vue"),
+    props: (route) => ({
+      organizationId: Number(route.params.organizationId),
+      id: Number(route.params.id),
+    }),
+  },
+  {
+    path: "/manage/admin_unit/:organizationId(\\d+)/outgoing_calendar_entry_requests",
+    name: "outgoing-calendar-entry-requests",
+    component: () => import("./pages/OutgoingCalendarEntryRequestsPage.vue"),
+    props: (route) => ({
+      organizationId: Number(route.params.organizationId),
+    }),
+  },
+  {
+    path: "/manage/admin_unit/:organizationId(\\d+)/outgoing_calendar_entry_request/:id(\\d+)",
+    name: "outgoing-calendar-entry-request",
+    component: () => import("./pages/OutgoingCalendarEntryRequestPage.vue"),
+    props: (route) => ({
+      organizationId: Number(route.params.organizationId),
+      id: Number(route.params.id),
+    }),
+  },
+  {
+    path: "/manage/admin_unit/:organizationId(\\d+)/outgoing_calendar_entry_request/create_for_event/:eventId(\\d+)",
+    name: "calendar-entry-request-create",
+    component: () => import("./pages/CalendarEntryRequestCreatePage.vue"),
+    props: (route) => ({
+      organizationId: Number(route.params.organizationId),
+      eventId: Number(route.params.eventId),
+    }),
+  },
+  {
     path: "/manage/admin_unit/:organizationId(\\d+)/api_keys",
     name: "organization-api-keys",
     component: () => import("./pages/OrganizationApiKeysPage.vue"),

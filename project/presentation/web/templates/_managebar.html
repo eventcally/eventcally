@@ -17,6 +17,9 @@
                 <li class="nav-item dropdown">
                   <a class="nav-link dropdown-toggle text-truncate" href="#" id="navbarAdminUnitEventsDropdown" role="button" {{ bs.toggle }}="dropdown" aria-haspopup="true" aria-expanded="false">
                     {{ _('Events') }}
+                    {% if menu_options['calendar_entry_requests_incoming_badge'] > 0 %}
+                      <span class="{{ bs.badge }}">{{ menu_options['calendar_entry_requests_incoming_badge'] }}</span>
+                    {% endif %}
                   </a>
                   <div class="dropdown-menu" aria-labelledby="navbarAdminUnitEventsDropdown">
                     <a class="dropdown-item" href="{{ url_for('manage_admin_unit.events', id=current_admin_unit.id) }}">{{ _('Show events') }}</a>
@@ -24,6 +27,16 @@
                     {% if has_access(current_admin_unit, 'calendars:read') %}
                     <div class="dropdown-divider"></div>
                     <a class="dropdown-item" href="{{ url_for('manage_admin_unit.calendars', id=current_admin_unit.id) }}">{{ _('Calendars') }}</a>
+                    {% endif %}
+                    {% if has_access(current_admin_unit, 'incoming_calendar_entry_requests:read') %}
+                    <a class="dropdown-item" href="{{ url_for('manage_admin_unit.incoming_calendar_entry_requests', id=current_admin_unit.id) }}">{{ _('Incoming calendar requests') }}
+                      {% if menu_options['calendar_entry_requests_incoming_badge'] > 0 %}
+                        <span class="{{ bs.badge }}">{{ menu_options['calendar_entry_requests_incoming_badge'] }}</span>
+                      {% endif %}
+                    </a>
+                    {% endif %}
+                    {% if has_access(current_admin_unit, 'outgoing_calendar_entry_requests:read') %}
+                    <a class="dropdown-item" href="{{ url_for('manage_admin_unit.outgoing_calendar_entry_requests', id=current_admin_unit.id) }}">{{ _('Outgoing calendar requests') }}</a>
                     {% endif %}
                   </div>
                 </li>

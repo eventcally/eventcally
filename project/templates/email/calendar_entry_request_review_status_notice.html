@@ -1,0 +1,6 @@
+{% extends "email/layout.html" %}
+{% from "_macros.html" import render_email_button %}
+{% block content %}
+<p>{{ _('The status of your request for the calendar %(calendar)s has been updated.', calendar=request.calendar_name) }}</p>
+{{ render_email_button(url_for('manage_admin_unit.outgoing_calendar_entry_request', id=request.admin_unit_id, calendar_entry_request_id=request.id, _external=True), _('Click here to view the status')) }}
+{% endblock %}

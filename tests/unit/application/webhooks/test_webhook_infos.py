@@ -52,6 +52,9 @@ class TestAppInstallationWebhookInfos:
             "calendar.updated": "calendars:read",
             "calendar.deleted": "calendars:read",
             "calendar_entry.created": "calendars:read",
+            "calendar_entry_request.created": "incoming_calendar_entry_requests:read",
+            "calendar_entry_request.reviewed": "outgoing_calendar_entry_requests:read",
+            "calendar_entry_request.deleted": "incoming_calendar_entry_requests:read",
             "calendar_entry.deleted": "calendars:read",
         }
         for event_type, permission in expected.items():

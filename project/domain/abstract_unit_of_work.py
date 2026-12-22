@@ -8,6 +8,7 @@ from project.domain.repositories import (
     AbstractApiKeyRepository,
     AbstractAppKeyRepository,
     AbstractCalendarEntryRepository,
+    AbstractCalendarEntryRequestRepository,
     AbstractCalendarRepository,
     AbstractCustomWidgetRepository,
     AbstractEventOrganizerRepository,
@@ -66,6 +67,7 @@ class AbstractUnitOfWork(abc.ABC):
     custom_widgets: AbstractCustomWidgetRepository
     calendars: AbstractCalendarRepository
     calendar_entries: AbstractCalendarEntryRepository
+    calendar_entry_requests: AbstractCalendarEntryRequestRepository
     api_keys: AbstractApiKeyRepository
     app_keys: AbstractAppKeyRepository
     oauth2_clients: AbstractOAuth2ClientRepository
@@ -111,6 +113,7 @@ class AbstractUnitOfWork(abc.ABC):
         self._collect_domain_events_from_repo(self.custom_widgets)
         self._collect_domain_events_from_repo(self.calendars)
         self._collect_domain_events_from_repo(self.calendar_entries)
+        self._collect_domain_events_from_repo(self.calendar_entry_requests)
         self._collect_domain_events_from_repo(self.api_keys)
         self._collect_domain_events_from_repo(self.app_keys)
         self._collect_domain_events_from_repo(self.oauth2_clients)

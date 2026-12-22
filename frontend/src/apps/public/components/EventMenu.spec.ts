@@ -12,6 +12,7 @@ const none = {
   can_verify_event: false,
   can_reference_event: false,
   can_create_reference_request: false,
+  can_create_calendar_entry_request: false,
   can_create_event: false,
   can_view_actions: false,
   can_update_event: false,
@@ -76,5 +77,18 @@ describe("EventMenu", () => {
       "/event/4/reference",
       "/event/4/actions",
     ]);
+  });
+});
+
+describe("EventMenu calendar entry requests", () => {
+  beforeEach(() => {
+    document.body.innerHTML = "";
+  });
+
+  it("links the request page", async () => {
+    await mountMenu({ ...none, can_create_calendar_entry_request: true });
+
+    const link = items().find(([label]) => label === "Request calendar entry");
+    expect(link![1]).toMatch(/\/outgoing_calendar_entry_request\/create_for_event\/\d+$/);
   });
 });

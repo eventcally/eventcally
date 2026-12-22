@@ -134,6 +134,30 @@ app_installation_webhook_infos.append(
         payload_cls=payloads.CalendarEntryDeletedPayload,
     )
 )
+app_installation_webhook_infos.append(
+    AppInstallationWebhookInfo(
+        entity="calendar_entry_request",
+        action="created",
+        permissions=["incoming_calendar_entry_requests:read"],
+        payload_cls=payloads.CalendarEntryRequestCreatedPayload,
+    )
+)
+app_installation_webhook_infos.append(
+    AppInstallationWebhookInfo(
+        entity="calendar_entry_request",
+        action="reviewed",
+        permissions=["outgoing_calendar_entry_requests:read"],
+        payload_cls=payloads.CalendarEntryRequestReviewedPayload,
+    )
+)
+app_installation_webhook_infos.append(
+    AppInstallationWebhookInfo(
+        entity="calendar_entry_request",
+        action="deleted",
+        permissions=["incoming_calendar_entry_requests:read"],
+        payload_cls=payloads.CalendarEntryRequestDeletedPayload,
+    )
+)
 
 
 def get_app_installation_webhook_info_by_event_type(

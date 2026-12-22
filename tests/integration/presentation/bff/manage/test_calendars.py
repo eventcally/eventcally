@@ -147,6 +147,22 @@ def test_name_availability(client, seeder, utils):
 # writes
 
 
+def test_incoming_requests_flag(client, app, seeder, utils):
+    admin_unit_id = _setup(seeder, utils)
+    base = BASE.format(admin_unit_id)
+
+    response = utils.post_json(
+        base, {"name": "Sport", "incoming_reference_requests_allowed": True}
+    )
+    calendar_id = response.json["id"]
+    form = utils.get_json(f"{base}/{calendar_id}").json
+    assert form["incoming_reference_requests_allowed"] is True
+
+    utils.put_json(f"{base}/{calendar_id}", {"name": "Sport"})
+    form = utils.get_json(f"{base}/{calendar_id}").json
+    assert form["incoming_reference_requests_allowed"] is False
+
+
 def test_create_update_and_delete(client, app, seeder, utils):
     admin_unit_id = _setup(seeder, utils)
     base = BASE.format(admin_unit_id)

@@ -27,6 +27,9 @@ from project.infrastructure.repositories import (
 from project.infrastructure.repositories.sql_alchemy_app_repository import (
     SqlAlchemyAppRepository,
 )
+from project.infrastructure.repositories.sql_alchemy_calendar_entry_request_repository import (
+    SqlAlchemyCalendarEntryRequestRepository,
+)
 from project.infrastructure.repositories.sql_alchemy_organization_app_installation_repository import (
     SqlAlchemyOrganizationAppInstallationRepository,
 )
@@ -94,6 +97,9 @@ class SqlAlchemyUnitOfWork(AbstractUnitOfWork):
         self.custom_widgets = SqlAlchemyCustomWidgetRepository(self.session)
         self.calendars = SqlAlchemyCalendarRepository(self.session)
         self.calendar_entries = SqlAlchemyCalendarEntryRepository(self.session)
+        self.calendar_entry_requests = SqlAlchemyCalendarEntryRequestRepository(
+            self.session
+        )
         self.api_keys = SqlAlchemyApiKeyRepository(self.session)
         self.app_keys = SqlAlchemyAppKeyRepository(self.session)
         self.oauth2_clients = SqlAlchemyOAuth2ClientRepository(self.session)

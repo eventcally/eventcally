@@ -142,6 +142,7 @@ _add_org("event_organizers", lazy_gettext("Event organizers"))
 _add_org("event_places", lazy_gettext("Places"))
 _add_org("events", lazy_gettext("Events"))
 _add_org("export", lazy_gettext("Export"), [PermissionAction.read])
+_add_org("incoming_calendar_entry_requests", lazy_gettext("Incoming calendar requests"))
 _add_org(
     "incoming_organization_verification_requests",
     lazy_gettext("Incoming verification requests"),
@@ -156,6 +157,7 @@ _add_org(
 )
 _add_org("organization_members", lazy_gettext("Organization members"))
 _add_org("settings", lazy_gettext("Settings"))
+_add_org("outgoing_calendar_entry_requests", lazy_gettext("Outgoing calendar requests"))
 _add_org(
     "outgoing_organization_verification_requests",
     lazy_gettext("Outgoing verification requests"),

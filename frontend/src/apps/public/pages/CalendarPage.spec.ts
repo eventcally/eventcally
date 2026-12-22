@@ -177,3 +177,27 @@ describe("CalendarPage", () => {
     expect(wrapper.find("[data-test=add-to-calendar]").exists()).toBe(false);
   });
 });
+
+describe("CalendarPage suggestions", () => {
+  beforeEach(() => {
+    GET.mockReset();
+    document.body.innerHTML = "";
+  });
+
+  it("offers to suggest an event to the requesting organization", async () => {
+    answer(calendar({ request_organization: { id: 9, name: "Mine" } }));
+    const wrapper = await mountPage();
+
+    await wrapper.find("[data-test=suggest]").trigger("click");
+    await flushPromises();
+
+    expect(document.querySelector("#suggest_event")).not.toBeNull();
+  });
+
+  it("offers nothing to others", async () => {
+    answer(calendar({ request_organization: null }));
+    const wrapper = await mountPage();
+
+    expect(wrapper.find("[data-test=suggest]").exists()).toBe(false);
+  });
+});

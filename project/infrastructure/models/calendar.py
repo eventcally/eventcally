@@ -20,6 +20,9 @@ class Calendar(db.Model, CalendarGeneratedMixin):
         self.name = aggregate.name
         self.description = aggregate.description
         self.private = aggregate.private
+        self.incoming_reference_requests_allowed = (
+            aggregate.incoming_reference_requests_allowed
+        )
 
     @classmethod
     def to_aggregate(cls, model: Optional[Calendar]) -> Optional[CalendarAggregate]:
@@ -32,4 +35,7 @@ class Calendar(db.Model, CalendarGeneratedMixin):
             name=model.name,
             description=model.description,
             private=model.private,
+            incoming_reference_requests_allowed=(
+                model.incoming_reference_requests_allowed
+            ),
         )

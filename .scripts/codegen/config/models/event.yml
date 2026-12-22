@@ -109,6 +109,11 @@ models:
         pattern: one-to-many
         relation: owned
         back_populates: event
+      - name: calendar_entry_requests
+        target_model: CalendarEntryRequest
+        pattern: one-to-many
+        relation: owned
+        back_populates: event
       - name: reference_requests
         target_model: EventReferenceRequest
         pattern: one-to-many

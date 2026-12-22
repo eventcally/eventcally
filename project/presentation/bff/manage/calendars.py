@@ -239,6 +239,9 @@ def get_calendar_form(
         name=calendar.name,
         description=calendar.description,
         private=calendar.private,
+        incoming_reference_requests_allowed=(
+            calendar.incoming_reference_requests_allowed
+        ),
     )
 
 
@@ -271,6 +274,9 @@ def create_calendar(
             name=body.name,
             description=body.description,
             private=body.private,
+            incoming_reference_requests_allowed=(
+                body.incoming_reference_requests_allowed
+            ),
         )
     )
 
@@ -314,6 +320,9 @@ def update_calendar(
             name=body.name,
             description=body.description,
             private=body.private,
+            incoming_reference_requests_allowed=(
+                body.incoming_reference_requests_allowed
+            ),
         )
     )
 

@@ -9,6 +9,9 @@ from project.application.webhooks.payloads import (
     CalendarDeletedPayload,
     CalendarEntryCreatedPayload,
     CalendarEntryDeletedPayload,
+    CalendarEntryRequestCreatedPayload,
+    CalendarEntryRequestDeletedPayload,
+    CalendarEntryRequestReviewedPayload,
     CalendarUpdatedPayload,
     EventAddedToCalendarPayload,
     EventRemovedFromCalendarPayload,
@@ -340,3 +343,31 @@ class TestCalendarPayloads:
         payload = CalendarDeletedPayload.from_event(e, ctx)
 
         assert (payload.id, payload.organization_id) == (7, 1)
+
+
+@pytest.mark.parametrize(
+    "payload_cls, event_cls",
+    [
+        (CalendarEntryRequestCreatedPayload, events.CalendarEntryRequestCreated),
+        (CalendarEntryRequestReviewedPayload, events.CalendarEntryRequestReviewed),
+        (CalendarEntryRequestDeletedPayload, events.CalendarEntryRequestDeleted),
+    ],
+)
+def test_calendar_entry_request_payloads(ctx, payload_cls, event_cls):
+    e = event_cls(
+        actor=Actor(),
+        id=4,
+        calendar_id=7,
+        calendar_name="Cal",
+        calendar_admin_unit_id=1,
+        event_id=3,
+        admin_unit_id=2,
+        review_status=3,
+        rejection_reason=1,
+    )
+    payload = payload_cls.from_event(e, ctx)
+
+    assert (payload.id, payload.calendar_id, payload.calendar_name) == (4, 7, "Cal")
+    assert (payload.organization_id, payload.event_organization_id) == (1, 2)
+    assert payload.event_id == 3
+    assert (payload.review_status, payload.rejection_reason) == (3, 1)

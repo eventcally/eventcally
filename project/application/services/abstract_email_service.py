@@ -80,6 +80,13 @@ class AbstractEmailService(abc.ABC):
                 return message
 
             self.mail_template_subject_mapping = {
+                "calendar_entry_request_notice": dummy_gettext("New calendar request"),
+                "calendar_entry_request_review_status_notice": dummy_gettext(
+                    "Calendar request status updated"
+                ),
+                "calendar_event_changed_notice": dummy_gettext(
+                    "Event in your calendar changed"
+                ),
                 "event_added_to_calendar_notice": dummy_gettext(
                     "Event added to calendar"
                 ),

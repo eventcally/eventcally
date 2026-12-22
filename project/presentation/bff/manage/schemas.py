@@ -11,6 +11,9 @@ from pydantic import (
 )
 
 from project.application.queries.page_request import MAX_PER_PAGE
+from project.domain.models.enums.calendar_entry_request_rejection_reason import (
+    CalendarEntryRequestRejectionReason,
+)
 from project.domain.models.enums.event_attendance_mode import EventAttendanceMode
 from project.domain.models.enums.event_public_status import EventPublicStatus
 from project.domain.models.enums.event_reference_request_rejection_reason import (
@@ -665,6 +668,10 @@ class EventForm(BaseModel):
     # Create only: organizations that can be asked to reference the event.
     reference_request_choices: List[ManageRef] = []
     reference_request_ids: List[int] = []
+    # Create only: whether calendars of other organizations can be asked, and those
+    # asked before as suggestions.
+    can_request_calendar_entry: bool = False
+    calendar_request_choices: List["RequestableCalendar"] = []
     can_create_place: bool = False
     can_create_organizer: bool = False
 
@@ -730,6 +737,8 @@ class EventCreate(EventSaveBase):
     public_status: EventPublicStatus = EventPublicStatus.published
     # Only ids offered as `reference_request_choices`; sent when published.
     reference_request_ids: List[int] = []
+    # Requestable calendars of other organizations; requested when published.
+    calendar_request_ids: List[int] = []
 
 
 class EventUpdate(EventSaveBase):
@@ -1196,6 +1205,98 @@ class OutgoingEventReferenceRequestRead(BaseModel):
     organization_id: int
     organization_name: str
     audit: Optional[ManageAudit] = None
+
+
+# Calendar entry requests
+
+
+class CalendarEntryRequestListItem(BaseModel):
+    id: int
+    event_id: int
+    event_name: str
+    calendar_id: int
+    calendar_name: str
+    # The other side: the event's organization (incoming) or the calendar's.
+    organization_id: int
+    organization_name: str
+    review_status: int
+    review_status_label: str
+    created_at: Optional[datetime] = None
+    can_review: bool = False
+    can_withdraw: bool = False
+
+
+class CalendarEntryRequestListPage(ManageListPage):
+    items: List[CalendarEntryRequestListItem]
+    review_status_choices: List[ManageIntChoice]
+
+
+class OutgoingCalendarEntryRequestRead(BaseModel):
+    id: int
+    event_id: int
+    event_name: str
+    calendar_id: int
+    calendar_name: str
+    organization_id: int
+    organization_name: str
+    review_status: int
+    review_status_label: str
+    rejection_reason_label: Optional[str] = None
+    can_withdraw: bool = False
+    list_url: str
+    audit: Optional[ManageAudit] = None
+
+
+class CalendarEntryRequestForm(BaseModel):
+    event: ManageRef
+    list_url: str
+
+
+class RequestableCalendar(BaseModel):
+    id: int
+    name: str
+    organization_id: int
+    organization_name: str
+
+
+class RequestableCalendarList(BaseModel):
+    items: List[RequestableCalendar]
+
+
+class CalendarEntryRequestCreate(BaseModel):
+    # Optional so that a missing calendar is a field error of the form.
+    calendar_id: Optional[int] = None
+    # Suggested from the public calendar page (a modal): no flash.
+    inline: bool = False
+
+
+class CalendarEntryRequestSaved(BaseModel):
+    id: int
+    message: str
+    redirect_url: str
+
+
+class CalendarEntryRequestReview(BaseModel):
+    id: int
+    review_status: str
+    calendar: ManageRef
+    event: "ReviewEvent"
+    dates: List["ReviewEventDate"] = []
+    rejection_reasons: List["ReviewChoice"]
+    list_url: str
+
+
+class CalendarEntryRequestReject(BaseModel):
+    # `0` and `None` both mean no reason.
+    rejection_reason: Optional[int] = None
+
+    @field_validator("rejection_reason")
+    @classmethod
+    def _reason_is_known(cls, value):
+        if value and value not in list(CalendarEntryRequestRejectionReason):
+            raise ValueError("rejection_reason is unknown")
+
+        return value or None
 
 
 # Relations and verification requests
@@ -1693,6 +1794,7 @@ class CalendarForm(BaseModel):
     name: str = ""
     description: Optional[str] = None
     private: bool = False
+    incoming_reference_requests_allowed: bool = False
 
 
 class CalendarSave(BaseModel):
@@ -1701,6 +1803,7 @@ class CalendarSave(BaseModel):
     ]
     description: Optional[str] = None
     private: bool = False
+    incoming_reference_requests_allowed: bool = False
     # Created from another form (a modal): no flash.
     inline: bool = False
 

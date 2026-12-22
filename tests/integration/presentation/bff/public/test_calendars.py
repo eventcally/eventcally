@@ -73,3 +73,26 @@ def test_get_calendar_carries_the_calendar_organization(client, seeder, utils):
         "id": admin_unit_id,
         "name": "Andere Crew",
     }
+
+
+def test_get_calendar_offers_request_organization(client, seeder, utils):
+    _, admin_unit_id = seeder.setup_base()
+    other_id = seeder.create_admin_unit(
+        seeder.create_user("other@test.de"), "Other Crew", verified=True
+    )
+    own_calendar_id = seeder.create_calendar(
+        admin_unit_id, "Own", incoming_reference_requests_allowed=True
+    )
+    closed_id = seeder.create_calendar(other_id, "Closed")
+    calendar_id = seeder.create_calendar(
+        other_id, "Open", incoming_reference_requests_allowed=True
+    )
+
+    body = utils.get_json_ok(_url(calendar_id)).json
+    assert body["request_organization"]["id"] == admin_unit_id
+
+    for id in (own_calendar_id, closed_id):
+        assert utils.get_json_ok(_url(id)).json["request_organization"] is None
+
+    utils.logout()
+    assert utils.get_json_ok(_url(calendar_id)).json["request_organization"] is None

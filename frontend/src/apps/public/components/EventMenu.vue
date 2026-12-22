@@ -46,6 +46,11 @@ const showCalendars = ref(false);
       :href="manage.eventReferenceRequestCreate(organizationId, eventId)"
       ><i class="fa fa-fw me-2 fa-link"></i>{{ t("Request reference") }}</BDropdownItem
     >
+    <BDropdownItem
+      v-if="rights.can_create_calendar_entry_request"
+      :href="manage.calendarEntryRequestCreate(organizationId, eventId)"
+      ><i class="fa fa-fw me-2 fa-calendar-check"></i>{{ t("Request calendar entry") }}</BDropdownItem
+    >
     <BDropdownItem v-if="rights.can_reference_event" :href="publicPages.eventReference(eventId)"
       ><i class="fa fa-fw me-2 fa-link"></i>{{ t("Reference event") }}</BDropdownItem
     >

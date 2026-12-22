@@ -32,6 +32,7 @@ import project.presentation.web.views.manage_admin_unit.calendar.shells
 import project.presentation.web.views.manage_admin_unit.event.shells
 import project.presentation.web.views.manage_admin_unit.event_organizer.shells
 import project.presentation.web.views.manage_admin_unit.event_place.shells
+import project.presentation.web.views.manage_admin_unit.incoming_calendar_entry_request.shells
 import project.presentation.web.views.manage_admin_unit.incoming_event_reference.shells
 import project.presentation.web.views.manage_admin_unit.incoming_event_reference_request.shells
 import project.presentation.web.views.manage_admin_unit.incoming_verification_request.shells
@@ -39,6 +40,7 @@ import project.presentation.web.views.manage_admin_unit.member.shells
 import project.presentation.web.views.manage_admin_unit.member_invitation.shells
 import project.presentation.web.views.manage_admin_unit.oauth2_client.shells
 import project.presentation.web.views.manage_admin_unit.organization_invitation.shells
+import project.presentation.web.views.manage_admin_unit.outgoing_calendar_entry_request.shells
 import project.presentation.web.views.manage_admin_unit.outgoing_event_reference.shells
 import project.presentation.web.views.manage_admin_unit.outgoing_event_reference_request.shells
 import project.presentation.web.views.manage_admin_unit.outgoing_organization_relation.shells

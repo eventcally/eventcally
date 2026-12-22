@@ -45,6 +45,15 @@ class SqlAlchemyCalendarEntryRepository(AbstractCalendarEntryRepository):
         )
         return CalendarEntry.to_aggregate(model) if model else None
 
+    def _get_by_event_id(self, event_id: int) -> list[CalendarEntryAggregate]:
+        models = (
+            self.session.query(CalendarEntry)
+            .filter_by(event_id=event_id)
+            .order_by(CalendarEntry.id)
+            .all()
+        )
+        return [CalendarEntry.to_aggregate(model) for model in models]
+
     def _get_by_event_and_admin_unit(
         self, event_id: int, admin_unit_id: int
     ) -> list[CalendarEntryAggregate]:

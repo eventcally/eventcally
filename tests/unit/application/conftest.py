@@ -158,6 +158,21 @@ class FakeCalendarRepo(FakeRepo):
         return None
 
 
+class FakeCalendarEntryRequestRepo(FakeRepo):
+    def add(self, obj):
+        super().add(obj)
+        for domain_event in obj.domain_events:
+            if isinstance(domain_event, events.CalendarEntryRequestCreated):
+                domain_event.id = obj.id
+
+    def get_by_calendar_and_event(self, calendar_id, event_id):
+        for obj in self._store.values():
+            if obj.calendar_id == calendar_id and obj.event_id == event_id:
+                self.seen.add(obj)
+                return obj
+        return None
+
+
 class FakeCalendarEntryRepo(FakeRepo):
     def __init__(self, calendars):
         super().__init__()
@@ -168,6 +183,11 @@ class FakeCalendarEntryRepo(FakeRepo):
         for domain_event in obj.domain_events:
             if isinstance(domain_event, events.EventAddedToCalendar):
                 domain_event.id = obj.id
+
+    def get_by_event_id(self, event_id):
+        entries = [o for o in self._store.values() if o.event_id == event_id]
+        self.seen.update(entries)
+        return entries
 
     def get_by_calendar_and_event(self, calendar_id, event_id):
         for obj in self._store.values():
@@ -265,6 +285,7 @@ class FakeUnitOfWork(AbstractUnitOfWork):
         self.custom_widgets = FakeRepo()
         self.calendars = FakeCalendarRepo()
         self.calendar_entries = FakeCalendarEntryRepo(self.calendars)
+        self.calendar_entry_requests = FakeCalendarEntryRequestRepo()
         self.api_keys = FakeApiKeyRepo()
         self.app_keys = FakeRepo()
         self.oauth2_clients = FakeRepo()

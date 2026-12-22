@@ -3,6 +3,7 @@ from flask import abort, current_app, g
 from flask_security import current_user
 
 from project.application.queries import (
+    AnyCalendarAcceptsRequestsQuery,
     AnyOrganizationAcceptsReferenceRequestsQuery,
     GetCurrentOrganizationQuery,
     GetManageableOrganizationQuery,
@@ -175,6 +176,28 @@ def can_request_event_reference(event):
         AnyOrganizationAcceptsReferenceRequestsQuery(
             exclude_admin_unit_id=event.admin_unit_id
         )
+    )
+
+
+def can_request_calendar_entry_from_admin_unit(admin_unit):
+    if not has_access(admin_unit, "outgoing_calendar_entry_requests:write"):
+        return False
+
+    if not admin_unit.is_verified:
+        return False
+
+    return True
+
+
+def can_request_calendar_entry(event):
+    if not can_request_calendar_entry_from_admin_unit(event.admin_unit):
+        return False
+
+    if event.public_status != EventPublicStatus.published:
+        return False
+
+    return _query_bus().handle(
+        AnyCalendarAcceptsRequestsQuery(exclude_admin_unit_id=event.admin_unit_id)
     )
 
 
